@@ -130,7 +130,7 @@ Lab 2.1 · 25 min
 
 Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points.
 
-[D2_1_compare_paired_unpaired.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_1_compare_paired_unpaired.ipynb)
+[D2_1_compare_paired_unpaired.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 
 - [ ] One row per question with both configurations (3 min)
 - [ ] The unpaired interval (4 min)
@@ -230,7 +230,7 @@ Lab 2.2 · 25 min
 
 Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart.
 
-[D2_2_rank_six_configurations.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_2_rank_six_configurations.ipynb)
+[D2_2_rank_six_configurations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 
 - [ ] Six pass rates and the naive ranking (3 min)
 - [ ] Fifteen paired differences, clustered (6 min)
@@ -324,7 +324,7 @@ Lab 2.3 · 25 min
 
 Size an evaluation to detect a three-point difference between two configurations with 80% power, using the pilot variance and the design effect, and check the power by simulation.
 
-[D2_3_size_evaluation_three.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_3_size_evaluation_three.ipynb)
+[D2_3_size_evaluation_three.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb)
 
 - [ ] Pilot variance of the paired difference (4 min)
 - [ ] The formula: items for 80% power (6 min)
@@ -407,7 +407,7 @@ Lab 2.4 · 25 min
 
 Choose between more questions and more samples per question for the next evaluation at a fixed budget, from the variance components and the unit costs, at two temperatures.
 
-[D2_4_choose_more_items.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_4_choose_more_items.ipynb)
+[D2_4_choose_more_items.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb)
 
 - [ ] Unit costs and the budget (3 min)
 - [ ] Variance for n items and K samples (5 min)

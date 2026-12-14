@@ -147,7 +147,7 @@ Lab 4.1 · 25 min
 
 Check configuration D's comparison for test questions that appear in its tuning examples, after Arabic normalisation, measure the score on clean questions, and recompute the comparison at equal budgets.
 
-[D4_1_check_comparison_test.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_1_check_comparison_test.ipynb)
+[D4_1_check_comparison_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb)
 
 - [ ] Exact matches between tuning examples and test questions (4 min)
 - [ ] Arabic normalisation and the matches it adds (6 min)
@@ -245,7 +245,7 @@ Lab 4.2 · 25 min
 
 Classify each of the eight claims of the configuration leaderboard as supported, unsupported or untestable, with the re-analysis that decides each, and write the audit memo.
 
-[D4_2_classify_each_claim.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_2_classify_each_claim.ipynb)
+[D4_2_classify_each_claim.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb)
 
 - [ ] Read the report and its eight claims (3 min)
 - [ ] The evidence each claim needs (4 min)
@@ -333,7 +333,7 @@ Lab 4.3 · 25 min
 
 Report each configuration's Arabic and English pass rates with clustered intervals, test the gap, and show how the grader correction changes it.
 
-[D4_3_report_arabic_english.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_3_report_arabic_english.ipynb)
+[D4_3_report_arabic_english.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb)
 
 - [ ] Pass rates by language for four configurations (4 min)
 - [ ] Clustered intervals per language (5 min)
@@ -425,7 +425,7 @@ Lab 4.4 · 25 min
 
 Draft the reporting standard's required fields, test a worked example against them, and choose the configurations and the plan of the capstone.
 
-[D4_4_reporting_standard.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_4_reporting_standard.ipynb)
+[D4_4_reporting_standard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb)
 
 - [ ] Fields from the week's findings (6 min)
 - [ ] A validator for a report (6 min)

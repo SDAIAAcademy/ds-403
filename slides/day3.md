@@ -131,7 +131,7 @@ Lab 3.1 · 25 min
 
 Simulate the coverage of the Wald, Wilson, Clopper-Pearson and Jeffreys intervals for 20 to 200 items at rates near 0, 0.5 and 1.
 
-[D3_1_simulate_interval_coverage.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_1_simulate_interval_coverage.ipynb)
+[D3_1_simulate_interval_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb)
 
 - [ ] Four interval functions (6 min)
 - [ ] One coverage estimate by simulation (5 min)
@@ -236,7 +236,7 @@ Lab 3.2 · 25 min
 
 Compute exact and Beta-posterior intervals for the four configurations on the 40-item safety set, including 40 out of 40, and compare them with the normal approximation.
 
-[D3_2_compute_exact_beta.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_2_compute_exact_beta.ipynb)
+[D3_2_compute_exact_beta.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb)
 
 - [ ] Safe answers per configuration (3 min)
 - [ ] The normal-approximation interval and its failure (4 min)
@@ -334,7 +334,7 @@ Lab 3.3 · 25 min
 
 Estimate the model grader's sensitivity and specificity in Arabic and English from 300 human-labelled verdicts, with intervals, and test whether its errors differ by language.
 
-[D3_3_estimate_grader_sensitivity.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_3_estimate_grader_sensitivity.ipynb)
+[D3_3_estimate_grader_sensitivity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb)
 
 - [ ] The 300 verdicts: a confusion table per language (5 min)
 - [ ] Sensitivity and specificity with Wilson intervals (7 min)
@@ -433,7 +433,7 @@ Lab 3.4 · 25 min
 
 Correct configuration C's and D's pass rates for grader error in each language, and build intervals that resample both the test questions and the 300 human-labelled verdicts.
 
-[D3_4_correct_pass_rate.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_4_correct_pass_rate.ipynb)
+[D3_4_correct_pass_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb)
 
 - [ ] The correction formula as a function (5 min)
 - [ ] Corrected rates by language (5 min)

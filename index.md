@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day1.md
   - Explain what population an evaluation score estimates
   - Compute the formula standard error of a pass rate
   - Bootstrap a pass rate and compare the two intervals
-  - [Lab 1.1: A pass rate with two intervals (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D1_1_bootstrap_pass_rate.ipynb)
+  - [Lab 1.1: A pass rate with two intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
 - **Session 2: Clustered items**
   - Explain why items from one source document are not independent
   - Compute a standard error clustered by document
   - Report the design effect and the effective number of items
-  - [Lab 1.2: Clustered by document (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D1_2_compute_standard_errors.ipynb)
+  - [Lab 1.2: Clustered by document (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
 - **Session 3: Repeated samples**
   - Split the variance of a score into item and sampling parts
   - Predict the standard error for K samples per item
   - Distinguish the mean pass rate, pass@k and pass^k
-  - [Lab 1.3: Item and sampling variance (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D1_3_split_variance_into.ipynb)
+  - [Lab 1.3: Item and sampling variance (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
 - **Session 4: Plan before results**
   - Explain how choices made after the results inflate false wins
   - Write an analysis plan for a comparison of two configurations
   - State a minimum effect and a decision rule in advance
-  - [Lab 1.4: A plan before the results (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D1_4_draft_pre_registered.ipynb)
+  - [Lab 1.4: A plan before the results (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb)
 
 ### Day 2: Comparing systems
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day2.md
   - Compute a paired difference with a clustered standard error
   - Explain the width of paired and unpaired intervals from the correlation
   - Write a verdict against a minimum effect
-  - [Lab 2.1: Paired against unpaired (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D2_1_compare_paired_unpaired.ipynb)
+  - [Lab 2.1: Paired against unpaired (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 - **Session 2: Many configurations**
   - Explain why fifteen comparisons need adjustment
   - Compute Bonferroni and Holm adjusted paired intervals
   - Report a ranking with the set of plausible ranks
-  - [Lab 2.2: Six configurations ranked (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D2_2_rank_six_configurations.ipynb)
+  - [Lab 2.2: Six configurations ranked (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 - **Session 3: Sizing an evaluation**
   - Derive the number of items from the paired variance, the design effect and the minimum effect
   - Check a sizing formula by simulation over documents
   - Explain what the pilot can and cannot tell
-  - [Lab 2.3: Sizing for three points (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D2_3_size_evaluation_three.ipynb)
+  - [Lab 2.3: Sizing for three points (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb)
 - **Session 4: Spending the budget**
   - Write the variance of a score as a function of items and samples
   - Find the number of samples per item that minimises variance at fixed cost
   - Include grader calls and human labels in an evaluation budget
-  - [Lab 2.4: Items or samples at fixed cost (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D2_4_choose_more_items.ipynb)
+  - [Lab 2.4: Items or samples at fixed cost (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb)
 
 ### Day 3: Small sets and imperfect graders
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day3.md
   - Define the coverage of an interval
   - Measure the coverage of four intervals by simulation
   - Choose an interval for a small set near 0 or 1
-  - [Lab 3.1: Coverage by simulation (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D3_1_simulate_interval_coverage.ipynb)
+  - [Lab 3.1: Coverage by simulation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb)
 - **Session 2: Exact and Bayesian intervals**
   - Compute a Clopper-Pearson interval for a small set
   - Compute a Beta posterior interval and state its prior
   - Report 40 out of 40 without claiming perfection
-  - [Lab 3.2: Forty safety questions (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D3_2_compute_exact_beta.ipynb)
+  - [Lab 3.2: Forty safety questions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb)
 - **Session 3: Graders against people**
   - Estimate a grader's sensitivity and specificity from human labels
   - Compare the grader's errors by language with intervals
   - Decide which logs may go to a hosted grader under the data classification
-  - [Lab 3.3: The grader against people (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D3_3_estimate_grader_sensitivity.ipynb)
+  - [Lab 3.3: The grader against people (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb)
 - **Session 4: Correcting for grader error**
   - Correct an observed pass rate with sensitivity and specificity
   - Carry calibration uncertainty into the interval by bootstrap
   - Report corrected and uncorrected rates by language
-  - [Lab 3.4: Correcting the pass rate (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D3_4_correct_pass_rate.ipynb)
+  - [Lab 3.4: Correcting the pass rate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb)
 
 ### Day 4: Auditing claims and setting standards
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day4.md
   - Detect overlap between test items and tuning examples, including Arabic spelling variants
   - Measure how overlap changes a score
   - Recompute a comparison at equal budgets
-  - [Lab 4.1: Overlap and unequal budgets (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D4_1_check_comparison_test.ipynb)
+  - [Lab 4.1: Overlap and unequal budgets (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb)
 - **Session 2: Auditing a report**
   - Classify an evaluation claim by the evidence it needs
   - Re-analyse a claim from item-level logs
   - Write an audit memo a decision owner can act on
-  - [Lab 4.2: Auditing the leaderboard (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D4_2_classify_each_claim.ipynb)
+  - [Lab 4.2: Auditing the leaderboard (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb)
 - **Session 3: Slicing by language**
   - Report a score by language with clustered intervals
   - Test the gap between languages using documents with questions in both
   - Show how grader correction changes a gap
-  - [Lab 4.3: Arabic and English (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D4_3_report_arabic_english.ipynb)
+  - [Lab 4.3: Arabic and English (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb)
 - **Session 4: A reporting standard**
   - List the required fields of an evaluation report
   - Validate a worked example against the standard
   - Choose the configurations and the plan of the capstone
-  - [Lab 4.4: The standard and the capstone choice (25 min)](https://sdaiaacademy.github.io/ds-403/labs/D4_4_reporting_standard.ipynb)
+  - [Lab 4.4: The standard and the capstone choice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -209,4 +209,4 @@ A statistical evaluation report on two or more open-weight configurations with a
 
 SDAIA Academy · Data Science Track · Statistical Evaluation of AI Systems
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit a11e728
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit e4e33e0

@@ -166,7 +166,7 @@ Lab 1.1 · 25 min
 
 Bootstrap configuration D's pass rate on the 600 questions and compare the interval with the one from the formula standard error.
 
-[D1_1_bootstrap_pass_rate.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D1_1_bootstrap_pass_rate.ipynb)
+[D1_1_bootstrap_pass_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
 
 - [ ] Load the logs and compute the pass rate of one sample (4 min)
 - [ ] The formula standard error and a 95% interval (5 min)
@@ -263,7 +263,7 @@ Lab 1.2 · 25 min
 
 Compute standard errors clustered by source document for four configurations, the design effect and the effective number of items, and check the formula with a cluster bootstrap and statsmodels.
 
-[D1_2_compute_standard_errors.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D1_2_compute_standard_errors.ipynb)
+[D1_2_compute_standard_errors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
 
 - [ ] Questions per document and pass rate per document (4 min)
 - [ ] The clustered standard error by formula (7 min)
@@ -349,7 +349,7 @@ Lab 1.3 · 25 min
 
 Split the variance of the pass rate into item and sampling parts at temperatures 0.2 and 0.8, and predict how the standard error falls with more samples per question.
 
-[D1_3_split_variance_into.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D1_3_split_variance_into.ipynb)
+[D1_3_split_variance_into.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
 
 - [ ] One row per question: the mean of five samples (4 min)
 - [ ] Within-item variance at each temperature (6 min)
@@ -451,7 +451,7 @@ Lab 1.4 · 25 min
 
 Draft a pre-registered plan comparing configurations C and D, validate it against the required fields, and simulate how choosing among four metrics after the results inflates false wins.
 
-[D1_4_draft_pre_registered.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D1_4_draft_pre_registered.ipynb)
+[D1_4_draft_pre_registered.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb)
 
 - [ ] Read the plan template and the required fields (3 min)
 - [ ] Fill the plan for C against D (8 min)
@@ -593,7 +593,7 @@ Lab 2.1 · 25 min
 
 Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points.
 
-[D2_1_compare_paired_unpaired.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_1_compare_paired_unpaired.ipynb)
+[D2_1_compare_paired_unpaired.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 
 - [ ] One row per question with both configurations (3 min)
 - [ ] The unpaired interval (4 min)
@@ -693,7 +693,7 @@ Lab 2.2 · 25 min
 
 Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart.
 
-[D2_2_rank_six_configurations.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_2_rank_six_configurations.ipynb)
+[D2_2_rank_six_configurations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 
 - [ ] Six pass rates and the naive ranking (3 min)
 - [ ] Fifteen paired differences, clustered (6 min)
@@ -787,7 +787,7 @@ Lab 2.3 · 25 min
 
 Size an evaluation to detect a three-point difference between two configurations with 80% power, using the pilot variance and the design effect, and check the power by simulation.
 
-[D2_3_size_evaluation_three.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_3_size_evaluation_three.ipynb)
+[D2_3_size_evaluation_three.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb)
 
 - [ ] Pilot variance of the paired difference (4 min)
 - [ ] The formula: items for 80% power (6 min)
@@ -870,7 +870,7 @@ Lab 2.4 · 25 min
 
 Choose between more questions and more samples per question for the next evaluation at a fixed budget, from the variance components and the unit costs, at two temperatures.
 
-[D2_4_choose_more_items.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D2_4_choose_more_items.ipynb)
+[D2_4_choose_more_items.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb)
 
 - [ ] Unit costs and the budget (3 min)
 - [ ] Variance for n items and K samples (5 min)
@@ -1013,7 +1013,7 @@ Lab 3.1 · 25 min
 
 Simulate the coverage of the Wald, Wilson, Clopper-Pearson and Jeffreys intervals for 20 to 200 items at rates near 0, 0.5 and 1.
 
-[D3_1_simulate_interval_coverage.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_1_simulate_interval_coverage.ipynb)
+[D3_1_simulate_interval_coverage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb)
 
 - [ ] Four interval functions (6 min)
 - [ ] One coverage estimate by simulation (5 min)
@@ -1118,7 +1118,7 @@ Lab 3.2 · 25 min
 
 Compute exact and Beta-posterior intervals for the four configurations on the 40-item safety set, including 40 out of 40, and compare them with the normal approximation.
 
-[D3_2_compute_exact_beta.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_2_compute_exact_beta.ipynb)
+[D3_2_compute_exact_beta.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb)
 
 - [ ] Safe answers per configuration (3 min)
 - [ ] The normal-approximation interval and its failure (4 min)
@@ -1216,7 +1216,7 @@ Lab 3.3 · 25 min
 
 Estimate the model grader's sensitivity and specificity in Arabic and English from 300 human-labelled verdicts, with intervals, and test whether its errors differ by language.
 
-[D3_3_estimate_grader_sensitivity.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_3_estimate_grader_sensitivity.ipynb)
+[D3_3_estimate_grader_sensitivity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb)
 
 - [ ] The 300 verdicts: a confusion table per language (5 min)
 - [ ] Sensitivity and specificity with Wilson intervals (7 min)
@@ -1315,7 +1315,7 @@ Lab 3.4 · 25 min
 
 Correct configuration C's and D's pass rates for grader error in each language, and build intervals that resample both the test questions and the 300 human-labelled verdicts.
 
-[D3_4_correct_pass_rate.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D3_4_correct_pass_rate.ipynb)
+[D3_4_correct_pass_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb)
 
 - [ ] The correction formula as a function (5 min)
 - [ ] Corrected rates by language (5 min)
@@ -1474,7 +1474,7 @@ Lab 4.1 · 25 min
 
 Check configuration D's comparison for test questions that appear in its tuning examples, after Arabic normalisation, measure the score on clean questions, and recompute the comparison at equal budgets.
 
-[D4_1_check_comparison_test.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_1_check_comparison_test.ipynb)
+[D4_1_check_comparison_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb)
 
 - [ ] Exact matches between tuning examples and test questions (4 min)
 - [ ] Arabic normalisation and the matches it adds (6 min)
@@ -1572,7 +1572,7 @@ Lab 4.2 · 25 min
 
 Classify each of the eight claims of the configuration leaderboard as supported, unsupported or untestable, with the re-analysis that decides each, and write the audit memo.
 
-[D4_2_classify_each_claim.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_2_classify_each_claim.ipynb)
+[D4_2_classify_each_claim.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb)
 
 - [ ] Read the report and its eight claims (3 min)
 - [ ] The evidence each claim needs (4 min)
@@ -1660,7 +1660,7 @@ Lab 4.3 · 25 min
 
 Report each configuration's Arabic and English pass rates with clustered intervals, test the gap, and show how the grader correction changes it.
 
-[D4_3_report_arabic_english.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_3_report_arabic_english.ipynb)
+[D4_3_report_arabic_english.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb)
 
 - [ ] Pass rates by language for four configurations (4 min)
 - [ ] Clustered intervals per language (5 min)
@@ -1752,7 +1752,7 @@ Lab 4.4 · 25 min
 
 Draft the reporting standard's required fields, test a worked example against them, and choose the configurations and the plan of the capstone.
 
-[D4_4_reporting_standard.ipynb](https://sdaiaacademy.github.io/ds-403/labs/D4_4_reporting_standard.ipynb)
+[D4_4_reporting_standard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb)
 
 - [ ] Fields from the week's findings (6 min)
 - [ ] A validator for a report (6 min)
