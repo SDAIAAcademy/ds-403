@@ -59,22 +59,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | A pass rate with two intervals | [`D1_1_bootstrap_pass_rate.ipynb`](labs/D1_1_bootstrap_pass_rate.ipynb) |
-| 1.2 | Day 1 · Session 2 | Clustered by document | [`D1_2_compute_standard_errors.ipynb`](labs/D1_2_compute_standard_errors.ipynb) |
-| 1.3 | Day 1 · Session 3 | Item and sampling variance | [`D1_3_split_variance_into.ipynb`](labs/D1_3_split_variance_into.ipynb) |
-| 1.4 | Day 1 · Session 4 | A plan before the results | [`D1_4_draft_pre_registered.ipynb`](labs/D1_4_draft_pre_registered.ipynb) |
-| 2.1 | Day 2 · Session 1 | Paired against unpaired | [`D2_1_compare_paired_unpaired.ipynb`](labs/D2_1_compare_paired_unpaired.ipynb) |
-| 2.2 | Day 2 · Session 2 | Six configurations ranked | [`D2_2_rank_six_configurations.ipynb`](labs/D2_2_rank_six_configurations.ipynb) |
-| 2.3 | Day 2 · Session 3 | Sizing for three points | [`D2_3_size_evaluation_three.ipynb`](labs/D2_3_size_evaluation_three.ipynb) |
-| 2.4 | Day 2 · Session 4 | Items or samples at fixed cost | [`D2_4_choose_more_items.ipynb`](labs/D2_4_choose_more_items.ipynb) |
-| 3.1 | Day 3 · Session 1 | Coverage by simulation | [`D3_1_simulate_interval_coverage.ipynb`](labs/D3_1_simulate_interval_coverage.ipynb) |
-| 3.2 | Day 3 · Session 2 | Forty safety questions | [`D3_2_compute_exact_beta.ipynb`](labs/D3_2_compute_exact_beta.ipynb) |
-| 3.3 | Day 3 · Session 3 | The grader against people | [`D3_3_estimate_grader_sensitivity.ipynb`](labs/D3_3_estimate_grader_sensitivity.ipynb) |
-| 3.4 | Day 3 · Session 4 | Correcting the pass rate | [`D3_4_correct_pass_rate.ipynb`](labs/D3_4_correct_pass_rate.ipynb) |
-| 4.1 | Day 4 · Session 1 | Overlap and unequal budgets | [`D4_1_check_comparison_test.ipynb`](labs/D4_1_check_comparison_test.ipynb) |
-| 4.2 | Day 4 · Session 2 | Auditing the leaderboard | [`D4_2_classify_each_claim.ipynb`](labs/D4_2_classify_each_claim.ipynb) |
-| 4.3 | Day 4 · Session 3 | Arabic and English | [`D4_3_report_arabic_english.ipynb`](labs/D4_3_report_arabic_english.ipynb) |
-| 4.4 | Day 4 · Session 4 | The standard and the capstone choice | [`D4_4_reporting_standard.ipynb`](labs/D4_4_reporting_standard.ipynb) |
+| 1.1 | Day 1 · Session 1 | A pass rate with two intervals | [`D1_1_bootstrap_pass_rate.ipynb`](labs/D1_1_bootstrap_pass_rate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb) |
+| 1.2 | Day 1 · Session 2 | Clustered by document | [`D1_2_compute_standard_errors.ipynb`](labs/D1_2_compute_standard_errors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb) |
+| 1.3 | Day 1 · Session 3 | Item and sampling variance | [`D1_3_split_variance_into.ipynb`](labs/D1_3_split_variance_into.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb) |
+| 1.4 | Day 1 · Session 4 | A plan before the results | [`D1_4_draft_pre_registered.ipynb`](labs/D1_4_draft_pre_registered.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb) |
+| 2.1 | Day 2 · Session 1 | Paired against unpaired | [`D2_1_compare_paired_unpaired.ipynb`](labs/D2_1_compare_paired_unpaired.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb) |
+| 2.2 | Day 2 · Session 2 | Six configurations ranked | [`D2_2_rank_six_configurations.ipynb`](labs/D2_2_rank_six_configurations.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb) |
+| 2.3 | Day 2 · Session 3 | Sizing for three points | [`D2_3_size_evaluation_three.ipynb`](labs/D2_3_size_evaluation_three.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb) |
+| 2.4 | Day 2 · Session 4 | Items or samples at fixed cost | [`D2_4_choose_more_items.ipynb`](labs/D2_4_choose_more_items.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb) |
+| 3.1 | Day 3 · Session 1 | Coverage by simulation | [`D3_1_simulate_interval_coverage.ipynb`](labs/D3_1_simulate_interval_coverage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb) |
+| 3.2 | Day 3 · Session 2 | Forty safety questions | [`D3_2_compute_exact_beta.ipynb`](labs/D3_2_compute_exact_beta.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb) |
+| 3.3 | Day 3 · Session 3 | The grader against people | [`D3_3_estimate_grader_sensitivity.ipynb`](labs/D3_3_estimate_grader_sensitivity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb) |
+| 3.4 | Day 3 · Session 4 | Correcting the pass rate | [`D3_4_correct_pass_rate.ipynb`](labs/D3_4_correct_pass_rate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb) |
+| 4.1 | Day 4 · Session 1 | Overlap and unequal budgets | [`D4_1_check_comparison_test.ipynb`](labs/D4_1_check_comparison_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb) |
+| 4.2 | Day 4 · Session 2 | Auditing the leaderboard | [`D4_2_classify_each_claim.ipynb`](labs/D4_2_classify_each_claim.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb) |
+| 4.3 | Day 4 · Session 3 | Arabic and English | [`D4_3_report_arabic_english.ipynb`](labs/D4_3_report_arabic_english.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb) |
+| 4.4 | Day 4 · Session 4 | The standard and the capstone choice | [`D4_4_reporting_standard.ipynb`](labs/D4_4_reporting_standard.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
