@@ -1,0 +1,5 @@
+asset_id,service_name,environment,owner_team,last_change
+IT-0507,WATAD-WEB,production,Digital Services,2026-09-20
+IT-0361,TRIAGE-PROD,production,Applications Operations,2026-09-14
+IT-0244,INSPECT-SCORE-BATCH,production,Inspections Analytics,2026-10-05
+IT-0511,WATAD-WEB,staging,Digital Services,2026-10-28

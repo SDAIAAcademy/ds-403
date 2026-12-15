@@ -1,0 +1,26 @@
+system,date,change_class,description
+Watad,2026-03-08,prompt,answers cite the regulation and article
+Watad,2026-04-19,tool,application-status lookup added
+Watad,2026-04-27,tool,application-status lookup switched off after an incident
+Application triage,2026-06-02,model,the external vendor's model update
+Watad,2026-06-07,prompt,greeting reworded
+Inspection priority,2026-07-06,model,monthly retrain
+Coding agent,2026-07-21,tool,tool change
+Watad,2026-08-02,tool,fee calculator updated to the new fee schedule
+Coding agent,2026-08-03,tool,tool change
+Inspection priority,2026-08-04,model,monthly retrain
+Coding agent,2026-08-12,prompt,prompt change
+Coding agent,2026-08-20,model,model change
+Coding agent,2026-08-31,tool,tool change
+Watad,2026-09-06,model,larger model of the same family
+Inspection priority,2026-09-07,model,monthly retrain
+Coding agent,2026-09-09,prompt,prompt change
+Application triage,2026-09-14,model,the external vendor's model update
+Coding agent,2026-09-17,tool,tool change
+Watad,2026-09-20,model,rolled back to the mid-size model for cost
+Coding agent,2026-09-28,provider,provider change
+Inspection priority,2026-10-05,model,monthly retrain
+Coding agent,2026-10-07,tool,tool change
+Coding agent,2026-10-15,prompt,prompt change
+Coding agent,2026-10-22,model,model change
+Coding agent,2026-10-29,tool,tool change

@@ -1,0 +1,8 @@
+system,evidence,last_run,note
+Watad,capability,2026-10-20,"600 questions, five samples, temperature 0.2"
+Watad,regression,2026-09-21,"120 cases, after the rollback"
+Watad,subgroup,2026-10-20,Arabic and English slices
+Application triage,capability,2024-11-30,the external vendor's acceptance test
+Inspection priority,capability,2026-06-15,back-test on 2025 inspections
+Inspection priority,regression,2026-06-15,120 known dangerous sites
+Inspection priority,monitoring,2026-11-01,"share of inspections that find a violation, by month"

@@ -1,12 +1,12 @@
-# [Your title]: a statistical evaluation of [configurations]
+# [Your title]: an evaluation of [configurations] and a release recommendation
 
-## The claim
+## The recommendation
 
-One sentence: what was compared, on which population, and the verdict against the minimum effect.
+One sentence: what was compared, on which population, the criteria's decision and any condition. Link to `scorecard.md`.
 
-## Plan
+## Plan and release criteria
 
-Link to `plan.json` and the commit that added it. Amendments, each with its date and reason.
+Link to `plan.json` and the commit that added it. The blocking and advisory checks, their margins and the safety floor. Amendments, each with its date and reason.
 
 ## Population and items
 
@@ -38,6 +38,17 @@ The grader, its sensitivity and specificity per language from your human labels,
 
 | Configuration | Arabic (95% CI) | English (95% CI) | Gap (95% CI) | Gap after correction |
 |---|---|---|---|---|
+
+## Criteria applied
+
+| Check | Kind | Measured (95% CI) | Margin or floor | Result |
+|---|---|---|---|---|
+
+The A/A noise floor (half-width of the baseline against itself) next to each margin, and what you would change if a margin sits inside it.
+
+## Tier and evidence
+
+The system's impact, autonomy and reach, its tier, the evidence that tier requires before and after release, and which of it this evaluation provides.
 
 ## Small sets
 

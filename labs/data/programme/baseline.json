@@ -1,0 +1,7 @@
+{
+ "owner": "a current owner, by role",
+ "capability": "a capability evaluation on record",
+ "regression": "a regression run on or after the system's last change",
+ "subgroup": "Arabic and English slices reported, for a system that reads or writes text in both",
+ "monitoring": "a production signal with someone assigned to read it"
+}

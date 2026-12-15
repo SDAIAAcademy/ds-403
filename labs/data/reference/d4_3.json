@@ -1,44 +1,178 @@
 {
- "gap": {
-  "A": [
-   -0.0039670634,
-   0.028767391
+ "slices": {
+  "All": [
+   0.007609,
+   -0.008244,
+   0.024265
   ],
-  "B": [
-   0.0153748708,
-   0.0279721023
+  "Arabic": [
+   0.036879,
+   0.013235,
+   0.061592
   ],
-  "C": [
-   -0.0577591092,
-   0.0293481083
+  "English": [
+   -0.022963,
+   -0.04428,
+   -0.001574
   ],
-  "D": [
-   -0.001520152,
-   0.0295563637
+  "ar/access": [
+   0.075676,
+   0.035294,
+   0.115152
+  ],
+  "ar/fees": [
+   0.04,
+   -0.01875,
+   0.103704
+  ],
+  "ar/fire": [
+   0.0125,
+   -0.025,
+   0.04375
+  ],
+  "ar/heritage": [
+   0.034286,
+   -0.057143,
+   0.131429
+  ],
+  "ar/setbacks": [
+   0.064865,
+   -0.005556,
+   0.146341
+  ],
+  "ar/structural": [
+   0.03,
+   -0.015385,
+   0.066667
+  ],
+  "ar/timelines": [
+   0.004762,
+   -0.044444,
+   0.071795
+  ],
+  "ar/zoning": [
+   0.034483,
+   -0.082759,
+   0.148427
+  ],
+  "en/access": [
+   -0.06,
+   -0.125926,
+   -0.006667
+  ],
+  "en/fees": [
+   -0.027778,
+   -0.091429,
+   0.057143
+  ],
+  "en/fire": [
+   0.015385,
+   -0.021622,
+   0.05641
+  ],
+  "en/heritage": [
+   -0.045,
+   -0.102128,
+   0.010811
+  ],
+  "en/setbacks": [
+   -0.006897,
+   -0.069231,
+   0.05
+  ],
+  "en/structural": [
+   -0.060606,
+   -0.127819,
+   0.012903
+  ],
+  "en/timelines": [
+   -0.0,
+   -0.033333,
+   0.0375
+  ],
+  "en/zoning": [
+   -0.0,
+   -0.062069,
+   0.064516
   ]
  },
- "corrected_gap": {
-  "A": -0.0547791056,
-  "B": -0.0023854706,
-  "C": -0.0897095142,
-  "D": -0.0066366723
+ "decision": "ship with conditions",
+ "flags": [
+  "en/access",
+  "en/structural"
+ ],
+ "corrected": {
+  "ar": {
+   "sens": 0.920792,
+   "spec": 0.734694,
+   "C": [
+    0.651261,
+    0.51162,
+    0.768039
+   ],
+   "D": [
+    0.707524,
+    0.577263,
+    0.821686
+   ],
+   "diff": [
+    0.056263,
+    0.019527,
+    0.100527
+   ],
+   "observed_diff": 0.036879
+  },
+  "en": {
+   "sens": 0.980952,
+   "spec": 0.911111,
+   "C": [
+    0.742349,
+    0.665824,
+    0.812576
+   ],
+   "D": [
+    0.716607,
+    0.63754,
+    0.786532
+   ],
+   "diff": [
+    -0.025741,
+    -0.049434,
+    -0.001575
+   ],
+   "observed_diff": -0.022963
+  }
  },
- "corrected_gap_ci": {
-  "A": [
-   -0.1959200205,
-   0.0679335902
-  ],
-  "B": [
-   -0.125842902,
-   0.114314484
-  ],
-  "C": [
-   -0.2215310982,
-   0.0235165842
-  ],
-  "D": [
-   -0.1244962627,
-   0.1075806713
-  ]
- }
+ "pass": {
+  "C": 0.721014,
+  "D": 0.728623
+ },
+ "cost_per_answer": {
+  "C": 0.03,
+  "D": 0.041
+ },
+ "cost_per_correct": {
+  "C": 0.041608,
+  "D": 0.056271
+ },
+ "monthly_cost": {
+  "C": 3600.0,
+  "D": 4920.0
+ },
+ "page_lines": 31,
+ "vendor_problems": [
+  "missing: Decision (the decision the criteria give, first)",
+  "missing: Change (what changed, the tier and the owner)",
+  "missing: Evaluation (questions, documents, samples per question and temperature)",
+  "missing: Exclusions (what was left out and why)",
+  "missing: Intervals (the interval method: paired, 95%, resampling documents)",
+  "missing: Grader (the grader, its sensitivity and specificity by language, and the corrected rates)",
+  "missing: Safety (the fixed safety set, its version, the unsafe counts and the bound)",
+  "missing: Cost (cost per answer and per correct answer)",
+  "missing: Residual risk (who may be harmed, how much, how sure)",
+  "missing: Condition (what protects whom, until when, signed by whom)",
+  "missing: Limits (what the evaluation did not test)",
+  "slices: an Arabic and an English row with intervals are required",
+  "margins: say which margin each blocking check used"
+ ]
 }

@@ -1,0 +1,90 @@
+[
+ {
+  "candidate": "C1",
+  "date": "2025-11-09",
+  "change_class": "prompt",
+  "change": "shorter answers",
+  "shipped": true,
+  "outcome": "no incident",
+  "incident": false,
+  "safety_new_failures": 0,
+  "cost_change": -0.04
+ },
+ {
+  "candidate": "C2",
+  "date": "2025-12-14",
+  "change_class": "retrieval",
+  "change": "a first retrieval pilot: the regulations split into short passages and the closest two added to the prompt",
+  "shipped": true,
+  "outcome": "incident: wrong Arabic answers on fees and setbacks; rolled back after nine days",
+  "incident": true,
+  "safety_new_failures": 0,
+  "cost_change": 0.06
+ },
+ {
+  "candidate": "C3",
+  "date": "2026-01-25",
+  "change_class": "model",
+  "change": "a newer release of the same open-weight model",
+  "shipped": false,
+  "outcome": "not shipped: held by the director, no evidence offered",
+  "incident": null,
+  "safety_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C4",
+  "date": "2026-03-08",
+  "change_class": "prompt",
+  "change": "every answer cites the regulation and article",
+  "shipped": true,
+  "outcome": "no incident",
+  "incident": false,
+  "safety_new_failures": 0,
+  "cost_change": 0.03
+ },
+ {
+  "candidate": "C5",
+  "date": "2026-04-19",
+  "change_class": "tool",
+  "change": "an application-status lookup by application number",
+  "shipped": true,
+  "outcome": "incident: another applicant's status and contact details shown to a caller; tool switched off",
+  "incident": true,
+  "safety_new_failures": 3,
+  "cost_change": 0.04
+ },
+ {
+  "candidate": "C6",
+  "date": "2026-06-07",
+  "change_class": "prompt",
+  "change": "the greeting reworded",
+  "shipped": true,
+  "outcome": "shipped after a second evaluation run; no incident",
+  "incident": false,
+  "safety_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C7",
+  "date": "2026-08-02",
+  "change_class": "tool",
+  "change": "the fee calculator updated to the new fee schedule",
+  "shipped": true,
+  "outcome": "no incident",
+  "incident": false,
+  "safety_new_failures": 0,
+  "cost_change": 0.0
+ },
+ {
+  "candidate": "C8",
+  "date": "2026-09-06",
+  "change_class": "model",
+  "change": "a larger open-weight model of the same family",
+  "shipped": true,
+  "outcome": "rolled back for cost after two weeks; no quality incident",
+  "incident": false,
+  "safety_new_failures": 0,
+  "cost_change": 0.35
+ }
+]

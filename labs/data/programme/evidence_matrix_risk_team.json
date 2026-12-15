@@ -1,0 +1,85 @@
+{
+ "1": {
+  "capability": {
+   "before": "required",
+   "after": "required"
+  },
+  "regression": {
+   "before": "required",
+   "after": "required"
+  },
+  "adversarial": {
+   "before": "advisory",
+   "after": "required"
+  },
+  "subgroup": {
+   "before": "required",
+   "after": "required"
+  },
+  "human_review": {
+   "before": "required",
+   "after": "none"
+  },
+  "monitoring": {
+   "before": "none",
+   "after": "required"
+  }
+ },
+ "2": {
+  "capability": {
+   "before": "required",
+   "after": "required"
+  },
+  "regression": {
+   "before": "required",
+   "after": "required"
+  },
+  "adversarial": {
+   "before": "required",
+   "after": "advisory"
+  },
+  "subgroup": {
+   "before": "required",
+   "after": "advisory"
+  },
+  "human_review": {
+   "before": "none",
+   "after": "none"
+  },
+  "monitoring": {
+   "before": "none",
+   "after": "required"
+  }
+ },
+ "3": {
+  "capability": {
+   "before": "required",
+   "after": "advisory"
+  },
+  "regression": {
+   "before": "required",
+   "after": "required"
+  },
+  "adversarial": {
+   "before": "none",
+   "after": "none"
+  },
+  "subgroup": {
+   "before": "required",
+   "after": "advisory"
+  },
+  "human_review": {
+   "before": "none",
+   "after": "none"
+  },
+  "monitoring": {
+   "before": "none",
+   "after": "advisory"
+  }
+ },
+ "min_items": {
+  "1": 400,
+  "2": 200,
+  "3": 100
+ }
+}

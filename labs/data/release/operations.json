@@ -1,0 +1,13 @@
+{
+ "currency": "SAR",
+ "questions_per_month": 120000,
+ "C": {
+  "cost_sar_per_answer": 0.03,
+  "p95_latency_s": 1.9
+ },
+ "D": {
+  "cost_sar_per_answer": 0.041,
+  "p95_latency_s": 2.6
+ },
+ "note": "Synthetic figures from the platform engineer. D costs more because the retrieved regulation adds input tokens to every call."
+}

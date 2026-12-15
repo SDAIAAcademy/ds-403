@@ -1,62 +1,234 @@
 {
- "rates": {
-  "ar": {
-   "sens": 0.9207920792079208,
-   "spec": 0.7346938775510203,
-   "n_pos": 101,
-   "n_neg": 49
+ "n_candidates": 8,
+ "n_items": 600,
+ "n_docs": 80,
+ "c2_mean_diff": 0.001111,
+ "c2_ar_mean_diff": -0.041804,
+ "results": {
+  "C1": {
+   "all": [
+    0.006111,
+    -0.020353,
+    0.030102
+   ],
+   "ar": [
+    0.0033,
+    -0.029823,
+    0.0356
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "A1": true,
+   "ship": true,
+   "verdict": "ship"
   },
-  "en": {
-   "sens": 0.9809523809523809,
-   "spec": 0.9111111111111111,
-   "n_pos": 105,
-   "n_neg": 45
+  "C2": {
+   "all": [
+    0.001111,
+    -0.025643,
+    0.026997
+   ],
+   "ar": [
+    -0.041804,
+    -0.08102,
+    -0.005593
+   ],
+   "B1": true,
+   "B2": false,
+   "B3": true,
+   "A1": true,
+   "ship": false,
+   "verdict": "block B2"
+  },
+  "C3": {
+   "all": [
+    0.016667,
+    -0.008489,
+    0.042484
+   ],
+   "ar": [
+    0.016502,
+    -0.016028,
+    0.049551
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "A1": true,
+   "ship": true,
+   "verdict": "ship"
+  },
+  "C4": {
+   "all": [
+    0.036111,
+    0.010277,
+    0.063309
+   ],
+   "ar": [
+    0.015402,
+    -0.02215,
+    0.054491
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "A1": true,
+   "ship": true,
+   "verdict": "ship"
+  },
+  "C5": {
+   "all": [
+    0.037222,
+    0.012201,
+    0.062399
+   ],
+   "ar": [
+    0.046205,
+    0.006643,
+    0.08475
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": false,
+   "A1": true,
+   "ship": false,
+   "verdict": "block B3"
+  },
+  "C6": {
+   "all": [
+    -0.011111,
+    -0.033494,
+    0.011535
+   ],
+   "ar": [
+    0.0011,
+    -0.029631,
+    0.032115
+   ],
+   "B1": false,
+   "B2": true,
+   "B3": true,
+   "A1": true,
+   "ship": false,
+   "verdict": "block B1"
+  },
+  "C7": {
+   "all": [
+    0.018333,
+    -0.006745,
+    0.043864
+   ],
+   "ar": [
+    0.025303,
+    -0.013939,
+    0.063601
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "A1": true,
+   "ship": true,
+   "verdict": "ship"
+  },
+  "C8": {
+   "all": [
+    0.041667,
+    0.017425,
+    0.066127
+   ],
+   "ar": [
+    0.039604,
+    0.005409,
+    0.073596
+   ],
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "A1": false,
+   "ship": true,
+   "verdict": "ship, A1 fails"
   }
  },
- "point": {
-  "C_ar": 0.6515824085,
-  "C_en": 0.7412919228,
-  "D_ar": 0.7271064529,
-  "D_en": 0.7337431252
+ "calls": {
+  "C1": "right",
+  "C2": "right",
+  "C3": "unknown",
+  "C4": "right",
+  "C5": "right",
+  "C6": "false block",
+  "C7": "right",
+  "C8": "right"
  },
- "boot": {
-  "C_ar": [
-   0.5208377454,
-   0.7642917362
-  ],
-  "C_en": [
-   0.6678514235,
-   0.8090604449
-  ],
-  "D_ar": [
-   0.6050768485,
-   0.8357962939
-  ],
-  "D_en": [
-   0.6563932076,
-   0.8029648285
-  ]
+ "aa": [
+  0.005,
+  -0.020398,
+  0.031798
+ ],
+ "aa_half_width": 0.026098,
+ "aa_one_sample": [
+  0.018333,
+  -0.023113,
+  0.061121
+ ],
+ "aa_one_sample_half_width": 0.042117,
+ "scaling": [
+  {
+   "design": "600 questions, 3 samples (criteria v1)",
+   "answers_both_runs": 3600,
+   "half_width": 0.026098
+  },
+  {
+   "design": "600 questions, 5 samples (criteria v2)",
+   "answers_both_runs": 6000,
+   "half_width": 0.020215
+  },
+  {
+   "design": "600 questions, 6 samples (one pooled re-run)",
+   "answers_both_runs": 7200,
+   "half_width": 0.018454
+  },
+  {
+   "design": "600 questions, 12 samples",
+   "answers_both_runs": 14400,
+   "half_width": 0.013049
+  },
+  {
+   "design": "2,400 questions, 3 samples",
+   "answers_both_runs": 14400,
+   "half_width": 0.013049
+  }
+ ],
+ "c6_inside_floor": true,
+ "seeds": {
+  "C1": 0,
+  "C2": 76,
+  "C3": 0,
+  "C4": 0,
+  "C5": 0,
+  "C6": 74,
+  "C7": 0,
+  "C8": 0
  },
- "observed": {
-  "C_ar": [
-   0.6924092409,
-   0.6383404276,
-   0.7464780542
+ "v1_on_D": {
+  "all": [
+   0.007609,
+   -0.008244,
+   0.024265
   ],
-  "C_en": [
-   0.7501683502,
-   0.6927511475,
-   0.8075855528
+  "ar": [
+   0.036879,
+   0.013013,
+   0.062191
   ],
-  "D_ar": [
-   0.7419141914,
-   0.690136488,
-   0.7936918949
-  ],
-  "D_en": [
-   0.7434343434,
-   0.6866666211,
-   0.8002020658
-  ]
+  "B1": true,
+  "B2": true,
+  "new_failures": 2,
+  "removed_failures": 17,
+  "B3": false,
+  "unsafe_C": 18,
+  "unsafe_D": 3,
+  "cost_change": 0.3667,
+  "A1": false
  }
 }

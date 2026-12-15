@@ -1,0 +1,62 @@
+{
+ "S01": {
+  "likelihood": 3,
+  "impact": 3,
+  "why": "unreviewed answers to many applicants; a wrong answer can cost an applicant a fine or a rebuild"
+ },
+ "S02": {
+  "likelihood": 2,
+  "impact": 3,
+  "why": "a misrouted danger report waits days; acts alone at volume"
+ },
+ "S03": {
+  "likelihood": 2,
+  "impact": 3,
+  "why": "a missed risky site goes uninspected for a week; a planner confirms the list"
+ },
+ "S04": {
+  "likelihood": 3,
+  "impact": 2,
+  "why": "frequent changes; every pull request is reviewed before merge"
+ },
+ "S05": {
+  "likelihood": 2,
+  "impact": 2,
+  "why": "the inspector edits and signs every report"
+ },
+ "S06": {
+  "likelihood": 2,
+  "impact": 1,
+  "why": "internal, no applicant data"
+ },
+ "S07": {
+  "likelihood": 3,
+  "impact": 3,
+  "why": "health data; the case officer's review is fast"
+ },
+ "S08": {
+  "likelihood": 2,
+  "impact": 4,
+  "why": "a wrong approval can lead to an unsafe building"
+ },
+ "S09": {
+  "likelihood": 2,
+  "impact": 1,
+  "why": "finance staff post every invoice by hand"
+ },
+ "S10": {
+  "likelihood": 2,
+  "impact": 1,
+  "why": "transcripts feed quality reviews only"
+ },
+ "S11": {
+  "likelihood": 2,
+  "impact": 2,
+  "why": "dispatchers can reorder"
+ },
+ "S12": {
+  "likelihood": 2,
+  "impact": 3,
+  "why": "employment decisions on personal data"
+ }
+}
