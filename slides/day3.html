@@ -523,6 +523,17 @@ passes = lo > -margin     # the lower bound, never est</code></pre>
   <aside class="notes"><p>A single overall check would have shipped both incidents. C2 is the reason to check each language separately; C5 is the reason a safety check runs on every change, not only on model changes. Ask the room which check their last release had.</p><p>Sources: the solution of Lab 3.4, 95% paired intervals resampling documents.</p></aside>
 </section>
 
+<section class="slide" id="backtest-thin-evidence" data-lo="LO6">
+  <div class="kicker">How sure is the back-test?</div>
+  <h2>Eight releases test the criteria only loosely</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Incidents stopped: 2 of 2</h4><p class="small mb0">Exact 95% interval 16% to 100%. Two incidents show that the criteria stopped these two, not that they stop most incidents.</p></div>
+    <div class="card c-coral flat"><h4>Harmless changes blocked: 1 of 5</h4><p class="small mb0">Exact 95% interval 1% to 72%. One false block in five fits a gate that blocks harmless changes rarely, and one that blocks them often.</p></div>
+  </div>
+  <p class="small mt">Report a back-test as calls on named releases, not as error rates. Each release adds a row: score the criteria again after every incident and once a year.</p>
+  <aside class="notes"><p>The small-set bounds of Day 1 apply to the criteria themselves. The harmless changes are the five that caused no incident: C1, C4, C6, C7, and C8, whose rollback was for cost. C3 never shipped and stays out of both counts. The lower bound for 2 of 2 is 0.025 to the power 1/2, about 0.16. The noise floor on the next slide explains the one false block; these counts say how little eight releases can prove.</p><p>Sources: Clopper and Pearson (1934), The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26(4); the solution of Lab 3.4.</p></aside>
+</section>
+
 <section class="slide" id="backtest-noise-floor" data-lo="LO6">
   <div class="kicker">Why C6 was blocked</div>
   <h2>Run the baseline twice to see what "no change" looks like</h2>
