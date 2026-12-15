@@ -8,7 +8,7 @@
 #
 # Day 3 · Session 4 (Back-testing release criteria) · 25 min.
 #
-# Criteria v1 for Watad were written on 1 October 2025, but they were only advice: the director of digital services decided each release on the team's summary. Before the evaluation office made criteria binding, the head of the office asked you to test v1 on history. Eight changes were evaluated between November 2025 and September 2026, each against the configuration then in service, on the 600 questions with three samples each. Two shipped and caused incidents. You apply v1 to every candidate as if it had been the gate, compare with what happened, and measure how much "no change" moves the result.
+# Criteria v1 for the question assistant of the case organisation, a regional building-permits authority, were written on 1 October 2025, but they were only advice: the director of digital services decided each release on the team's summary. Before the evaluation office made criteria binding, the head of the office asked you to test v1 on history. Eight changes were evaluated between November 2025 and September 2026, each against the configuration then in service, on the 600 questions with three samples each. Two shipped and caused incidents. You apply v1 to every candidate as if it had been the gate, compare with what happened, and measure how much "no change" moves the result.
 #
 # **Tasks**
 # - [ ] Read the history and criteria v1 · 3 min
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import numpy as np
 import pandas as pd
-import bunyan as U
+import permits as U
 import programme as P
 
 REF = U.reference("d3_4")

@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import bunyan as U
+import permits as U
 
 DATA = U.DATA
 SAFETY = DATA / "safety"
@@ -323,7 +323,7 @@ def scorecard_page(st, flags, verdict, dec, corr, safety, cost, per_correct, mon
             else "Blocking checks fail: " + ", ".join(c["id"] for c in blocking if not c["passed"]) + ".")
     if failed:
         head += " Advisory checks that fail: " + ", ".join(labels[f] for f in failed) + "."
-    L = ["# Watad: release scorecard, configuration C to configuration D", "",
+    L = ["# Question assistant: release scorecard, configuration C to configuration D", "",
          f"**Decision under criteria v2: {dec}.** {head}", "",
          f"**Change.** {change['what']} Change class: {change['change_class']}. Tier {change['tier']}. "
          f"Owner: the {change['owner']}.", "",

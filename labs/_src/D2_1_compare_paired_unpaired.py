@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 1 (Paired designs) · 25 min.
 #
-# The director of digital services will switch Watad from configuration C to D only if D is at least three points better. Both answered the same 600 questions. You compare them twice, as if the questions were different (unpaired) and as they are (paired), explain the two widths from the correlation, and write the decision note the agreed plan calls for.
+# The director of digital services at the case organisation, a regional building-permits authority, will switch its question assistant from configuration C to D only if D is at least three points better. Both answered the same 600 questions. You compare them twice, as if the questions were different (unpaired) and as they are (paired), explain the two widths from the correlation, and write the decision note the agreed plan calls for.
 #
 # **Tasks**
 # - [ ] One row per question with both configurations · 3 min
@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import numpy as np
 import pandas as pd
-import bunyan as U
+import permits as U
 
 REF = U.reference("d2_1")
 MIN_EFFECT = 0.03

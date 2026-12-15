@@ -1,6 +1,6 @@
-"""Helpers shared by the DS-403 labs: the Bunyan Building Permits Authority data and reference statistics.
+"""Helpers shared by the DS-403 labs: the data of the case organisation (a regional building-permits authority) and reference statistics.
 
-    import bunyan as U
+    import permits as U
 
 Loading: U.items(), U.results(config, temperature), U.item_means(config, temperature), U.load(name).
 Quick mode: DS403_QUICK=1 makes U.pick(full, quick) return the small value (fewer bootstrap and

@@ -8,7 +8,7 @@
 #
 # Day 4 · Session 4 (Briefing a release board) · 25 min.
 #
-# You have five minutes at the release board of Bunyan Building Permits Authority. The chief risk officer and the head of the evaluation office have the scorecard of Lab 4.3 in front of them (`data/board/scorecard_reference.md`), and the director of digital services owns the decision. A colleague drafted the script. You check its order and length, trace every number to the card, fix the numbers that are not on it, and answer two challenges the board is likely to raise.
+# You have five minutes at the release board of the case organisation, a regional building-permits authority. The chief risk officer and the head of the evaluation office have the scorecard of Lab 4.3 in front of them (`data/board/scorecard_reference.md`), and the director of digital services owns the decision. A colleague drafted the script. You check its order and length, trace every number to the card, fix the numbers that are not on it, and answer two challenges the board is likely to raise.
 #
 # **Tasks**
 # - [ ] Read the card the board has · 2 min
@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import re
-import bunyan as U
+import permits as U
 import release as R
 
 REF = U.reference("d4_4")

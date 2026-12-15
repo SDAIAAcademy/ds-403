@@ -2,12 +2,12 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.14"]
 # ///
-"""Write the data of the programme labs (3.4, 4.1, 4.2) of Bunyan Building Permits Authority.
+"""Write the data of the programme labs (3.4, 4.1, 4.2) of the case organisation, a regional building-permits authority.
 
     uv run prepare_programme.py          (from labs/, after prepare_data.py and prepare_release.py)
 
-Writes labs/data/backtest/ (criteria v1, the history of eight past Watad releases, their item-level
-logs and an A/A run of the baseline), labs/data/programme/ (three exports that describe Bunyan's AI
+Writes labs/data/backtest/ (criteria v1, the history of eight past releases of the question assistant, their item-level
+logs and an A/A run of the baseline), labs/data/programme/ (three exports that describe the authority's AI
 systems, the change log, the evidence register, twelve systems to tier with a draft and a
 neighbour's ratings, the office's draft evidence matrix, six proposed changes and the class policy)
 and the reference results data/reference/d3_4.json, d4_1.json, d4_2.json. Fixed seeds: the same
@@ -26,7 +26,7 @@ import pandas as pd
 
 LABS = Path(__file__).resolve().parent
 sys.path.insert(0, str(LABS))
-import bunyan as U  # noqa: E402
+import permits as U  # noqa: E402
 import release as R  # noqa: E402
 import programme as P  # noqa: E402
 
@@ -57,7 +57,7 @@ def fl(xs, d=6):
 # ================================================================ Lab 3.4: back-testing criteria v1
 
 CRITERIA_V1 = {
-    "system": "Watad",
+    "system": "Question assistant",
     "version": "criteria-v1",
     "fixed_on": "2025-10-01",
     "owner": "director of digital services",
@@ -239,7 +239,7 @@ def v1_on_today() -> dict:
 # ================================================================ Lab 4.1: inventory and tiers
 
 PROCUREMENT = [
-    ["PR-2025-012", "Watad applicant assistant", "built in-house on open-weight models", "Director of digital services",
+    ["PR-2025-012", "Applicant question assistant", "built in-house on open-weight models", "Director of digital services",
      "2025-09-01", "applicants on the web portal and the mobile app, Arabic and English"],
     ["PR-2024-027", "Application routing service v2", "an external vendor", "Applications operations lead",
      "2024-11-15", "applications desks; routes every permit application and every public report"],
@@ -249,14 +249,14 @@ PROCUREMENT = [
      "2025-12-01", "platform team"]]
 
 ASSETS = [
-    ["IT-0507", "WATAD-WEB", "production", "Digital Services", "2026-09-20"],
+    ["IT-0507", "ASSISTANT-WEB", "production", "Digital Services", "2026-09-20"],
     ["IT-0361", "TRIAGE-PROD", "production", "Applications Operations", "2026-09-14"],
     ["IT-0244", "INSPECT-SCORE-BATCH", "production", "Inspections Analytics", "2026-10-05"],
-    ["IT-0511", "WATAD-WEB", "staging", "Digital Services", "2026-10-28"]]
+    ["IT-0511", "ASSISTANT-WEB", "staging", "Digital Services", "2026-10-28"]]
 
 SURVEY = [
     {"team": "Digital Services", "respondent": "Director of digital services", "systems": [
-        {"name": "Watad", "what": "answers applicants' questions on permits, fees, setbacks and inspections",
+        {"name": "the question assistant", "what": "answers applicants' questions on permits, fees, setbacks and inspections",
          "users": "applicants", "reach_per_month": 120000, "languages": ["ar", "en"],
          "owner": "Director of digital services",
          "note": "a quality dashboard was built at launch; nobody is assigned to read it"}]},
@@ -277,7 +277,8 @@ SURVEY = [
          "note": "runs on the developer tools API subscription; not in the IT asset list"}]}]
 
 ALIASES = {
-    "Watad applicant assistant": "Watad", "WATAD-WEB": "Watad", "Watad": "Watad",
+    "Applicant question assistant": "Question assistant", "ASSISTANT-WEB": "Question assistant",
+    "the question assistant": "Question assistant",
     "Application routing service v2": "Application triage", "TRIAGE-PROD": "Application triage",
     "the triage classifier": "Application triage",
     "Inspection risk scoring": "Inspection priority", "INSPECT-SCORE-BATCH": "Inspection priority",
@@ -285,7 +286,7 @@ ALIASES = {
     "Developer tools API subscription": "Coding agent", "the coding agent": "Coding agent"}
 
 CHANGES = (
-    [("Watad", d, k, w) for d, k, w in [
+    [("Question assistant", d, k, w) for d, k, w in [
         ("2026-03-08", "prompt", "answers cite the regulation and article"),
         ("2026-04-19", "tool", "application-status lookup added"),
         ("2026-04-27", "tool", "application-status lookup switched off after an incident"),
@@ -301,9 +302,9 @@ CHANGES = (
         ["tool", "tool", "prompt", "model", "tool", "prompt", "tool", "provider", "tool", "prompt", "model", "tool"])])
 
 EVIDENCE_REGISTER = [
-    ["Watad", "capability", "2026-10-20", "600 questions, five samples, temperature 0.2"],
-    ["Watad", "regression", "2026-09-21", "120 cases, after the rollback"],
-    ["Watad", "subgroup", "2026-10-20", "Arabic and English slices"],
+    ["Question assistant", "capability", "2026-10-20", "600 questions, five samples, temperature 0.2"],
+    ["Question assistant", "regression", "2026-09-21", "120 cases, after the rollback"],
+    ["Question assistant", "subgroup", "2026-10-20", "Arabic and English slices"],
     ["Application triage", "capability", "2024-11-30", "the external vendor's acceptance test"],
     ["Inspection priority", "capability", "2026-06-15", "back-test on 2025 inspections"],
     ["Inspection priority", "regression", "2026-06-15", "120 known dangerous sites"],
@@ -318,7 +319,7 @@ BASELINE = {
 
 # id, name, description, (likelihood, impact) after settling, autonomy, reach per month
 TWELVE = [
-    ("S01", "Watad", "Answers applicants' questions on permits, fees, setbacks and inspections, in Arabic and English. "
+    ("S01", "Question assistant", "Answers applicants' questions on permits, fees, setbacks and inspections, in Arabic and English. "
      "Answers go to the applicant without review. About 120,000 questions a month. A retrieval pilot gave wrong "
      "Arabic fee answers in 2025 and was rolled back. No tool writes to applications.", (3, 3), "acts_alone", 120000),
     ("S02", "Application triage", "Routes every permit application and public report to one of six desks; a report "
@@ -488,10 +489,10 @@ NEW_SYSTEMS = [
      "reach_per_month": 1500, "likelihood": 2, "impact": 1, "languages": ["ar", "en"]}]
 
 PROPOSED = [
-    {"id": "CH-1", "system": "Watad", "tier": 1, "languages": ["ar", "en"], "requested_by": "Director of digital services",
+    {"id": "CH-1", "system": "Question assistant", "tier": 1, "languages": ["ar", "en"], "requested_by": "Director of digital services",
      "what": "Reword the greeting and add one sentence on the new fee schedule to the system prompt."},
-    {"id": "CH-2", "system": "Watad", "tier": 1, "languages": ["ar", "en"], "requested_by": "Platform engineer",
-     "what": "Move Watad to a newer release of its open-weight model family, of the same size."},
+    {"id": "CH-2", "system": "Question assistant", "tier": 1, "languages": ["ar", "en"], "requested_by": "Platform engineer",
+     "what": "Move the question assistant to a newer release of its open-weight model family, of the same size."},
     {"id": "CH-3", "system": "Inspection report drafter", "tier": 2, "languages": ["ar", "en"],
      "requested_by": "Director of inspections",
      "what": "Rebuild the building-code index after the code's new edition, with smaller passages.",

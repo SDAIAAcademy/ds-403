@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 1 (An evaluation is a sample) · 25 min.
 #
-# Watad, the question assistant of **Bunyan Building Permits Authority**, answered 600 regulation questions. You compute configuration D's pass rate, put a 95% interval on it twice (the formula and the bootstrap), and write the score the way a reader should see it. The logs are synthetic; no model call is made.
+# The question assistant of **a regional building-permits authority** (the case organisation) answered 600 regulation questions. You compute configuration D's pass rate, put a 95% interval on it twice (the formula and the bootstrap), and write the score the way a reader should see it. The logs are synthetic; no model call is made.
 #
 # **AI use.** Compute the formula standard error of step 2 by hand first, with a calculator and no assistant, then check it in code. In the rest of the labs an AI tutor may give hints, not finished code.
 #
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import bunyan as U
+import permits as U
 
 REF = U.reference("d1_1")
 print("quick mode:", U.QUICK)

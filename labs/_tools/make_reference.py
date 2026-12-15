@@ -19,7 +19,7 @@ import pandas as pd
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import bunyan as U  # noqa: E402
+import permits as U  # noqa: E402
 
 OUT = U.DATA / "reference"
 
@@ -87,7 +87,7 @@ def day1() -> None:
     # a worked analysis plan for C against D: an example for the capstone's plan.json
     template = json.loads((U.DATA / "plan_template.json").read_text(encoding="utf-8"))
     plan = {**template,
-            "title": "Watad release: configuration D against configuration C",
+            "title": "Question assistant release: configuration D against configuration C",
             "owner": "evaluation statistician", "date_committed": "2026-11-15",
             "question": "Is D's pass rate at least three points higher than C's on the regulation task set?",
             "systems": ["C", "D"],

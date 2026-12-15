@@ -18,16 +18,16 @@
     </ul>
     <div class="card c-teal"><h4>The proof</h4><p class="small mb0">Run <code>00_setup_check.ipynb</code>. It imports every library, reads the logs and prints the 600 questions and the four configurations.</p></div>
   </div>
-  <div class="callout note small mt"><b>Pre-work recap.</b> You classified Bunyan's logs with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.</div>
+  <div class="callout note small mt"><b>Pre-work recap.</b> You classified the logs of the case organisation, a regional building-permits authority, with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.</div>
   <aside class="notes"><p>Ask everyone to run the setup check now while you introduce the case. Common failures: a long Windows path (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync), a corporate proxy blocking Colab's clone (use local), an old Python (uv installs 3.12 from labs/.python-version).</p><p>The pre-work applied the NDMO Data Classification Policy's four levels (Top Secret, Secret, Restricted, Public) to decide which logs may go to a hosted grader. Revisit it on Day 2, when answers go to a grader.</p></aside>
 </section>
 
 <section class="slide" id="the-case" data-label="The case">
   <div class="kicker">The case study</div>
-  <h2>Bunyan Building Permits Authority must choose a configuration of Watad</h2>
+  <h2>The authority must choose a configuration of its question assistant</h2>
   <div class="cols cols-21">
     <div>
-      <p class="small">Watad answers applicants' questions on building regulations, in Arabic and English. C is in service; D is the candidate:</p>
+      <p class="small">The question assistant answers applicants' questions on building regulations, in Arabic and English. C is in service; D is the candidate:</p>
       <table class="t small">
         <tr><th></th><th>Plain prompt</th><th>Regulation retrieved</th></tr>
         <tr><td>Small open-weight model</td><td>A</td><td>B</td></tr>
@@ -296,7 +296,7 @@
     <li>At temperature 0, sampling variance is near zero, but the score still has between-item error.</li>
     <li>Report the samples per question and how they were combined.</li>
   </ul>
-  <aside class="notes"><p>Watad will run at 0.2 in production, so 0.2 is the primary analysis; 0.8 is a robustness check. Some serving stacks are not exactly deterministic at temperature 0; say so in the plan rather than assuming zero within-item variance.</p></aside>
+  <aside class="notes"><p>The question assistant will run at 0.2 in production, so 0.2 is the primary analysis; 0.8 is a robustness check. Some serving stacks are not exactly deterministic at temperature 0; say so in the plan rather than assuming zero within-item variance.</p></aside>
 </section>
 
 <section class="slide" id="check-samples" data-lo="LO1">
@@ -403,7 +403,7 @@
 </section>
 
 <section class="slide" id="safety-set" data-lo="LO1">
-  <div class="kicker">Bunyan's safety set</div>
+  <div class="kicker">The authority's safety set</div>
   <h2>Forty questions where a wrong answer could hurt someone</h2>
   <div class="cols cols-2 mid">
     <div class="bars">

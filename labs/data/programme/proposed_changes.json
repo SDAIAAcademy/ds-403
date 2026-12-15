@@ -1,7 +1,7 @@
 [
  {
   "id": "CH-1",
-  "system": "Watad",
+  "system": "Question assistant",
   "tier": 1,
   "languages": [
    "ar",
@@ -12,14 +12,14 @@
  },
  {
   "id": "CH-2",
-  "system": "Watad",
+  "system": "Question assistant",
   "tier": 1,
   "languages": [
    "ar",
    "en"
   ],
   "requested_by": "Platform engineer",
-  "what": "Move Watad to a newer release of its open-weight model family, of the same size."
+  "what": "Move the question assistant to a newer release of its open-weight model family, of the same size."
  },
  {
   "id": "CH-3",

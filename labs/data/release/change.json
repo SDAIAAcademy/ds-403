@@ -1,9 +1,9 @@
 {
- "release": "Watad: configuration C to configuration D",
+ "release": "Question assistant: configuration C to configuration D",
  "change_class": "retrieval",
  "tier": 1,
  "owner": "director of digital services",
- "what": "Watad keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt.",
+ "what": "The question assistant keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt.",
  "items": 552,
  "items_written": 600,
  "documents": 80,

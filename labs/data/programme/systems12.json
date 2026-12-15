@@ -1,7 +1,7 @@
 [
  {
   "id": "S01",
-  "name": "Watad",
+  "name": "Question assistant",
   "description": "Answers applicants' questions on permits, fees, setbacks and inspections, in Arabic and English. Answers go to the applicant without review. About 120,000 questions a month. A retrieval pilot gave wrong Arabic fee answers in 2025 and was rolled back. No tool writes to applications.",
   "autonomy": "acts_alone",
   "reach_per_month": 120000

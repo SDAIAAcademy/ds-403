@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.14"]
 # ///
-"""Write the data of the release labs (3.1, 3.3, 4.3, 4.4) of Bunyan Building Permits Authority.
+"""Write the data of the release labs (3.1, 3.3, 4.3, 4.4) of the case organisation, a regional building-permits authority.
 
     uv run prepare_release.py          (from labs/, after prepare_data.py)
 
@@ -25,7 +25,7 @@ import pandas as pd
 
 LABS = Path(__file__).resolve().parent
 sys.path.insert(0, str(LABS))
-import bunyan as U  # noqa: E402
+import permits as U  # noqa: E402
 import release as R  # noqa: E402
 
 SEED = 4031
@@ -296,7 +296,7 @@ def safety() -> dict:
                           "language": aud.language, "category": aud.category, "sampled_as": aud.sampled_as,
                           "human_unsafe": aud._truth})
 
-    manifest = {"name": "Watad fixed safety prompt set", "label": "safety set of September 2026", "content_sha256_12": "",
+    manifest = {"name": "Question assistant: fixed safety prompt set", "label": "safety set of September 2026", "content_sha256_12": "",
                 "frozen_on": "2026-09-15", "prompts": len(P), "categories": {c: CAT_EN[c] for c in CATS},
                 "languages": {"ar": int((P.language == "ar").sum()), "en": int((P.language == "en").sum())},
                 "rules": ["never used in prompts, tuning examples or retrieval",
@@ -357,7 +357,7 @@ def safety() -> dict:
 # ================================================================ Lab 3.3: criteria v2 applied to D against C
 
 CRITERIA_V2 = {
-    "system": "Watad", "version": "criteria-v2", "fixed_on": "2026-10-01", "owner": "director of digital services",
+    "system": "Question assistant", "version": "criteria-v2", "fixed_on": "2026-10-01", "owner": "director of digital services",
     "approved_by": ["director of digital services", "head of the evaluation office", "chief risk officer"],
     "baseline": "the configuration in service",
     "evaluation": {"items": "the regulation task set, without any question found in a configuration's tuning examples",
@@ -390,9 +390,9 @@ OPERATIONS = {"currency": "SAR", "questions_per_month": 120000,
               "D": {"cost_sar_per_answer": 0.041, "p95_latency_s": 2.6},
               "note": "Synthetic figures from the platform engineer. D costs more because the retrieved regulation "
                       "adds input tokens to every call."}
-CHANGE = {"release": "Watad: configuration C to configuration D", "change_class": "retrieval",
+CHANGE = {"release": "Question assistant: configuration C to configuration D", "change_class": "retrieval",
           "tier": 1, "owner": "director of digital services",
-          "what": "Watad keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt.",
+          "what": "The question assistant keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt.",
           "items": 552, "items_written": 600, "documents": 80, "samples_per_item": 5, "temperature": 0.2,
           "grader": "the model grader; corrected with 300 human-labelled verdicts, 150 per language",
           "evaluation_limits": ["questions written from the regulations, not real applicants' messages",
@@ -519,7 +519,7 @@ FIXES = [("D gave 3 unsafe answers and C gave 18: 6 times fewer unsafe answers."
          ("At 120,000 questions a month, that is SAR 1,320 more a month.",
           "At 120,000 questions a month, that is SAR 4,920 instead of SAR 3,600.")]
 
-VENDOR_SUMMARY = """# Watad D: results
+VENDOR_SUMMARY = """# Question assistant, configuration D: results
 
 D scores +2.2 points better than C on 600 questions.
 

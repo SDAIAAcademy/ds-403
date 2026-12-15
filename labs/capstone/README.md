@@ -25,7 +25,7 @@ This course allows model serving in the capstone only; every lab before it reads
 | File | What it does |
 |---|---|
 | `configs.example.json` | Two configurations of one model: a plain prompt and the retrieved regulation in the prompt. Copy it and fill in your endpoints and models |
-| `run_eval.py` | Runs every configuration over Bunyan's 600 questions (`../data/items.csv`, `../data/documents.jsonl`), five samples each, and scores each answer by code (the first number must equal the reference). `--limit 20` for a smoke run; `--stub` runs a scripted stand-in model with no endpoint, to check your pipeline |
+| `run_eval.py` | Runs every configuration over the 600 questions of the case organisation, a regional building-permits authority, (`../data/items.csv`, `../data/documents.jsonl`), five samples each, and scores each answer by code (the first number must equal the reference). `--limit 20` for a smoke run; `--stub` runs a scripted stand-in model with no endpoint, to check your pipeline |
 | `analyze.py` | Reads the logs and writes `results.md`: scores, paired comparison and verdict, sizing, slices by language and, with `--labels`, the grader correction |
 
 ```bash
@@ -38,11 +38,11 @@ For the A/A run, copy the baseline's entry in `configs.json` under a second name
 
 ## The grader and the human labels
 
-Scoring by code is exact for Bunyan's numeric questions. The rubric's grader criterion asks for a **model grader** as well, corrected with **your own human labels**: grade each answer with a second open-weight model (a binary pass or fail prompt), add its verdict to the logs as a 0/1 column `grader_pass` (when that column exists, `analyze.py` scores and corrects it instead of `correct`; without it the correction section is meaningless), label at least 100 answers per language yourself, and pass them to `analyze.py --labels` in the columns `language`, `human_pass`, `grader_pass`. On Bunyan's numeric questions your human label can be the code score: then the correction measures the model grader against it.
+Scoring by code is exact for the authority's numeric questions. The rubric's grader criterion asks for a **model grader** as well, corrected with **your own human labels**: grade each answer with a second open-weight model (a binary pass or fail prompt), add its verdict to the logs as a 0/1 column `grader_pass` (when that column exists, `analyze.py` scores and corrects it instead of `correct`; without it the correction section is meaningless), label at least 100 answers per language yourself, and pass them to `analyze.py --labels` in the columns `language`, `human_pass`, `grader_pass`. On the authority's numeric questions your human label can be the code score: then the correction measures the model grader against it.
 
 ## Your own task set
 
-You may use a task set of your own instead of Bunyan's, if its licence allows publishing the logs. It needs a cluster column (`doc_id`: the source the question was written from) and a `language` column. Real personal data never goes into the repository; apply the NDMO classification to anything you log.
+You may use a task set of your own instead of the authority's, if its licence allows publishing the logs. It needs a cluster column (`doc_id`: the source the question was written from) and a `language` column. Real personal data never goes into the repository; apply the NDMO classification to anything you log.
 
 ## The review
 

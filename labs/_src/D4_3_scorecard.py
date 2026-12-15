@@ -8,7 +8,7 @@
 #
 # Day 4 · Session 3 (Scorecards with uncertainty) · 25 min.
 #
-# The release board of Bunyan Building Permits Authority reads one page per release: the chief risk officer and the head of the evaluation office decide from it, and the director of digital services owns the outcome. You build Watad's page for the change from C to D from the evaluation's own files: the paired intervals, the verdict of Lab 3.3, the grader correction, the safety result of Lab 3.1 and the operating costs. The page leads with the decision, and a validator checks that nothing the board needs is missing.
+# The release board of the case organisation, a regional building-permits authority, reads one page per release: the chief risk officer and the head of the evaluation office decide from it, and the director of digital services owns the outcome. You build the question assistant's page for the change from C to D from the evaluation's own files: the paired intervals, the verdict of Lab 3.3, the grader correction, the safety result of Lab 3.1 and the operating costs. The page leads with the decision, and a validator checks that nothing the board needs is missing.
 #
 # **Tasks**
 # - [ ] The results table with paired intervals · 4 min
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import re
 import numpy as np
 import pandas as pd
-import bunyan as U
+import permits as U
 import release as R
 
 REF = U.reference("d4_3")
@@ -163,7 +163,7 @@ def page(st, flags, verdict, dec, corr, safety, cost, per_correct, monthly, chan
             else "Blocking checks fail: " + ", ".join(c["id"] for c in blocking if not c["passed"]) + ".")
     if failed:
         head += " Advisory checks that fail: " + ", ".join(labels[f] for f in failed) + "."
-    L = ["# Watad: release scorecard, configuration C to configuration D", "",
+    L = ["# Question assistant: release scorecard, configuration C to configuration D", "",
          f"**Decision under criteria v2: {dec}.** {head}", "",
          f"**Change.** {change['what']} Change class: {change['change_class']}. Tier {change['tier']}. "
          f"Owner: the {change['owner']}.", "",

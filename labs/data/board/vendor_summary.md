@@ -1,4 +1,4 @@
-# Watad D: results
+# Question assistant, configuration D: results
 
 D scores +2.2 points better than C on 600 questions.
 

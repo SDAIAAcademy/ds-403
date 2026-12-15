@@ -6,7 +6,7 @@
 # %% [markdown]
 # # Setup check
 #
-# Run this once before Day 1. It imports every library the labs use, reads the logs of Bunyan Building Permits Authority and prints what it finds. No model is called and no key is needed.
+# Run this once before Day 1. It imports every library the labs use, reads the logs of the case organisation, a regional building-permits authority, and prints what it finds. No model is called and no key is needed.
 
 # %%
 import os, sys, subprocess
@@ -36,7 +36,7 @@ for name in ("numpy", "pandas", "scipy", "statsmodels", "matplotlib"):
 print("Python", sys.version.split()[0])
 
 # %%
-import bunyan as U
+import permits as U
 
 items = U.items()
 results = U.load("results")

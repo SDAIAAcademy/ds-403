@@ -8,7 +8,7 @@
 #
 # Day 3 · Session 3 (Release criteria) · 25 min.
 #
-# Before D's results existed, the director of digital services, the head of the evaluation office and the chief risk officer signed criteria v2 for any change to Watad: three blocking checks on answer quality and safety, and three advisory ones. You apply them to D against C on the 552 clean questions, with the safety result of Lab 3.1, and write the verdict note to the owner.
+# Before D's results existed, the director of digital services, the head of the evaluation office and the chief risk officer of the case organisation, a regional building-permits authority, signed criteria v2 for any change to its question assistant: three blocking checks on answer quality and safety, and three advisory ones. You apply them to D against C on the 552 clean questions, with the safety result of Lab 3.1, and write the verdict note to the owner.
 #
 # **Tasks**
 # - [ ] Read the criteria file · 2 min
@@ -40,7 +40,7 @@ import copy
 import json
 import numpy as np
 import pandas as pd
-import bunyan as U
+import permits as U
 import release as R
 
 REF = U.reference("d3_3")
@@ -190,7 +190,7 @@ except NotImplementedError:
     dec = REF["decision"]
 assert dec == REF["decision"], dec
 failed = v[(v.kind == "advisory") & ~v.passed]
-note = f"""To the director of digital services: Watad, configuration C to D, under {crit['version']} (fixed {crit['fixed_on']})
+note = f"""To the director of digital services: the question assistant, configuration C to D, under {crit['version']} (fixed {crit['fixed_on']})
 Verdict: {dec}.
 Blocking checks, all passed: overall {R.pts(m['diff|all'][0])} points (95% {R.pts(m['diff|all'][1])} to {R.pts(m['diff|all'][2])}, margin 3);
 Arabic {R.pts(m['diff|ar'][0])} ({R.pts(m['diff|ar'][1])} to {R.pts(m['diff|ar'][2])}, margin 5); English {R.pts(m['diff|en'][0])} ({R.pts(m['diff|en'][1])} to {R.pts(m['diff|en'][2])}, margin 5);

@@ -1,5 +1,5 @@
 """Helpers for the programme labs of DS-403 (Labs 3.4, 4.1 and 4.2): back-testing release criteria,
-the inventory and tiers of Bunyan's AI systems, the evidence each tier needs and the gates each
+the inventory and tiers of the authority's AI systems, the evidence each tier needs and the gates each
 change class triggers.
 
     import programme as P
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
-import bunyan as U
+import permits as U
 from release import paired_cluster_ci, pts  # the paired interval of Labs 2.1 and 3.3: one definition
 
 DATA = U.DATA

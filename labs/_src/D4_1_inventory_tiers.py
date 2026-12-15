@@ -4,11 +4,11 @@
 # ///
 
 # %% [markdown]
-# # Lab 4.1 · An inventory of Bunyan's AI systems, then tiers
+# # Lab 4.1 · An inventory of the authority's AI systems, then tiers
 #
 # Day 4 · Session 1 (Inventory and risk tiers) · 25 min.
 #
-# Watad is one of several AI systems at Bunyan Building Permits Authority. Before the evaluation office writes criteria for any other system, the head of the office wants one row per system: who owns it, who it reaches, how often it changes and which evidence it lacks. Three exports describe the four systems the teams use most, and they disagree. Then you tier twelve systems with the office's rule, and settle two disagreements with a neighbour's ratings.
+# The question assistant is one of several AI systems at the case organisation, a regional building-permits authority. Before the evaluation office writes criteria for any other system, the head of the office wants one row per system: who owns it, who it reaches, how often it changes and which evidence it lacks. Three exports describe the four systems the teams use most, and they disagree. Then you tier twelve systems with the office's rule, and settle two disagreements with a neighbour's ratings.
 #
 # **Tasks**
 # - [ ] Read the three exports · 2 min
@@ -36,7 +36,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import bunyan as U
+import permits as U
 import programme as P
 
 REF = U.reference("d4_1")
@@ -64,7 +64,7 @@ for team in survey:
 #
 # ## 2 · One row per system: an alias table
 #
-# ✏️ **Exercise** · `make_aliases()` maps every name in the three exports to one of `Watad`, `Application triage`, `Inspection priority`, `Coding agent`. `canonical(name)` then raises `KeyError` for a name nobody mapped: a new name is a question for its owner, not a guess.
+# ✏️ **Exercise** · `make_aliases()` maps every name in the three exports to one of `Question assistant`, `Application triage`, `Inspection priority`, `Coding agent`. `canonical(name)` then raises `KeyError` for a name nobody mapped: a new name is a question for its owner, not a guess.
 
 # %%
 NAMES = sorted(set(procurement.product_name) | set(assets.service_name) | {s["name"] for t in survey for s in t["systems"]})
@@ -74,7 +74,8 @@ print(NAMES)
 def make_aliases() -> dict[str, str]:
     # BEGIN SOLUTION
     return {
-        "Watad applicant assistant": "Watad", "WATAD-WEB": "Watad", "Watad": "Watad",
+        "Applicant question assistant": "Question assistant", "ASSISTANT-WEB": "Question assistant",
+        "the question assistant": "Question assistant",
         "Application routing service v2": "Application triage", "TRIAGE-PROD": "Application triage",
         "the triage classifier": "Application triage",
         "Inspection risk scoring": "Inspection priority", "INSPECT-SCORE-BATCH": "Inspection priority",

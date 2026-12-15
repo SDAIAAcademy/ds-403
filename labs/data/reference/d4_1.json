@@ -1,8 +1,8 @@
 {
  "aliases": {
-  "Watad applicant assistant": "Watad",
-  "WATAD-WEB": "Watad",
-  "Watad": "Watad",
+  "Applicant question assistant": "Question assistant",
+  "ASSISTANT-WEB": "Question assistant",
+  "the question assistant": "Question assistant",
   "Application routing service v2": "Application triage",
   "TRIAGE-PROD": "Application triage",
   "the triage classifier": "Application triage",
@@ -16,14 +16,14 @@
   "Application triage",
   "Coding agent",
   "Inspection priority",
-  "Watad"
+  "Question assistant"
  ],
  "no_server": [
   "Coding agent"
  ],
  "inventory": [
   {
-   "system": "Watad",
+   "system": "Question assistant",
    "owner": "Director of digital services",
    "users": "applicants",
    "reach_per_month": 120000,

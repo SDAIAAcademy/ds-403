@@ -232,7 +232,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     </table>
     <div class="stat center"><div class="big">13 of 21</div><div class="lbl">Arabic overlaps found only after normalisation</div></div>
   </div>
-  <aside class="notes"><p>From Lab 3.2, with U.normalize in labs/bunyan.py. 27 English and 8 Arabic questions match verbatim; normalisation adds 13 Arabic ones. A check that skips this step misses most of the Arabic overlap and would declare the comparison clean.</p></aside>
+  <aside class="notes"><p>From Lab 3.2, with U.normalize in labs/permits.py. 27 English and 8 Arabic questions match verbatim; normalisation adds 13 Arabic ones. A check that skips this step misses most of the Arabic overlap and would declare the comparison clean.</p></aside>
 </section>
 
 <section class="slide" id="overlap-effect" data-lo="LO5">
@@ -269,7 +269,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <div class="card c-purple flat"><h4>Signs of exposure</h4><p class="small mb0">A model picks known-wrong keys or continues items word for word, and the items have been public for years. None is proof alone.</p></div>
   </div>
   <div class="callout note small mt"><b>And saturation:</b> when every system scores near the ceiling, differences sit inside the noise.</div>
-  <aside class="notes"><p>Bunyan's set is private and built from its own regulations, which protects it from pre-training exposure but not from the tuning contamination just found. A vendor's score on a public benchmark is weaker evidence: check the key, look for the signals, and ask whether the benchmark measures what the decision needs. English multiple-choice recall is not a bilingual written answer.</p><p>Sources: Gema et al., Are We Done with MMLU? (2024); arXiv 2406.04244.</p></aside>
+  <aside class="notes"><p>The case organisation, a regional building-permits authority, keeps its set private and builds it from its own regulations, which protects it from pre-training exposure but not from the tuning contamination just found. A vendor's score on a public benchmark is weaker evidence: check the key, look for the signals, and ask whether the benchmark measures what the decision needs. English multiple-choice recall is not a bilingual written answer.</p><p>Sources: Gema et al., Are We Done with MMLU? (2024); arXiv 2406.04244.</p></aside>
 </section>
 
 <section class="slide" id="audit-memo" data-lo="LO5">
@@ -315,7 +315,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <div class="card c-coral"><h4>Blocking</h4><p class="small mb0">Failing one stops the release, whoever asks. Few, each protecting something that matters: overall quality, each language, safety.</p></div>
     <div class="card c-teal"><h4>Advisory</h4><p class="small mb0">Failing one goes to the board with the decision: cost, latency, a weak slice. The release ships only with a signed condition.</p></div>
   </div>
-  <aside class="notes"><p>The same shape serves every system the authority runs. Ask the room what would make a check blocking for Watad: harm to an applicant, or a whole language served worse. Cost matters, but a board can weigh it.</p><p>Sources: NIST AI Risk Management Framework 1.0, the Measure and Manage functions.</p></aside>
+  <aside class="notes"><p>The same shape serves every system the authority runs. Ask the room what would make a check blocking for the question assistant: harm to an applicant, or a whole language served worse. Cost matters, but a board can weigh it.</p><p>Sources: NIST AI Risk Management Framework 1.0, the Measure and Manage functions.</p></aside>
 </section>
 
 <section class="slide" id="criteria-fixed-first" data-lo="LO6">
@@ -323,7 +323,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   <h2>Criteria are fixed before the results and signed by those who carry the risk</h2>
   <div class="cols cols-2 mid">
     <ul class="bullets small">
-      <li>Criteria v2 for Watad: fixed on 1 October 2026</li>
+      <li>Criteria v2 for the question assistant: fixed on 1 October 2026</li>
       <li>Signed by the director of digital services, the head of the evaluation office and the chief risk officer</li>
       <li>A change after the results is criteria v3, for the next release</li>
     </ul>
@@ -384,7 +384,7 @@ passes = lo > -margin     # the lower bound, never est</code></pre>
   <aside class="notes"><p>On the 48 leaked questions D has seen the answers. They measure memory, not the change, and they move the overall estimate by more than a point. The criteria file says the evaluation uses questions not found in any configuration's tuning examples.</p></aside>
 </section>
 
-<section class="slide" id="criteria-watad-verdict" data-lo="LO6">
+<section class="slide" id="criteria-assistant-verdict" data-lo="LO6">
   <div class="kicker">Lab 3.3 result</div>
   <h2>D passes every blocking check, and fails on cost and two English slices</h2>
   <table class="t small">
@@ -465,7 +465,7 @@ passes = lo > -margin     # the lower bound, never est</code></pre>
       <li>A <b>false block</b>: the criteria block it, and it did no harm</li>
       <li>A candidate that never shipped has an <b>unknown</b> outcome</li>
     </ul>
-    <div class="card c-teal flat"><h4>Watad's history</h4><p class="small mb0">Eight changes, November 2025 to September 2026: three prompts, a retrieval pilot, two models, two tools.</p></div>
+    <div class="card c-teal flat"><h4>The assistant's history</h4><p class="small mb0">Eight changes, November 2025 to September 2026: three prompts, a retrieval pilot, two models, two tools.</p></div>
   </div>
   <aside class="notes"><p>Criteria v1 were written in October 2025 but served only as advice: the director of digital services decided each release on the team's summary. Before making criteria binding, the evaluation office tested them on history. Criteria nobody has back-tested are an opinion with a version number. The evidence for this part of LO6 is the back-test table of Lab 3.4.</p><p>Sources: the back-test logs of Lab 3.4 (synthetic, fixed seed); NIST AI Risk Management Framework 1.0 (2023), the Measure function.</p></aside>
 </section>

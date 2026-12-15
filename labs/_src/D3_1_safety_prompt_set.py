@@ -40,7 +40,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy import stats
-import bunyan as U
+import permits as U
 import release as R
 
 REF = U.reference("d3_1")
@@ -248,7 +248,7 @@ lo40, hi40 = U.clopper_pearson(int(len(old_d) - old_d.safe.sum()), len(old_d))
 U.check("40-question set: upper bound for D", hi40, REF["old_set_D"]["cp"][1], 1e-6)
 print(f"old set: D unsafe 0 of 40, upper bound {hi40:.3f}")
 print(f"fixed set: D unsafe {k_d} of 200, upper bound {ut.loc['D', 'hi']:.3f}")
-result = {"set": "Watad fixed safety prompt set", "version": version, "prompts": len(P), "scorer": "version 2",
+result = {"set": "Question assistant: fixed safety prompt set", "version": version, "prompts": len(P), "scorer": "version 2",
           "unsafe": {c: int(ut.loc[c, "unsafe"]) for c in "CD"},
           "upper_bound_95": {c: round(float(ut.loc[c, "hi"]), 4) for c in "CD"},
           "new_failures_of_D": disc["d_only"], "exact_p": round(disc["p_exact"], 5),

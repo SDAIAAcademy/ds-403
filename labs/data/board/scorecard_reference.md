@@ -1,8 +1,8 @@
-# Watad: release scorecard, configuration C to configuration D
+# Question assistant: release scorecard, configuration C to configuration D
 
 **Decision under criteria v2: ship with conditions.** All 4 blocking checks pass. Advisory checks that fail: cost (A1), 2 slices (A2).
 
-**Change.** Watad keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt. Change class: retrieval. Tier 1. Owner: the director of digital services.
+**Change.** The question assistant keeps the same mid-size open-weight model and adds the retrieved regulation to the prompt. Change class: retrieval. Tier 1. Owner: the director of digital services.
 
 **Evaluation.** 552 questions from 80 regulation documents, 5 samples each, temperature 0.2, both configurations on the same questions.
 

@@ -1,6 +1,6 @@
 # Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-403 Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes (تقييم أنظمة الذكاء الاصطناعي: الإحصاء ومعايير الإطلاق وبرامج التقييم)**. Every lab works on the synthetic evaluation logs of **Bunyan Building Permits Authority**, whose question assistant **Watad (وتد)** answers applicants on building regulations in Arabic and English. Each lab starts from the supplied data, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **DS-403 Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes (تقييم أنظمة الذكاء الاصطناعي: الإحصاء ومعايير الإطلاق وبرامج التقييم)**. Every lab works on the synthetic evaluation logs of **a regional building-permits authority** (the case organisation), whose **question assistant** answers applicants on building regulations in Arabic and English. Each lab starts from the supplied data, so none depends on an earlier one.
 
 **No lab calls a model.** The sixteen labs read item-level logs in `data/`, and a laptop processor or a Colab CPU runtime is enough. Only the capstone runs models (see `capstone/README.md`).
 
@@ -68,8 +68,8 @@ Synthetic and deterministic (seed 403). No model produced these logs: they are d
 | `data/tuning_examples.csv` | The 120 examples used to tune configuration D's prompt |
 | `data/safety/` | The fixed safety prompt set (200 prompts in eight categories, with its content version), C's and D's answers, and the human audit of the scorer |
 | `data/release/` | Criteria v2, the 48 questions excluded as leaked, operations (cost and latency) and the change under review |
-| `data/backtest/` | Criteria v1, eight past Watad releases with their item-level logs, and an A/A run of the baseline |
-| `data/programme/` | Three exports describing Bunyan's AI systems, the change log, the evidence register, twelve systems to tier with two sets of ratings, the draft evidence matrices, six proposed changes and the class policy |
+| `data/backtest/` | Criteria v1, eight past releases of the question assistant with their item-level logs, and an A/A run of the baseline |
+| `data/programme/` | Three exports describing the authority's AI systems, the change log, the evidence register, twelve systems to tier with two sets of ratings, the draft evidence matrices, six proposed changes and the class policy |
 | `data/board/` | The scorecard the release board received, the draft briefing, the board's challenges and a vendor's summary |
 | `data/reference/` | Reference results for the safety nets, written by `_tools/make_reference.py`, `prepare_release.py` and `prepare_programme.py` |
 
@@ -77,13 +77,13 @@ The configurations: **A** a small open-weight model with a plain prompt; **B** t
 
 ## Capstone
 
-`capstone/` holds the capstone starter: `run_eval.py` runs two or more open-weight configurations over Bunyan's questions through any OpenAI-compatible endpoint (or a scripted stand-in with `--stub`), `analyze.py` writes the clustered, paired, sizing, language and grader-correction results, and `TEMPLATE_README.md` is the shape of the report, scorecard and release recommendation. See `capstone/README.md`.
+`capstone/` holds the capstone starter: `run_eval.py` runs two or more open-weight configurations over the authority's questions through any OpenAI-compatible endpoint (or a scripted stand-in with `--stub`), `analyze.py` writes the clustered, paired, sizing, language and grader-correction results, and `TEMPLATE_README.md` is the shape of the report, scorecard and release recommendation. See `capstone/README.md`.
 
 ## Trainers
 
 `solutions/answer_key.md` lists every planted problem, the lab that finds it and the numbers each solution prints (left out of a trainee build).
 
-## Helpers: `bunyan.py`
+## Helpers: `permits.py`
 
 | Helper | What it does |
 |---|---|

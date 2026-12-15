@@ -36,7 +36,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import bunyan as U
+import permits as U
 
 REF = U.reference("d3_2")
 

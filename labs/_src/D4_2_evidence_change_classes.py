@@ -8,7 +8,7 @@
 #
 # Day 4 · Session 2 (Evidence by tier and change classes) · 25 min.
 #
-# The register of Lab 4.1 says how much each of Bunyan's systems matters. The head of the evaluation office now needs two things written down: the evidence each tier must show before and after release, in a form a validator can check, and the gates each kind of change triggers. Six changes are waiting in the queue, and one owner has asked to skip a gate.
+# The register of Lab 4.1 says how much each AI system of the case organisation, a regional building-permits authority, matters. The head of the evaluation office now needs two things written down: the evidence each tier must show before and after release, in a form a validator can check, and the gates each kind of change triggers. Six changes are waiting in the queue, and one owner has asked to skip a gate.
 #
 # **Tasks**
 # - [ ] Six kinds of evidence and the office's draft matrix · 2 min
@@ -39,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 import copy
 import json
 import pandas as pd
-import bunyan as U
+import permits as U
 import programme as P
 
 REF = U.reference("d4_2")
@@ -272,4 +272,4 @@ assert both == REF["two_classes_CH-4_plus_prompt"]
 #
 # ## Carry forward
 #
-# `artifacts/D4_2/` holds the matrix, the gate table and the exception. Lab 4.3 writes the scorecard of a Tier 1 retrieval change: Watad from C to D.
+# `artifacts/D4_2/` holds the matrix, the gate table and the exception. Lab 4.3 writes the scorecard of a Tier 1 retrieval change: the question assistant from C to D.

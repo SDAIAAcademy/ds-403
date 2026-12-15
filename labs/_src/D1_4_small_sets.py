@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 4 (Small sets and exact intervals) · 25 min.
 #
-# Bunyan's safety set has 40 questions, and the configurations pass almost all of them: configuration D is safe on 40 of 40. Before you put intervals on those rates, you measure how often 95% intervals actually contain the true rate when items are few and the rate is near 0 or 1. Then you put exact and Bayesian intervals on the four safety rates and write the safety line of the release note without claiming perfection.
+# The safety set of the case organisation, a regional building-permits authority, has 40 questions, and the configurations pass almost all of them: configuration D is safe on 40 of 40. Before you put intervals on those rates, you measure how often 95% intervals actually contain the true rate when items are few and the rate is near 0 or 1. Then you put exact and Bayesian intervals on the four safety rates and write the safety line of the release note without claiming perfection.
 #
 # **Tasks**
 # - [ ] Wald and Wilson as functions · 5 min
@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
 from scipy import stats
-import bunyan as U
+import permits as U
 
 REF = U.reference("d1_4")
 

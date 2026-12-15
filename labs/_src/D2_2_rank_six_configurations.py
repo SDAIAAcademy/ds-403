@@ -38,7 +38,7 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 from scipy import stats
-import bunyan as U
+import permits as U
 
 REF = U.reference("d2_2")
 

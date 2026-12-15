@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["openai>=1.50"]
 # ///
-"""Run two or more model configurations over the Bunyan task set and write item-level logs.
+"""Run two or more model configurations over the case organisation's task set and write item-level logs.
 
     uv run run_eval.py --config configs.json --out logs/run.csv --samples 5 --temperature 0.2
     uv run run_eval.py --config configs.json --out logs/smoke.csv --limit 20 --stub   # no model: a scripted stand-in

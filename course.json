@@ -83,8 +83,8 @@
     }
   ],
   "case_study": {
-    "name": "Bunyan Building Permits Authority",
-    "summary": "Bunyan Building Permits Authority is a fictional regional authority that issues building and construction permits. Its question assistant, Watad, answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, the examples used to tune D, a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria, eight past Watad releases with an A/A run, and the records of the authority's twelve AI systems. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, score safety, audit the leaderboard, set and back-test release criteria, tier the authority's systems and brief the release board. All data is synthetic and generated with a fixed seed; no model produced the logs."
+    "name": "A regional building-permits authority",
+    "summary": "The case organisation is a fictional regional authority that issues building and construction permits. Its question assistant answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, the examples used to tune D, a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria, eight past releases of the question assistant with an A/A run, and the records of the authority's twelve AI systems. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, score safety, audit the leaderboard, set and back-test release criteria, tier the authority's systems and brief the release board. All data is synthetic and generated with a fixed seed; no model produced the logs."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -614,7 +614,7 @@
           "lab": {
             "id": "3.4",
             "title": "Back-test release criteria on eight past releases",
-            "summary": "Apply criteria v1 to eight past Watad releases, class each call against what happened, and measure the noise floor from an A/A run.",
+            "summary": "Apply criteria v1 to eight past releases of the question assistant, class each call against what happened, and measure the noise floor from an A/A run.",
             "minutes": 25,
             "href": "D3_4_backtest.ipynb",
             "steps": [
@@ -668,8 +668,8 @@
           ],
           "lab": {
             "id": "4.1",
-            "title": "An inventory of Bunyan's AI systems, then tiers",
-            "summary": "Reconcile three exports into an inventory of Bunyan's AI systems, then tier all twelve and settle two disagreements with a fact.",
+            "title": "An inventory of the authority's AI systems, then tiers",
+            "summary": "Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact.",
             "minutes": 25,
             "href": "D4_1_inventory_tiers.ipynb",
             "steps": [
@@ -766,7 +766,7 @@
           "lab": {
             "id": "4.3",
             "title": "Build a one-page scorecard",
-            "summary": "Build Watad's one-page scorecard from the results and the criteria, then check it for every field the board needs.",
+            "summary": "Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs.",
             "minutes": 25,
             "href": "D4_3_scorecard.ipynb",
             "steps": [
