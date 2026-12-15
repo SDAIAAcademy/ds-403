@@ -209,4 +209,4 @@ A statistical evaluation report on two or more open-weight configurations with a
 
 SDAIA Academy · Data Science Track · Statistical Evaluation of AI Systems
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit e4e33e0
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit e4e33e0
