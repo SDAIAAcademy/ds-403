@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.2.0"
+version: "2027.2.1"
 deck: "capstone"
 day: 5
 language: "en"

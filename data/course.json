@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.0.6",
   "build": {
-    "at": "2026-12-15T10:51:11Z",
-    "version": "2027.2.0",
-    "commit": "40d9e80"
+    "at": "2026-12-15T16:55:18Z",
+    "version": "2027.2.1",
+    "commit": "3cd340c"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-403",
     "code": "DS-403",
-    "version": "2027.2.0",
+    "version": "2027.2.1",
     "title": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
     "tagline": "Treat every evaluation of an AI system as an experiment and carry it to a release decision: honest intervals, paired comparisons, budgets, grader correction, safety scoring, release criteria, evaluation programmes and a briefing to the release board",
     "description": "Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.",
