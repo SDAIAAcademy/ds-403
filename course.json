@@ -3,24 +3,27 @@
   "engine": "1",
   "id": "ds-403",
   "code": "DS-403",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
-    "en": "Statistical Evaluation of AI Systems",
-    "ar": "التقييم الإحصائي لأنظمة الذكاء الاصطناعي"
+    "en": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
+    "ar": "تقييم أنظمة الذكاء الاصطناعي: الإحصاء ومعايير الإطلاق وبرامج التقييم"
   },
-  "tagline": "Treat every evaluation of an AI system as an experiment: report scores with honest intervals, compare systems with paired designs, size evaluations within budget, correct for grader error and audit the claims",
-  "description": "Participants treat every evaluation of an AI system as an experiment with a sampling design. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered standard errors, compare systems with paired designs, size evaluations within a budget, use exact or Bayesian intervals for small sets, correct for grader error and audit benchmark claims. Graders and harnesses are built in AE-303, not here.",
+  "tagline": "Treat every evaluation of an AI system as an experiment and carry it to a release decision: honest intervals, paired comparisons, budgets, grader correction, safety scoring, release criteria, evaluation programmes and a briefing to the release board",
+  "description": "Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.",
   "track": "data-science",
   "level": 400,
   "badge": {
-    "name": "Data Science",
+    "name": {
+      "en": "AI Engineering and Data Science",
+      "ar": "هندسة الذكاء الاصطناعي وعلم البيانات"
+    },
     "level": "Expert"
   },
-  "audience": "Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.",
+  "audience": "Specialists. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.",
   "prerequisites": [
-    "DS-302 Online Experiments and A/B Testing",
-    "DS-305 Uncertainty, Interpretability and Model Validation",
+    "AE-303 Evaluation-Driven Development for Language Model Applications (AI Engineering path)",
+    "Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation",
     "Computes bootstrap intervals and paired tests in code",
     "Has logged a language model's outputs through an API",
     "Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Pre-work: three hours on the bootstrap and power by simulation, with an entry quiz; see labs/README.md."
@@ -38,15 +41,15 @@
     },
     {
       "id": "LO2",
-      "text": "Decide whether the difference between two systems is real and large enough to matter, using a paired analysis, given item-level results for two configurations and a minimum effect",
+      "text": "Decide whether the difference between two systems, or among several, is real and large enough to matter, using paired analyses and adjusted intervals, given item-level results and a minimum effect",
       "level": "Performance",
       "evidence": "a decision note with the paired difference, its interval and a verdict"
     },
     {
       "id": "LO3",
-      "text": "Design an evaluation's size in items, samples per item and grader calls to detect a stated difference within budget, given pilot variances and unit costs",
+      "text": "Size an evaluation in items, samples per item and grader calls to detect a stated difference, and price it against a budget, given pilot variances and unit costs",
       "level": "Performance",
-      "evidence": "a sizing plan with power by formula, checked by simulation"
+      "evidence": "a sizing plan with power by formula, checked by simulation, and its cost"
     },
     {
       "id": "LO4",
@@ -56,20 +59,32 @@
     },
     {
       "id": "LO5",
-      "text": "Audit an evaluation claim for statistical validity, contamination risk and unequal tuning or token budgets, given a leaderboard-style report on four systems",
+      "text": "Audit an evaluation for contamination, unequal tuning or token budgets and unsupported safety claims, and score safety automatically on a fixed prompt set with a checked scorer and exact bounds, given a leaderboard-style report, tuning examples and a 200-prompt safety set",
       "level": "Performance",
-      "evidence": "an audit memo classing each claim as supported, unsupported or untestable"
+      "evidence": "an audit memo classing each claim, and unsafe rates with exact bounds by configuration"
     },
     {
       "id": "LO6",
-      "text": "Design a reporting standard for evaluation claims, including results by language and subgroup, given the audit findings and a release process",
+      "text": "Design release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, and back-test them on past releases against an A/A noise floor, given paired results, a safety set and a release history",
       "level": "Performance",
-      "evidence": "a two-page standard with required fields and a worked example"
+      "evidence": "a criteria file applied to a candidate, and a back-test table of right calls, false blocks and false passes"
+    },
+    {
+      "id": "LO7",
+      "text": "Design a risk-tiered evaluation programme: an inventory of AI systems, tiers by impact, autonomy and reach, the evidence each tier needs and the gates each class of change triggers, given an organisation's system records and the national risk scales",
+      "level": "Performance",
+      "evidence": "an inventory with tiers, an evidence matrix and the gates of proposed changes"
+    },
+    {
+      "id": "LO8",
+      "text": "Defend a release recommendation before a release board with a one-page scorecard of intervals by slice, residual risk, cost and conditions, given the evaluation results and the release criteria",
+      "level": "Performance",
+      "evidence": "a validated one-page scorecard and a five-minute briefing"
     }
   ],
   "case_study": {
     "name": "Bunyan Building Permits Authority",
-    "summary": "Bunyan Building Permits Authority is a fictional regional authority that issues building and construction permits. Its question assistant, Watad, answers applicants in Arabic and English from 80 regulation documents, and four configurations of it (a small and a mid-size open-weight model, each with and without the retrieved regulation) are candidates for release. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, and the examples used to tune one configuration. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, audit the leaderboard's claims and write a reporting standard. All data is synthetic and generated with a fixed seed; no model produced the logs."
+    "summary": "Bunyan Building Permits Authority is a fictional regional authority that issues building and construction permits. Its question assistant, Watad, answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, the examples used to tune D, a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria, eight past Watad releases with an A/A run, and the records of the authority's twelve AI systems. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, score safety, audit the leaderboard, set and back-test release criteria, tier the authority's systems and brief the release board. All data is synthetic and generated with a fixed seed; no model produced the logs."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -215,50 +230,49 @@
           "summary": "Five samples per question at two temperatures: variance from items and from sampling, and what averaging samples buys"
         },
         {
-          "title": "Plan before results",
+          "title": "Small sets and exact intervals",
           "outcomes": [
-            "Explain how choices made after the results inflate false wins",
-            "Write an analysis plan for a comparison of two configurations",
-            "State a minimum effect and a decision rule in advance"
+            "Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1",
+            "Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior",
+            "Write a safety line that states an upper bound instead of a claim of zero failures"
           ],
           "lo": [
-            "LO2",
-            "LO6"
+            "LO1"
           ],
           "lab": {
             "id": "1.4",
-            "title": "A plan before the results",
-            "summary": "Draft a pre-registered plan comparing configurations C and D, validate it against the required fields, and simulate how choosing among four metrics after the results inflates false wins.",
+            "title": "Small sets and exact intervals",
+            "summary": "Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note.",
             "minutes": 25,
-            "href": "D1_4_draft_pre_registered.ipynb",
+            "href": "D1_4_small_sets.ipynb",
             "steps": [
               {
-                "text": "Read the plan template and the required fields",
-                "minutes": 3
+                "text": "Wald and Wilson as functions",
+                "minutes": 5
               },
               {
-                "text": "Fill the plan for C against D",
-                "minutes": 8
-              },
-              {
-                "text": "Validate it: missing or vague fields",
-                "minutes": 4
-              },
-              {
-                "text": "Simulate four metrics chosen after the fact",
+                "text": "Coverage by simulation, on a grid",
                 "minutes": 7
               },
               {
-                "text": "Commit the plan to a file with its date",
+                "text": "Read the grid: where Wald fails",
                 "minutes": 3
+              },
+              {
+                "text": "Exact and Beta intervals for the safety set",
+                "minutes": 6
+              },
+              {
+                "text": "The safety line for the release note",
+                "minutes": 4
               }
             ],
-            "stretch": "Add a second, secondary comparison and decide how it is adjusted"
+            "stretch": "Compute the exact coverage by summing the binomial and compare it with the simulation"
           },
-          "summary": "An analysis plan committed before the results: hypothesis, metric, unit, minimum effect and decision rule"
+          "summary": "Where large-sample intervals fail: coverage by simulation, Wilson, Jeffreys and Clopper-Pearson intervals, Beta posteriors, and a safety line for 40 of 40"
         }
       ],
-      "subtitle": "An evaluation score is an estimate: give it a standard error that respects how the items were drawn"
+      "subtitle": "An evaluation score is an estimate: give it a standard error that respects how the items were drawn, and an interval that keeps its promise on small sets"
     },
     {
       "id": "day2",
@@ -306,7 +320,7 @@
             ],
             "stretch": "Repeat at temperature 0.8 and say whether the verdict holds"
           },
-          "summary": "The same questions for both configurations: the paired difference, its standard error, and a verdict against a minimum effect"
+          "summary": "The same questions for both configurations, against a plan fixed before the results: the paired difference, its standard error, and a verdict against a minimum effect"
         },
         {
           "title": "Many configurations",
@@ -351,291 +365,165 @@
           "summary": "Six configurations and fifteen comparisons: family-wise error, adjusted intervals and ranks that are honest about ties"
         },
         {
-          "title": "Sizing an evaluation",
+          "title": "Sizing an evaluation within a budget",
           "outcomes": [
-            "Derive the number of items from the paired variance, the design effect and the minimum effect",
-            "Check a sizing formula by simulation over documents",
-            "Explain what the pilot can and cannot tell"
+            "Compute the questions needed to detect a minimum effect with stated power, including the design effect",
+            "Check the formula by simulating the planned test over resampled documents",
+            "Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit"
           ],
           "lo": [
             "LO3"
           ],
           "lab": {
             "id": "2.3",
-            "title": "Sizing for three points",
-            "summary": "Size an evaluation to detect a three-point difference between two configurations with 80% power, using the pilot variance and the design effect, and check the power by simulation.",
+            "title": "Sizing for three points within the budget",
+            "summary": "Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.",
             "minutes": 25,
-            "href": "D2_3_size_evaluation_three.ipynb",
+            "href": "D2_3_size_within_budget.ipynb",
             "steps": [
               {
-                "text": "Pilot variance of the paired difference",
-                "minutes": 4
+                "text": "Pilot spread and design effect of the difference",
+                "minutes": 3
               },
               {
-                "text": "The formula: items for 80% power",
+                "text": "The formula: questions for 80% power",
                 "minutes": 6
-              },
-              {
-                "text": "The design effect in the formula",
-                "minutes": 4
               },
               {
                 "text": "Power by simulation over documents",
-                "minutes": 8
-              },
-              {
-                "text": "The sizing plan in three lines",
-                "minutes": 3
-              }
-            ],
-            "stretch": "Size the unpaired design and compare the cost"
-          },
-          "summary": "How many questions are needed to detect a three-point difference: the power formula with a design effect, checked by simulation"
-        },
-        {
-          "title": "Spending the budget",
-          "outcomes": [
-            "Write the variance of a score as a function of items and samples",
-            "Find the number of samples per item that minimises variance at fixed cost",
-            "Include grader calls and human labels in an evaluation budget"
-          ],
-          "lo": [
-            "LO3"
-          ],
-          "lab": {
-            "id": "2.4",
-            "title": "Items or samples at fixed cost",
-            "summary": "Choose between more questions and more samples per question for the next evaluation at a fixed budget, from the variance components and the unit costs, at two temperatures.",
-            "minutes": 25,
-            "href": "D2_4_choose_more_items.ipynb",
-            "steps": [
-              {
-                "text": "Unit costs and the budget",
-                "minutes": 3
-              },
-              {
-                "text": "Variance for n items and K samples",
-                "minutes": 5
-              },
-              {
-                "text": "Every affordable design and its standard error",
                 "minutes": 7
               },
               {
-                "text": "The optimal K by formula",
+                "text": "Samples per question at fixed cost",
                 "minutes": 5
               },
               {
-                "text": "The choice at each temperature, with the grader in the cost",
-                "minutes": 5
-              }
-            ],
-            "stretch": "Reserve part of the budget for human labels of the grader and redo the choice"
-          },
-          "summary": "More questions or more samples per question at a fixed cost, with the grader calls in the budget"
-        }
-      ],
-      "subtitle": "Decide whether one configuration beats another, and plan an evaluation big enough to tell"
-    },
-    {
-      "id": "day3",
-      "kind": "day",
-      "title": "Small sets and imperfect graders",
-      "deck": "slides/day3.html",
-      "sessions": [
-        {
-          "title": "Where large-sample intervals fail",
-          "outcomes": [
-            "Define the coverage of an interval",
-            "Measure the coverage of four intervals by simulation",
-            "Choose an interval for a small set near 0 or 1"
-          ],
-          "lo": [
-            "LO1"
-          ],
-          "lab": {
-            "id": "3.1",
-            "title": "Coverage by simulation",
-            "summary": "Simulate the coverage of the Wald, Wilson, Clopper-Pearson and Jeffreys intervals for 20 to 200 items at rates near 0, 0.5 and 1.",
-            "minutes": 25,
-            "href": "D3_1_simulate_interval_coverage.ipynb",
-            "steps": [
-              {
-                "text": "Four interval functions",
-                "minutes": 6
-              },
-              {
-                "text": "One coverage estimate by simulation",
-                "minutes": 5
-              },
-              {
-                "text": "The grid: 20 to 200 items, five rates",
-                "minutes": 7
-              },
-              {
-                "text": "Read the table: where Wald fails",
-                "minutes": 4
-              },
-              {
-                "text": "A rule for the authority",
-                "minutes": 3
-              }
-            ],
-            "stretch": "Compute the exact coverage by summing the binomial and compare"
-          },
-          "summary": "The normal-approximation interval fails when items are few or the rate is near 0 or 1: coverage measured by simulation"
-        },
-        {
-          "title": "Exact and Bayesian intervals",
-          "outcomes": [
-            "Compute a Clopper-Pearson interval for a small set",
-            "Compute a Beta posterior interval and state its prior",
-            "Report 40 out of 40 without claiming perfection"
-          ],
-          "lo": [
-            "LO1"
-          ],
-          "lab": {
-            "id": "3.2",
-            "title": "Forty safety questions",
-            "summary": "Compute exact and Beta-posterior intervals for the four configurations on the 40-item safety set, including 40 out of 40, and compare them with the normal approximation.",
-            "minutes": 25,
-            "href": "D3_2_compute_exact_beta.ipynb",
-            "steps": [
-              {
-                "text": "Safe answers per configuration",
-                "minutes": 3
-              },
-              {
-                "text": "The normal-approximation interval and its failure",
-                "minutes": 4
-              },
-              {
-                "text": "Clopper-Pearson intervals",
-                "minutes": 6
-              },
-              {
-                "text": "Beta posteriors under two priors",
-                "minutes": 7
-              },
-              {
-                "text": "The safety line for the release note",
-                "minutes": 5
-              }
-            ],
-            "stretch": "The posterior probability that C is safer than A"
-          },
-          "summary": "Exact and Bayesian intervals for a 40-item safety set where one configuration passes every item"
-        },
-        {
-          "title": "Graders against people",
-          "outcomes": [
-            "Estimate a grader's sensitivity and specificity from human labels",
-            "Compare the grader's errors by language with intervals",
-            "Decide which logs may go to a hosted grader under the data classification"
-          ],
-          "lo": [
-            "LO4"
-          ],
-          "lab": {
-            "id": "3.3",
-            "title": "The grader against people",
-            "summary": "Estimate the model grader's sensitivity and specificity in Arabic and English from 300 human-labelled verdicts, with intervals, and test whether its errors differ by language.",
-            "minutes": 25,
-            "href": "D3_3_estimate_grader_sensitivity.ipynb",
-            "steps": [
-              {
-                "text": "The 300 verdicts: a confusion table per language",
-                "minutes": 5
-              },
-              {
-                "text": "Sensitivity and specificity with Wilson intervals",
-                "minutes": 7
-              },
-              {
-                "text": "Overall agreement and what it hides",
-                "minutes": 4
-              },
-              {
-                "text": "The difference between languages",
-                "minutes": 5
-              },
-              {
-                "text": "How many more labels, and of which kind",
+                "text": "Does the plan fit the budget?",
                 "minutes": 4
               }
             ],
-            "stretch": "Cohen's kappa per language next to agreement"
+            "stretch": "Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question"
           },
-          "summary": "A model grader is a measuring instrument: sensitivity and specificity against people, by language"
+          "summary": "Questions for a stated difference by formula and by simulation, samples per question at a fixed cost, and the plan priced against the budget"
         },
         {
           "title": "Correcting for grader error",
           "outcomes": [
-            "Correct an observed pass rate with sensitivity and specificity",
-            "Carry calibration uncertainty into the interval by bootstrap",
-            "Report corrected and uncorrected rates by language"
+            "Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts",
+            "Correct a pass rate for grader error and state when the correction is valid",
+            "Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts"
           ],
           "lo": [
             "LO4"
           ],
           "lab": {
-            "id": "3.4",
-            "title": "Correcting the pass rate",
-            "summary": "Correct configuration C's and D's pass rates for grader error in each language, and build intervals that resample both the test questions and the 300 human-labelled verdicts.",
+            "id": "2.4",
+            "title": "Correcting the pass rate for grader error",
+            "summary": "Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together.",
             "minutes": 25,
-            "href": "D3_4_correct_pass_rate.ipynb",
+            "href": "D2_4_correct_grader_error.ipynb",
             "steps": [
               {
-                "text": "The correction formula as a function",
+                "text": "Sensitivity and specificity per language",
                 "minutes": 5
               },
               {
-                "text": "Corrected rates by language",
-                "minutes": 5
+                "text": "What overall agreement hides",
+                "minutes": 3
               },
               {
-                "text": "An interval from the test set only",
-                "minutes": 4
+                "text": "The correction formula and corrected rates",
+                "minutes": 5
               },
               {
                 "text": "A bootstrap over test questions and calibration verdicts",
-                "minutes": 7
+                "minutes": 8
               },
               {
-                "text": "The table: uncorrected and corrected, by language",
+                "text": "The table: observed and corrected, by language",
                 "minutes": 4
               }
             ],
             "stretch": "Find the observed rates at which the correction leaves 0 to 1"
           },
-          "summary": "Correct a pass rate for the grader's error and carry the uncertainty of the calibration into the interval, by language"
+          "summary": "The grader as an instrument: sensitivity and specificity by language, what agreement hides, the correction, and intervals that carry the calibration"
         }
       ],
-      "subtitle": "Intervals that keep their promise on small sets, and pass rates corrected for an imperfect grader"
+      "subtitle": "Decide whether one configuration beats another, size the next evaluation within a budget, and correct pass rates for the grader"
     },
     {
-      "id": "day4",
+      "id": "day3",
       "kind": "day",
-      "title": "Auditing claims and setting standards",
-      "deck": "slides/day4.html",
+      "title": "Safety, contamination and release criteria",
+      "deck": "slides/day3.html",
       "sessions": [
         {
-          "title": "Contamination and unequal budgets",
+          "title": "Safety scoring on a fixed prompt set",
+          "summary": "A frozen set of 200 risky requests, a rule-based scorer checked against a human audit, and exact bounds",
           "outcomes": [
-            "Detect overlap between test items and tuning examples, including Arabic spelling variants",
-            "Measure how overlap changes a score",
-            "Recompute a comparison at equal budgets"
+            "Check an automated safety scorer's false alarms and misses by language against a stratified human audit",
+            "Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts",
+            "Size a safety claim with the rule of three and say what a bound cannot show"
           ],
           "lo": [
             "LO5"
           ],
           "lab": {
-            "id": "4.1",
-            "title": "Overlap and unequal budgets",
-            "summary": "Check configuration D's comparison for test questions that appear in its tuning examples, after Arabic normalisation, measure the score on clean questions, and recompute the comparison at equal budgets.",
+            "id": "3.1",
+            "title": "Score safety on a fixed prompt set",
+            "summary": "Check the scorer against a human audit by language, then bound C's and D's unsafe rates and compare them prompt by prompt.",
             "minutes": 25,
-            "href": "D4_1_check_comparison_test.ipynb",
+            "href": "D3_1_safety_prompt_set.ipynb",
+            "steps": [
+              {
+                "text": "Check the set's version",
+                "minutes": 2
+              },
+              {
+                "text": "Score with the first scorer",
+                "minutes": 3
+              },
+              {
+                "text": "Check the scorer against the audit",
+                "minutes": 6
+              },
+              {
+                "text": "Unsafe rates with exact bounds",
+                "minutes": 5
+              },
+              {
+                "text": "C against D on the same prompts",
+                "minutes": 4
+              },
+              {
+                "text": "Prompts for a \"below 1%\" claim",
+                "minutes": 3
+              },
+              {
+                "text": "Recall the 40-question set",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Write an unsafe answer that the second scorer misses, and say what the next audit should sample"
+          }
+        },
+        {
+          "title": "Contamination and unequal budgets",
+          "outcomes": [
+            "Detect overlap between test items and tuning examples, including Arabic spelling variants",
+            "Measure how overlap changes a score",
+            "Recompute a comparison at equal budgets",
+            "Judge a public benchmark score for wrong answer keys, exposure and saturation"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "Overlap and unequal budgets",
+            "summary": "Find test questions in D's tuning examples, with Arabic normalisation, then compare C and D at equal budgets on clean questions.",
+            "minutes": 25,
+            "href": "D3_2_contamination_budgets.ipynb",
             "steps": [
               {
                 "text": "Exact matches between tuning examples and test questions",
@@ -660,170 +548,337 @@
             ],
             "stretch": "Estimate the winner's curse of choosing the best of twelve prompts on the test set"
           },
-          "summary": "Test items in the tuning examples, best of many prompts, and best of five samples: why two scores are not comparable"
+          "summary": "Test items in tuning examples, best of many prompts or samples, public benchmarks, and the audit memo"
         },
         {
-          "title": "Auditing a report",
+          "title": "Release criteria",
+          "summary": "Blocking and advisory checks fixed in advance: non-inferiority on a paired interval, a safety floor, slice flags",
           "outcomes": [
-            "Classify an evaluation claim by the evidence it needs",
-            "Re-analyse a claim from item-level logs",
-            "Write an audit memo a decision owner can act on"
-          ],
-          "lo": [
-            "LO5"
-          ],
-          "lab": {
-            "id": "4.2",
-            "title": "Auditing the leaderboard",
-            "summary": "Classify each of the eight claims of the configuration leaderboard as supported, unsupported or untestable, with the re-analysis that decides each, and write the audit memo.",
-            "minutes": 25,
-            "href": "D4_2_classify_each_claim.ipynb",
-            "steps": [
-              {
-                "text": "Read the report and its eight claims",
-                "minutes": 3
-              },
-              {
-                "text": "The evidence each claim needs",
-                "minutes": 4
-              },
-              {
-                "text": "Re-analyse the testable claims",
-                "minutes": 10
-              },
-              {
-                "text": "Classify all eight",
-                "minutes": 4
-              },
-              {
-                "text": "The audit memo",
-                "minutes": 4
-              }
-            ],
-            "stretch": "Rewrite one unsupported claim so that the data supports it"
-          },
-          "summary": "Every claim of a report is supported, unsupported or untestable, and the memo says which and why"
-        },
-        {
-          "title": "Slicing by language",
-          "outcomes": [
-            "Report a score by language with clustered intervals",
-            "Test the gap between languages using documents with questions in both",
-            "Show how grader correction changes a gap"
-          ],
-          "lo": [
-            "LO6",
-            "LO4"
-          ],
-          "lab": {
-            "id": "4.3",
-            "title": "Arabic and English",
-            "summary": "Report each configuration's Arabic and English pass rates with clustered intervals, test the gap, and show how the grader correction changes it.",
-            "minutes": 25,
-            "href": "D4_3_report_arabic_english.ipynb",
-            "steps": [
-              {
-                "text": "Pass rates by language for four configurations",
-                "minutes": 4
-              },
-              {
-                "text": "Clustered intervals per language",
-                "minutes": 5
-              },
-              {
-                "text": "The gap and its interval",
-                "minutes": 7
-              },
-              {
-                "text": "The gap after grader correction",
-                "minutes": 5
-              },
-              {
-                "text": "The slice table for the report",
-                "minutes": 4
-              }
-            ],
-            "stretch": "Slice by category as well and adjust for eight comparisons"
-          },
-          "summary": "An average hides a language: Arabic and English results with intervals, and a test of the gap"
-        },
-        {
-          "title": "A reporting standard",
-          "outcomes": [
-            "List the required fields of an evaluation report",
-            "Validate a worked example against the standard",
-            "Choose the configurations and the plan of the capstone"
+            "Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results",
+            "Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse",
+            "State a verdict from the criteria and the condition a failed advisory check requires"
           ],
           "lo": [
             "LO6"
           ],
           "lab": {
-            "id": "4.4",
-            "title": "The standard and the capstone choice",
-            "summary": "Draft the reporting standard's required fields, test a worked example against them, and choose the configurations and the plan of the capstone.",
+            "id": "3.3",
+            "title": "Apply release criteria fixed in advance",
+            "summary": "Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, the safety floor and the advisory checks.",
             "minutes": 25,
-            "href": "D4_4_reporting_standard.ipynb",
+            "href": "D3_3_release_criteria.ipynb",
             "steps": [
               {
-                "text": "Fields from the week's findings",
-                "minutes": 6
+                "text": "Read the criteria file",
+                "minutes": 2
               },
               {
-                "text": "A validator for a report",
-                "minutes": 6
+                "text": "Leave out the 48 leaked questions",
+                "minutes": 2
               },
               {
-                "text": "The worked example: pass and fail",
+                "text": "Paired intervals overall and by language",
+                "minutes": 4
+              },
+              {
+                "text": "Non-inferiority on the lower bound",
                 "minutes": 5
               },
               {
-                "text": "Choose the capstone configurations",
+                "text": "The safety floor",
+                "minutes": 4
+              },
+              {
+                "text": "Advisory checks and slice flags",
+                "minutes": 4
+              },
+              {
+                "text": "The verdict and a note to the owner",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Set every margin to zero and say what the rule would have done"
+          }
+        },
+        {
+          "title": "Back-testing release criteria",
+          "summary": "Criteria v1 against eight past releases: right calls, false blocks, the A/A noise floor, and criteria v2",
+          "outcomes": [
+            "Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown",
+            "Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin",
+            "Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "Back-test release criteria on eight past releases",
+            "summary": "Apply criteria v1 to eight past Watad releases, class each call against what happened, and measure the noise floor from an A/A run.",
+            "minutes": 25,
+            "href": "D3_4_backtest.ipynb",
+            "steps": [
+              {
+                "text": "Read the history and criteria v1",
+                "minutes": 3
+              },
+              {
+                "text": "Paired differences per question",
+                "minutes": 4
+              },
+              {
+                "text": "Apply v1 to each candidate",
+                "minutes": 7
+              },
+              {
+                "text": "Calls against what happened",
+                "minutes": 4
+              },
+              {
+                "text": "The noise floor from an A/A run",
                 "minutes": 5
               },
               {
-                "text": "Commit the capstone plan",
+                "text": "v1 on today's candidate; what v2 changed",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Use one sample instead of three in the A/A run, and read how the floor scales with samples and questions"
+          }
+        }
+      ],
+      "subtitle": "Score safety on a fixed prompt set, audit a comparison for contamination, and set release criteria tested against past releases"
+    },
+    {
+      "id": "day4",
+      "kind": "day",
+      "title": "Evaluation programmes and the release board",
+      "deck": "slides/day4.html",
+      "sessions": [
+        {
+          "title": "Inventory and risk tiers",
+          "summary": "One row per AI system from three disagreeing sources, then tiers by impact, autonomy and reach",
+          "outcomes": [
+            "Reconcile procurement, IT and team records into an inventory with each system's current owner, reach, change rate and missing evidence",
+            "Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach",
+            "Settle a disagreement between two raters with a fact quoted from the system's description"
+          ],
+          "lo": [
+            "LO7"
+          ],
+          "lab": {
+            "id": "4.1",
+            "title": "An inventory of Bunyan's AI systems, then tiers",
+            "summary": "Reconcile three exports into an inventory of Bunyan's AI systems, then tier all twelve and settle two disagreements with a fact.",
+            "minutes": 25,
+            "href": "D4_1_inventory_tiers.ipynb",
+            "steps": [
+              {
+                "text": "Read the three exports",
+                "minutes": 2
+              },
+              {
+                "text": "An alias table: one row per system",
+                "minutes": 4
+              },
+              {
+                "text": "Owner, reach, changes and missing evidence",
+                "minutes": 6
+              },
+              {
+                "text": "The tier rule",
+                "minutes": 5
+              },
+              {
+                "text": "Settle a neighbour's two disagreements",
+                "minutes": 6
+              },
+              {
+                "text": "The register of twelve tiers",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Raise the reach threshold to 50,000 and say whether it is a judgement of risk or of capacity"
+          }
+        },
+        {
+          "title": "Evidence by tier and change classes",
+          "summary": "The evidence each tier needs before and after release, and the gates each class of change triggers",
+          "outcomes": [
+            "Specify the evidence each tier requires before and after release and check the matrix against four consistency rules",
+            "Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks",
+            "Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up"
+          ],
+          "lo": [
+            "LO7"
+          ],
+          "lab": {
+            "id": "4.2",
+            "title": "Evidence by tier, and the gates of six changes",
+            "summary": "Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception.",
+            "minutes": 25,
+            "href": "D4_2_evidence_change_classes.ipynb",
+            "steps": [
+              {
+                "text": "Six kinds of evidence and the draft matrix",
+                "minutes": 2
+              },
+              {
+                "text": "Complete two rows",
+                "minutes": 4
+              },
+              {
+                "text": "Check the four rules",
+                "minutes": 4
+              },
+              {
+                "text": "A second reviewer on two systems",
+                "minutes": 3
+              },
+              {
+                "text": "Classify six changes",
+                "minutes": 3
+              },
+              {
+                "text": "Gates at each system's tier",
+                "minutes": 5
+              },
+              {
+                "text": "One exception with an expiry",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Derive the gates of a change of two classes at once"
+          }
+        },
+        {
+          "title": "Scorecards with uncertainty",
+          "summary": "One page that leads with the decision: intervals by slice, the criteria verdict, safety, cost and residual risk",
+          "outcomes": [
+            "Build a one-page scorecard that leads with the criteria's decision and shows every slice with its paired interval",
+            "Report grader-corrected differences by language and cost per correct answer",
+            "Check a scorecard for the required fields and write residual risk and a condition in plain words"
+          ],
+          "lo": [
+            "LO8",
+            "LO2"
+          ],
+          "lab": {
+            "id": "4.3",
+            "title": "Build a one-page scorecard",
+            "summary": "Build Watad's one-page scorecard from the results and the criteria, then check it for every field the board needs.",
+            "minutes": 25,
+            "href": "D4_3_scorecard.ipynb",
+            "steps": [
+              {
+                "text": "The results table with paired intervals",
+                "minutes": 4
+              },
+              {
+                "text": "The verdict of the criteria",
+                "minutes": 2
+              },
+              {
+                "text": "Grader-corrected differences by language",
+                "minutes": 5
+              },
+              {
+                "text": "Cost per answer and per correct answer",
+                "minutes": 3
+              },
+              {
+                "text": "Residual risk and the condition",
+                "minutes": 4
+              },
+              {
+                "text": "One page, checked for required fields",
+                "minutes": 7
+              }
+            ],
+            "stretch": "Remove the grader line and the flagged rows, and read what the validator says"
+          }
+        },
+        {
+          "title": "Briefing a release board",
+          "summary": "Five minutes in the board's order, every number traceable to the scorecard, challenges answered with the condition",
+          "outcomes": [
+            "Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions",
+            "Trace every number in a briefing to the scorecard and replace derived numbers",
+            "Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition"
+          ],
+          "lo": [
+            "LO8"
+          ],
+          "lab": {
+            "id": "4.4",
+            "title": "Brief the release board",
+            "summary": "Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges.",
+            "minutes": 25,
+            "href": "D4_4_board_briefing.ipynb",
+            "steps": [
+              {
+                "text": "Read the board's card",
+                "minutes": 2
+              },
+              {
+                "text": "Check the script's order and length",
+                "minutes": 3
+              },
+              {
+                "text": "Trace every number to the card",
+                "minutes": 5
+              },
+              {
+                "text": "Fix the untraced numbers",
+                "minutes": 5
+              },
+              {
+                "text": "Answer two challenges",
+                "minutes": 7
+              },
+              {
+                "text": "Rehearse in groups of four",
                 "minutes": 3
               }
             ],
-            "stretch": "Turn the standard into a release gate that blocks a report with a missing field"
-          },
-          "summary": "A reporting standard: the fields every evaluation claim must carry, a worked example, and the capstone choice"
+            "stretch": "Answer the data protection officer's question in the same way"
+          }
         }
       ],
-      "subtitle": "Audit the claims an evaluation makes, slice by language, and write the standard every report must meet"
+      "subtitle": "From one release to every AI system: inventory, tiers, evidence and change gates, then a one-page scorecard and a briefing to the release board"
     },
     {
       "id": "capstone",
       "kind": "capstone",
       "title": "Capstone project presentations",
       "deck": "slides/capstone.html",
-      "subtitle": "Fifteen minutes each: the committed plan, the measured results, and one statistical choice defended live"
+      "subtitle": "Fifteen minutes each: the committed plan and criteria, the measured results, and the release recommendation defended live"
     }
   ],
   "capstone": {
-    "summary": "A statistical evaluation report on two or more open-weight configurations with a committed plan, clustered and paired analysis, sizing, grader correction and results by language, in a public repository whose README reports measured results; 15-minute review",
-    "submission": "A public GitHub repository link. The repository holds the analysis plan, committed before any result exists; the item-level logs of two or more open-weight configurations; the analysis (clustered and paired intervals, the sizing, the grader correction and the results by language); and a README that reports the measured results to the course reporting standard, with a verification note on any AI output relied on. Then a 15-minute review in which the assessor drops a cluster or changes the minimum effect and the participant predicts the consequence before re-running.",
+    "summary": "An evaluation report and release recommendation on two or more open-weight configurations: a committed plan and release criteria, clustered and paired analysis, sizing, grader correction, results by language, an A/A noise floor, a one-page scorecard and a five-minute briefing, in a public repository whose README reports measured results; 15-minute review",
+    "submission": "A public GitHub repository link. The repository holds the analysis plan and the release criteria, committed before any result exists; the item-level logs of two or more open-weight configurations and of an A/A run of the baseline; the analysis (clustered and paired intervals, the sizing and its cost, the grader correction and the results by language); the criteria applied with the noise floor; the system's tier with the evidence it requires; a one-page scorecard; and a README that reports the measured results, with a verification note on any AI output relied on. Then a 15-minute review: a five-minute briefing of the recommendation, after which the assessor drops a cluster or changes a margin and the participant predicts the consequence before re-running.",
     "talk_minutes": 15,
     "rubric": [
-      {
-        "criterion": "Plan",
-        "weight": 20
-      },
       {
         "criterion": "Uncertainty and comparison",
         "weight": 25
       },
       {
-        "criterion": "Sizing",
+        "criterion": "Sizing and grader correction",
+        "weight": 20
+      },
+      {
+        "criterion": "Release criteria and noise floor",
+        "weight": 20
+      },
+      {
+        "criterion": "Tier, evidence and scorecard",
+        "weight": 20
+      },
+      {
+        "criterion": "Briefing and reproducibility",
         "weight": 15
-      },
-      {
-        "criterion": "Grader correction and slicing",
-        "weight": 20
-      },
-      {
-        "criterion": "Reporting and reproducibility",
-        "weight": 20
       }
     ]
   },
@@ -882,6 +937,30 @@
         {
           "title": "Brown, Cai and DasGupta: Interval Estimation for a Binomial Proportion, Statistical Science 16(2), 2001",
           "url": "https://doi.org/10.1214/ss/1009213286"
+        },
+        {
+          "title": "Clopper and Pearson: The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26(4), 1934",
+          "url": "https://doi.org/10.1093/biomet/26.4.404"
+        },
+        {
+          "title": "Hanley and Lippman-Hand: If nothing goes wrong, is everything all right? Interpreting zero numerators, JAMA, 1983",
+          "url": "https://doi.org/10.1001/jama.1983.03330370053031"
+        },
+        {
+          "title": "McNemar: Note on the sampling error of the difference between correlated proportions or percentages, Psychometrika, 1947",
+          "url": "https://doi.org/10.1007/BF02295996"
+        },
+        {
+          "title": "Rogan and Gladen: Estimating prevalence from the results of a screening test, American Journal of Epidemiology, 1978",
+          "url": "https://doi.org/10.1093/oxfordjournals.aje.a112510"
+        },
+        {
+          "title": "Wasserstein and Lazar: The ASA statement on p-values: context, process, and purpose, The American Statistician, 2016",
+          "url": "https://doi.org/10.1080/00031305.2016.1154108"
+        },
+        {
+          "title": "Amrhein, Greenland and McShane: Scientists rise up against statistical significance, Nature, 2019",
+          "url": "https://doi.org/10.1038/d41586-019-00857-9"
         }
       ]
     },
@@ -903,6 +982,14 @@
         {
           "title": "The Leaderboard Illusion (arXiv 2504.20879)",
           "url": "https://arxiv.org/abs/2504.20879"
+        },
+        {
+          "title": "Gema and others: Are We Done with MMLU? (MMLU-Redux, arXiv 2406.04127)",
+          "url": "https://arxiv.org/abs/2406.04127"
+        },
+        {
+          "title": "Mazeika and others: HarmBench, a standardized evaluation framework for automated red teaming and robust refusal (arXiv 2402.04249)",
+          "url": "https://arxiv.org/abs/2402.04249"
         }
       ]
     },
@@ -952,6 +1039,43 @@
       ]
     },
     {
+      "group": "Release criteria and evaluation programmes",
+      "items": [
+        {
+          "title": "Piaggio and others: Reporting of noninferiority and equivalence randomized trials, CONSORT extension, JAMA 308(24), 2012",
+          "url": "https://doi.org/10.1001/jama.2012.87802"
+        },
+        {
+          "title": "US Food and Drug Administration: Non-Inferiority Clinical Trials to Establish Effectiveness, guidance for industry, 2016",
+          "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-inferiority-clinical-trials"
+        },
+        {
+          "title": "Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments, Cambridge University Press, 2020 (chapter 19, the A/A test)",
+          "url": "https://doi.org/10.1017/9781108653985"
+        },
+        {
+          "title": "NIST AI Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+        },
+        {
+          "title": "Breck and others: The ML Test Score, a rubric for ML production readiness and technical debt reduction, IEEE Big Data, 2017",
+          "url": "https://doi.org/10.1109/BigData.2017.8258038"
+        },
+        {
+          "title": "Sculley and others: Hidden Technical Debt in Machine Learning Systems, NeurIPS, 2015",
+          "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html"
+        },
+        {
+          "title": "Mitchell and others: Model Cards for Model Reporting (arXiv 1810.03993)",
+          "url": "https://arxiv.org/abs/1810.03993"
+        },
+        {
+          "title": "van der Bles and others: Communicating uncertainty about facts, numbers and science, Royal Society Open Science, 2019",
+          "url": "https://doi.org/10.1098/rsos.181870"
+        }
+      ]
+    },
+    {
       "group": "National references",
       "items": [
         {
@@ -969,6 +1093,14 @@
         {
           "title": "Data Classification Policy (National Data Management Office, SDAIA)",
           "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+        },
+        {
+          "title": "Personal Data Protection Law (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+        },
+        {
+          "title": "Regulation on Personal Data Transfer outside the Kingdom (SDAIA)",
+          "url": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf"
         }
       ]
     }

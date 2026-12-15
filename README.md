@@ -1,13 +1,13 @@
 <!-- academy:title -->
-# Statistical Evaluation of AI Systems
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-التقييم الإحصائي لأنظمة الذكاء الاصطناعي
+تقييم أنظمة الذكاء الاصطناعي: الإحصاء ومعايير الإطلاق وبرامج التقييم
 
 Data Science Track · SDAIA Academy · DS-403 · Level 400
 
-Treat every evaluation of an AI system as an experiment: report scores with honest intervals, compare systems with paired designs, size evaluations within budget, correct for grader error and audit the claims
+Treat every evaluation of an AI system as an experiment and carry it to a release decision: honest intervals, paired comparisons, budgets, grader correction, safety scoring, release criteria, evaluation programmes and a briefing to the release board
 
-Participants treat every evaluation of an AI system as an experiment with a sampling design. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered standard errors, compare systems with paired designs, size evaluations within a budget, use exact or Bayesian intervals for small sets, correct for grader error and audit benchmark claims. Graders and harnesses are built in AE-303, not here.
+Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,37 +19,41 @@ Participants treat every evaluation of an AI system as an experiment with a samp
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Compute standard errors and intervals for an evaluation score that account for clustered items, repeated samples and small item counts, given item-level results where questions share source documents | Applied | naive, clustered and small-sample intervals with design effects |
-| LO2 | Decide whether the difference between two systems is real and large enough to matter, using a paired analysis, given item-level results for two configurations and a minimum effect | Performance | a decision note with the paired difference, its interval and a verdict |
-| LO3 | Design an evaluation's size in items, samples per item and grader calls to detect a stated difference within budget, given pilot variances and unit costs | Performance | a sizing plan with power by formula, checked by simulation |
+| LO2 | Decide whether the difference between two systems, or among several, is real and large enough to matter, using paired analyses and adjusted intervals, given item-level results and a minimum effect | Performance | a decision note with the paired difference, its interval and a verdict |
+| LO3 | Size an evaluation in items, samples per item and grader calls to detect a stated difference, and price it against a budget, given pilot variances and unit costs | Performance | a sizing plan with power by formula, checked by simulation, and its cost |
 | LO4 | Evaluate the bias that grader error adds to a pass rate and correct it, carrying calibration uncertainty into the interval, given a model grader with 300 human-labelled verdicts in two languages | Performance | corrected and uncorrected pass rates with intervals, by language |
-| LO5 | Audit an evaluation claim for statistical validity, contamination risk and unequal tuning or token budgets, given a leaderboard-style report on four systems | Performance | an audit memo classing each claim as supported, unsupported or untestable |
-| LO6 | Design a reporting standard for evaluation claims, including results by language and subgroup, given the audit findings and a release process | Performance | a two-page standard with required fields and a worked example |
+| LO5 | Audit an evaluation for contamination, unequal tuning or token budgets and unsupported safety claims, and score safety automatically on a fixed prompt set with a checked scorer and exact bounds, given a leaderboard-style report, tuning examples and a 200-prompt safety set | Performance | an audit memo classing each claim, and unsafe rates with exact bounds by configuration |
+| LO6 | Design release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, and back-test them on past releases against an A/A noise floor, given paired results, a safety set and a release history | Performance | a criteria file applied to a candidate, and a back-test table of right calls, false blocks and false passes |
+| LO7 | Design a risk-tiered evaluation programme: an inventory of AI systems, tiers by impact, autonomy and reach, the evidence each tier needs and the gates each class of change triggers, given an organisation's system records and the national risk scales | Performance | an inventory with tiers, an evidence matrix and the gates of proposed changes |
+| LO8 | Defend a release recommendation before a release board with a one-page scorecard of intervals by slice, residual risk, cost and conditions, given the evaluation results and the release criteria | Performance | a validated one-page scorecard and a five-minute briefing |
 
 <!-- academy:units -->
 ## Units
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Scores have standard errors | An evaluation is a sample; Clustered items; Repeated samples; Plan before results | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Comparing systems | Paired designs; Many configurations; Sizing an evaluation; Spending the budget | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Small sets and imperfect graders | Where large-sample intervals fail; Exact and Bayesian intervals; Graders against people; Correcting for grader error | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Auditing claims and setting standards | Contamination and unequal budgets; Auditing a report; Slicing by language; A reporting standard | [`slides/day4.html`](slides/day4.html) |
+| Day 1 | Scores have standard errors | An evaluation is a sample; Clustered items; Repeated samples; Small sets and exact intervals | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Comparing systems | Paired designs; Many configurations; Sizing an evaluation within a budget; Correcting for grader error | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Safety, contamination and release criteria | Safety scoring on a fixed prompt set; Contamination and unequal budgets; Release criteria; Back-testing release criteria | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Evaluation programmes and the release board | Inventory and risk tiers; Evidence by tier and change classes; Scorecards with uncertainty; Briefing a release board | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Bunyan Building Permits Authority** is a fictional regional authority that issues building and construction permits. Its question assistant, Watad, answers applicants in Arabic and English from 80 regulation documents, and four configurations of it are candidates for release: a small and a mid-size open-weight model, each with and without the retrieved regulation in the prompt.
+**Bunyan Building Permits Authority** is a fictional regional authority that issues building and construction permits. Its question assistant, Watad, answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model.
 
-Every lab works on synthetic item-level logs, generated with a fixed seed by `labs/prepare_data.py`: 600 bilingual questions from 80 documents, five samples per question at temperatures 0.2 and 0.8 for the four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled verdicts of the model grader, the configuration leaderboard written by the evaluation lead, and the examples used to tune one configuration. No model produced these logs: they are drawn from a stated statistical model so that every planted problem has a known answer. The labs call no model and run on a laptop processor or in Google Colab.
+Every lab works on synthetic data generated with fixed seeds by three scripts. `labs/prepare_data.py` writes the item-level logs: 600 bilingual questions from 80 documents, five samples per question at temperatures 0.2 and 0.8 for the four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled verdicts of the model grader, the configuration leaderboard written by the evaluation lead, and the examples used to tune D. `labs/prepare_release.py` writes a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria and the release board's material. `labs/prepare_programme.py` writes eight past Watad releases with an A/A run, and the records of the authority's twelve AI systems. No model produced these data: they are drawn from a stated statistical model so that every planted problem has a known answer. The labs call no model and run on a laptop processor or in Google Colab.
 
 | Role in the case (fictional) | What the role does |
 |---|---|
 | Director of digital services | Decides which configuration is released |
-| Evaluation lead | Wrote the leaderboard audited on Day 4 |
+| Evaluation lead | Wrote the leaderboard audited on Day 3 |
 | Labelling panel lead | Leads the bilingual human-labelling panel |
 | Platform engineer | Owns serving and the grader budget |
 | Data protection officer | Rules on the use of applicants' questions |
+| Chief risk officer | Chairs the release board |
+| Head of the evaluation office | Owns the evaluation programme of the authority's AI systems |
 | Evaluation statistician | The participant's role |
 
 <!-- academy:labs -->
@@ -62,37 +66,37 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.1 | Day 1 · Session 1 | A pass rate with two intervals | [`D1_1_bootstrap_pass_rate.ipynb`](labs/D1_1_bootstrap_pass_rate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb) |
 | 1.2 | Day 1 · Session 2 | Clustered by document | [`D1_2_compute_standard_errors.ipynb`](labs/D1_2_compute_standard_errors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb) |
 | 1.3 | Day 1 · Session 3 | Item and sampling variance | [`D1_3_split_variance_into.ipynb`](labs/D1_3_split_variance_into.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb) |
-| 1.4 | Day 1 · Session 4 | A plan before the results | [`D1_4_draft_pre_registered.ipynb`](labs/D1_4_draft_pre_registered.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb) |
+| 1.4 | Day 1 · Session 4 | Small sets and exact intervals | [`D1_4_small_sets.ipynb`](labs/D1_4_small_sets.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb) |
 | 2.1 | Day 2 · Session 1 | Paired against unpaired | [`D2_1_compare_paired_unpaired.ipynb`](labs/D2_1_compare_paired_unpaired.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb) |
 | 2.2 | Day 2 · Session 2 | Six configurations ranked | [`D2_2_rank_six_configurations.ipynb`](labs/D2_2_rank_six_configurations.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb) |
-| 2.3 | Day 2 · Session 3 | Sizing for three points | [`D2_3_size_evaluation_three.ipynb`](labs/D2_3_size_evaluation_three.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb) |
-| 2.4 | Day 2 · Session 4 | Items or samples at fixed cost | [`D2_4_choose_more_items.ipynb`](labs/D2_4_choose_more_items.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb) |
-| 3.1 | Day 3 · Session 1 | Coverage by simulation | [`D3_1_simulate_interval_coverage.ipynb`](labs/D3_1_simulate_interval_coverage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb) |
-| 3.2 | Day 3 · Session 2 | Forty safety questions | [`D3_2_compute_exact_beta.ipynb`](labs/D3_2_compute_exact_beta.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb) |
-| 3.3 | Day 3 · Session 3 | The grader against people | [`D3_3_estimate_grader_sensitivity.ipynb`](labs/D3_3_estimate_grader_sensitivity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb) |
-| 3.4 | Day 3 · Session 4 | Correcting the pass rate | [`D3_4_correct_pass_rate.ipynb`](labs/D3_4_correct_pass_rate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb) |
-| 4.1 | Day 4 · Session 1 | Overlap and unequal budgets | [`D4_1_check_comparison_test.ipynb`](labs/D4_1_check_comparison_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb) |
-| 4.2 | Day 4 · Session 2 | Auditing the leaderboard | [`D4_2_classify_each_claim.ipynb`](labs/D4_2_classify_each_claim.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb) |
-| 4.3 | Day 4 · Session 3 | Arabic and English | [`D4_3_report_arabic_english.ipynb`](labs/D4_3_report_arabic_english.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb) |
-| 4.4 | Day 4 · Session 4 | The standard and the capstone choice | [`D4_4_reporting_standard.ipynb`](labs/D4_4_reporting_standard.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb) |
+| 2.3 | Day 2 · Session 3 | Sizing for three points within the budget | [`D2_3_size_within_budget.ipynb`](labs/D2_3_size_within_budget.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb) |
+| 2.4 | Day 2 · Session 4 | Correcting the pass rate for grader error | [`D2_4_correct_grader_error.ipynb`](labs/D2_4_correct_grader_error.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb) |
+| 3.1 | Day 3 · Session 1 | Score safety on a fixed prompt set | [`D3_1_safety_prompt_set.ipynb`](labs/D3_1_safety_prompt_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb) |
+| 3.2 | Day 3 · Session 2 | Overlap and unequal budgets | [`D3_2_contamination_budgets.ipynb`](labs/D3_2_contamination_budgets.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb) |
+| 3.3 | Day 3 · Session 3 | Apply release criteria fixed in advance | [`D3_3_release_criteria.ipynb`](labs/D3_3_release_criteria.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb) |
+| 3.4 | Day 3 · Session 4 | Back-test release criteria on eight past releases | [`D3_4_backtest.ipynb`](labs/D3_4_backtest.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb) |
+| 4.1 | Day 4 · Session 1 | An inventory of Bunyan's AI systems, then tiers | [`D4_1_inventory_tiers.ipynb`](labs/D4_1_inventory_tiers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb) |
+| 4.2 | Day 4 · Session 2 | Evidence by tier, and the gates of six changes | [`D4_2_evidence_change_classes.ipynb`](labs/D4_2_evidence_change_classes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb) |
+| 4.3 | Day 4 · Session 3 | Build a one-page scorecard | [`D4_3_scorecard.ipynb`](labs/D4_3_scorecard.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb) |
+| 4.4 | Day 4 · Session 4 | Brief the release board | [`D4_4_board_briefing.ipynb`](labs/D4_4_board_briefing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
 
-A statistical evaluation report on two or more open-weight configurations with a committed plan, clustered and paired analysis, sizing, grader correction and results by language, in a public repository whose README reports measured results; 15-minute review
+An evaluation report and release recommendation on two or more open-weight configurations: a committed plan and release criteria, clustered and paired analysis, sizing, grader correction, results by language, an A/A noise floor, a one-page scorecard and a five-minute briefing, in a public repository whose README reports measured results; 15-minute review
 
-**Submission:** a public GitHub repository link. The repository holds the analysis plan, committed before any result exists; the item-level logs of two or more open-weight configurations; the analysis (clustered and paired intervals, the sizing, the grader correction and the results by language); and a README that reports the measured results to the course reporting standard, with a verification note on any AI output relied on. Then a 15-minute review in which the assessor drops a cluster or changes the minimum effect and the participant predicts the consequence before re-running.
+**Submission:** a public GitHub repository link. The repository holds the analysis plan and the release criteria, committed before any result exists; the item-level logs of two or more open-weight configurations and of an A/A run of the baseline; the analysis (clustered and paired intervals, the sizing and its cost, the grader correction and the results by language); the criteria applied with the noise floor; the system's tier with the evidence it requires; a one-page scorecard; and a README that reports the measured results, with a verification note on any AI output relied on. Then a 15-minute review: a five-minute briefing of the recommendation, after which the assessor drops a cluster or changes a margin and the participant predicts the consequence before re-running.
 
-The starter is in `labs/capstone/`. The rubric: plan 20, uncertainty and comparison 25, sizing 15, grader correction and slicing 20, reporting and reproducibility 20.
+The starter is in `labs/capstone/`. The rubric: uncertainty and comparison 25, sizing and grader correction 20, release criteria and noise floor 20, tier, evidence and scorecard 20, briefing and reproducibility 15.
 
-**Assessment.** An AI-off supervised check (20%): a clustered standard error by hand, paired or unpaired, reading a sizing plan. The capstone repository (60%). The live review challenging one statistical choice (20%). Passing: 70% overall, with at least 60% on the capstone rubric and on the supervised check.
+**Assessment.** An AI-off supervised check (20%): a clustered standard error by hand, paired or unpaired, reading a release decision (a sizing plan or a back-test call). The capstone repository (60%). The live review: the briefing, then a challenge to one statistical choice (20%). Passing: 70% overall, with at least 60% on the capstone rubric and on the supervised check.
 
 **AI use.** AI-off for the supervised check and the first standard error, done by hand. In labs an AI tutor may give hints, not finished code. In the capstone AI assistance is allowed, and every output relied on is checked in a verification note.
 
 ## Prerequisites
 
-- DS-302 Online Experiments and A/B Testing
-- DS-305 Uncertainty, Interpretability and Model Validation
+- AE-303 Evaluation-Driven Development for Language Model Applications (AI Engineering path)
+- Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation
 - Computes bootstrap intervals and paired tests in code
 - Has logged a language model's outputs through an API
 
@@ -116,6 +120,12 @@ Each line is a capability; the examples are interchangeable.
 - [Anthropic: A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 - [Bowyer, Aitchison and Ivanova: Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints (arXiv 2503.01747)](https://arxiv.org/abs/2503.01747)
 - [Brown, Cai and DasGupta: Interval Estimation for a Binomial Proportion, Statistical Science 16(2), 2001](https://doi.org/10.1214/ss/1009213286)
+- [Clopper and Pearson: The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26(4), 1934](https://doi.org/10.1093/biomet/26.4.404)
+- [Hanley and Lippman-Hand: If nothing goes wrong, is everything all right? Interpreting zero numerators, JAMA, 1983](https://doi.org/10.1001/jama.1983.03330370053031)
+- [McNemar: Note on the sampling error of the difference between correlated proportions or percentages, Psychometrika, 1947](https://doi.org/10.1007/BF02295996)
+- [Rogan and Gladen: Estimating prevalence from the results of a screening test, American Journal of Epidemiology, 1978](https://doi.org/10.1093/oxfordjournals.aje.a112510)
+- [Wasserstein and Lazar: The ASA statement on p-values: context, process, and purpose, The American Statistician, 2016](https://doi.org/10.1080/00031305.2016.1154108)
+- [Amrhein, Greenland and McShane: Scientists rise up against statistical significance, Nature, 2019](https://doi.org/10.1038/d41586-019-00857-9)
 
 ### Graders, claims and contamination
 
@@ -123,6 +133,8 @@ Each line is a capability; the examples are interchangeable.
 - [Angelopoulos and others: Prediction-Powered Inference (arXiv 2301.09633)](https://arxiv.org/abs/2301.09633)
 - [Benchmark Data Contamination of Large Language Models: A Survey (arXiv 2406.04244)](https://arxiv.org/abs/2406.04244)
 - [The Leaderboard Illusion (arXiv 2504.20879)](https://arxiv.org/abs/2504.20879)
+- [Gema and others: Are We Done with MMLU? (MMLU-Redux, arXiv 2406.04127)](https://arxiv.org/abs/2406.04127)
+- [Mazeika and others: HarmBench, a standardized evaluation framework for automated red teaming and robust refusal (arXiv 2402.04249)](https://arxiv.org/abs/2402.04249)
 
 ### Tools
 
@@ -137,12 +149,25 @@ Each line is a capability; the examples are interchangeable.
 - [llama.cpp](https://github.com/ggml-org/llama.cpp)
 - [Ollama](https://ollama.com/)
 
+### Release criteria and evaluation programmes
+
+- [Piaggio and others: Reporting of noninferiority and equivalence randomized trials, CONSORT extension, JAMA 308(24), 2012](https://doi.org/10.1001/jama.2012.87802)
+- [US Food and Drug Administration: Non-Inferiority Clinical Trials to Establish Effectiveness, guidance for industry, 2016](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-inferiority-clinical-trials)
+- [Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments, Cambridge University Press, 2020 (chapter 19, the A/A test)](https://doi.org/10.1017/9781108653985)
+- [NIST AI Risk Management Framework (AI RMF 1.0), NIST AI 100-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+- [Breck and others: The ML Test Score, a rubric for ML production readiness and technical debt reduction, IEEE Big Data, 2017](https://doi.org/10.1109/BigData.2017.8258038)
+- [Sculley and others: Hidden Technical Debt in Machine Learning Systems, NeurIPS, 2015](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html)
+- [Mitchell and others: Model Cards for Model Reporting (arXiv 1810.03993)](https://arxiv.org/abs/1810.03993)
+- [van der Bles and others: Communicating uncertainty about facts, numbers and science, Royal Society Open Science, 2019](https://doi.org/10.1098/rsos.181870)
+
 ### National references
 
 - [National AI Risk Management Framework, English executive summary (SDAIA)](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf)
 - [AI Ethics Principles (SDAIA)](https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf)
 - [AI Bias Reference Guide (SDAIA)](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf)
 - [Data Classification Policy (National Data Management Office, SDAIA)](https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf)
+- [Personal Data Protection Law (SDAIA)](https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf)
+- [Regulation on Personal Data Transfer outside the Kingdom (SDAIA)](https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf)
 <!-- /academy:sources -->
 
 ### National references

@@ -10,29 +10,29 @@
     <div class="item"><div><b>Reviews</b><small>each one timed, the assessor's challenge inside</small></div></div>
     <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, what next</small></div></div>
   </div>
-  <aside class="notes">The repositories were submitted before today: check every link, and the date of the plan.json commit against the first commit of logs, before the room fills. The supervised check comes first, while no laptop is open.</aside>
+  <aside class="notes">The repositories were submitted before today: check every link, and the date of the plan.json commit (plan and release criteria) against the first commit of logs, before the room fills. The supervised check comes first, while no laptop is open.</aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
   <div class="kicker">How presentations are scored</div>
   <h2>The rubric</h2>
   <div class="bars">
-    <div class="row"><span>Plan</span><div class="bar c-teal" style="--w:80%"></div><span class="val">20%</span></div>
     <div class="row"><span>Uncertainty and comparison</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
-    <div class="row"><span>Sizing</span><div class="bar c-coral" style="--w:60%"></div><span class="val">15%</span></div>
-    <div class="row"><span>Grader correction and slicing</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
-    <div class="row"><span>Reporting and reproducibility</span><div class="bar c-amber" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Sizing and grader correction</span><div class="bar c-teal" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Release criteria and noise floor</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Tier, evidence and scorecard</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Briefing and reproducibility</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
   </div>
   <div class="callout tip mt"><b>Two or more open-weight configurations, each measured.</b> A claim without an interval is a plan, not a result.</div>
-  <aside class="notes"><p>Full marks, criterion by criterion. Plan: plan.json committed before the first log, with the metric, the minimum effect, the clustering unit and the test, amendments dated. Uncertainty and comparison: clustered intervals with design effects, a paired difference against the minimum effect, and an adjusted family when there are more than two configurations. Sizing: formula and simulation agree, and the README says what the next evaluation should change. Grader correction and slicing: sensitivity and specificity per language from the participant's own labels, corrected scores with intervals that carry the calibration's uncertainty. Reporting and reproducibility: the README fills the standard's fields and one command rebuilds every number.</p><p>The rubric is 60% of the grade; the supervised check and the review are 20% each. Passing needs 70% overall and at least 60% on the rubric and on the check.</p></aside>
+  <aside class="notes"><p>Full marks, criterion by criterion. Uncertainty and comparison: clustered intervals with design effects, a paired difference against the minimum effect, an adjusted family when there are more than two configurations, and a plan.json committed before the first log. Sizing and grader correction: formula and simulation agree and the cost is stated against a budget; sensitivity and specificity per language from the participant's own labels, with corrected scores whose intervals carry the calibration's uncertainty. Release criteria and noise floor: blocking and advisory checks with margins and a safety floor, committed with the plan, applied as written, and margins compared with the half-width of an A/A run of the baseline. Tier, evidence and scorecard: the system's tier from impact, autonomy and reach, the evidence that tier requires, and a one-page scorecard that leads with the decision and shows every slice with its interval. Briefing and reproducibility: a five-minute briefing in the board's order, every number on the page, and one command that rebuilds every number.</p><p>The rubric is 60% of the grade; the supervised check and the review are 20% each. Passing needs 70% overall and at least 60% on the rubric and on the check.</p></aside>
 </section>
 
 <section class="slide" id="format" data-label="Format">
   <div class="kicker">Format</div>
   <h2>Fifteen minutes each: ten to present, five for the challenge</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · The plan</h4><p class="small mb0">The claim, the minimum effect, the clustering unit; the plan.json commit and its date.</p></div>
-    <div class="card c-cyan"><h4>2 · The results</h4><p class="small mb0">Scores with clustered intervals, the paired verdict, Arabic and English after the grader correction.</p></div>
+    <div class="card c-teal"><h4>1 · The briefing</h4><p class="small mb0">Five minutes from the scorecard: the decision, the evidence by slice, residual risk, cost and conditions.</p></div>
+    <div class="card c-cyan"><h4>2 · The evidence behind it</h4><p class="small mb0">The committed plan and criteria, the paired verdict, the noise floor, Arabic and English after the grader correction.</p></div>
     <div class="card c-coral"><h4>3 · One choice</h4><p class="small mb0">One statistical choice you made, and what the other choice would have cost.</p></div>
   </div>
   <div class="callout note mt"><b>Peer feedback.</b> After each review, everyone writes one strength, one question and one suggestion.</div>
@@ -43,14 +43,14 @@
   <div class="kicker">Inside the fifteen minutes</div>
   <h2>The assessor changes one choice; you predict the consequence before re-running</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Change</b>drop a cluster of documents, or raise the minimum effect</div>
+    <div class="step c-navy"><b>Change</b>drop a cluster of documents, or move a margin</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Prediction</b>which interval moves, whether the verdict changes, and why</div>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Re-run</b>analyze.py on the changed input, on screen</div>
   </div>
   <div class="callout tip mt"><b>What earns the marks.</b> A prediction with a reason, then an honest reading of the re-run, whichever way it went.</div>
-  <aside class="notes"><p>Pick the change from the repository: drop the document with the most questions, or the one where the configurations differ most; or move the minimum effect just above the lower bound of the paired interval, so the verdict should move from "worth the switch" to "better, not shown to matter". Score the reasoning (fewer clusters, a wider interval; a stricter threshold, the same interval, another verdict), not whether the guess was exact. This is the 20% live review.</p></aside>
+  <aside class="notes"><p>Pick the change from the repository: drop the document with the most questions, or the one where the configurations differ most; or move the minimum effect or a non-inferiority margin just past the end of the paired interval, so the verdict or the criteria's decision should change. Score the reasoning (fewer clusters, a wider interval; a stricter threshold, the same interval, another verdict), not whether the guess was exact. This is the 20% live review.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -76,7 +76,7 @@
   <div class="cols cols-3">
     <div class="card c-teal"><h4>A clustered standard error</h4><p class="small mb0">From a short table of per-document sums, by hand, with the design effect it implies.</p></div>
     <div class="card c-cyan"><h4>Paired or unpaired</h4><p class="small mb0">Two designs described in words: choose the analysis and say which interval is narrower.</p></div>
-    <div class="card c-coral"><h4>Read a sizing plan</h4><p class="small mb0">Are the questions enough for the stated minimum effect, and what is missing.</p></div>
+    <div class="card c-coral"><h4>Read a release decision</h4><p class="small mb0">A sizing plan or a back-test call: is it right, and what is missing.</p></div>
   </div>
   <div class="callout note mt"><b>Calculators allowed; laptops and phones closed.</b> At least 60% here is needed to pass.</div>
   <aside class="notes"><p>Use a paper from the private exam set, not the practice bank: the bank is published with the course. Collect the papers before any laptop opens. Mark them during the reviews and return the scores with the rubric.</p></aside>
@@ -115,14 +115,14 @@
   <h2>Keep going</h2>
   <ul class="bullets">
     <li><b>Your repository stays yours:</b> keep the plan, the logs and the one command that rebuilds every number</li>
-    <li><b>The follow-up task, within three weeks:</b> apply the reporting standard to one workplace or public evaluation, and send the trainer the filled fields and the gaps you found</li>
-    <li><b>Next in the Academy:</b> no catalog course follows DS-403; AE-303 builds the graders and harnesses that this course measures</li>
+    <li><b>The follow-up task, within three weeks:</b> list the AI systems of your own team or a public body you know, and tier them. Write the release criteria for one of them. Send the trainer the inventory, the tiers and the criteria</li>
+    <li><b>Next in the Academy:</b> no course follows DS-403 on either path; AE-303 builds the graders, golden sets and regression gates that this course measures</li>
   </ul>
-  <aside class="notes">The follow-up is tracked: note each participant's chosen evaluation before they leave. A public leaderboard or a vendor's model card is a fine choice; the Day 4 leaderboard report shows the shape of the answer.</aside>
+  <aside class="notes">The follow-up is tracked: note each participant's chosen organisation or system before they leave. The register of Lab 4.1 and the criteria of Lab 3.3 show the shape of the answer.</aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">
   <div class="kicker">SDAIA Academy</div>
   <h1>Thank you</h1>
-  <p class="lead">Statistical Evaluation of AI Systems</p>
+  <p class="lead">Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes</p>
 </section>

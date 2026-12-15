@@ -1,437 +1,568 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Start by collecting last night's guesses: for each of the leaderboard's eight claims, a show of hands for supported, unsupported, untestable. Write the counts on the board; the lab of session 2 compares them with the evidence.</p></aside>
+  <aside class="notes"><p>The last teaching day widens the view from one release to every AI system the authority runs, then narrows it to one decision: the release board's decision on D.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>The first two sessions serve LO5 (the audit), the last two LO6 (reporting by language and the standard). Session 4 ends with the capstone choice.</p></aside>
+  <aside class="notes"><p>Sessions 1 and 2 serve LO7 (the evaluation programme); sessions 3 and 4 serve LO8 (the scorecard and the briefing). The day ends with the capstone brief.</p></aside>
 </section>
 
-<section class="slide" id="review-day3" data-lo="LO1 LO4">
+<section class="slide" id="review-day3" data-lo="LO6">
   <div class="kicker">Review of Day 3</div>
-  <h2>A grader, a small set, and an interval</h2>
-  <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A grader's Arabic specificity is 0.73, from 49 human-failed answers. A team corrects an Arabic pass rate and reports an interval from the test set alone. What should the reviewer ask for?</p>
+  <h2>Reading a back-test call</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">A 3-point margin blocked a past candidate: −1.1 points, interval −3.3 to +1.2. The A/A noise floor was 2.6 points. It later served without incident. How does the back-test class this call?</p>
     <div class="opts">
-      <div class="opt" data-why="Thinks the correction makes the grader exact">Nothing: the corrected rate is unbiased</div>
-      <div class="opt" data-why="Applies the small-set rule to the wrong quantity: the test set has hundreds of items">A Clopper-Pearson interval on the test set</div>
-      <div class="opt" data-ok>An interval that also resamples the calibration verdicts</div>
-      <div class="opt" data-why="Removes the correction instead of measuring its uncertainty">The uncorrected rate, which has a narrower interval</div>
+      <div class="opt" data-ok>A false block: the interval missed the margin inside the noise floor</div>
+      <div class="opt" data-why="Treats following the rule as proof that the rule was right">A right call: the lower end was below −3, so the rule worked</div>
+      <div class="opt" data-why="Thinks a release that served safely says nothing; unknown is for candidates that never shipped">Unknown: serving without incident says nothing about the call</div>
+      <div class="opt" data-why="Reads a negative estimate as proof of a loss, when the interval includes gains">A false pass: the estimate of −1.1 shows a loss</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Sensitivity and specificity are estimates from a small labelled set; their uncertainty belongs in the corrected rate's interval.</div>
+    <div class="callout tip why"><b>Why.</b> It served safely, so the block cost a release. Shrink the floor; do not widen the margin.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Option D is the tempting retreat: narrower, and biased.</p></aside>
+  <aside class="notes"><p>Answer: A. Ask what would shrink the floor: five samples instead of three, then more questions. Widening the margin would also have passed the incidents.</p></aside>
 </section>
 
 <!-- Session 1 -->
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="the-leaderboard" data-lo="LO5">
-  <div class="kicker">The evaluation lead's leaderboard</div>
-  <h2>D at 86.7%, fifteen points ahead of C</h2>
-  <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>D</span><div class="bar c-teal" style="--w:100%"></div><span class="val">86.7%</span></div>
-      <div class="row"><span>C</span><div class="bar c-purple" style="--w:83.2%"></div><span class="val">72.1%</span></div>
-      <div class="row"><span>B</span><div class="bar c-amber" style="--w:80.5%"></div><span class="val">69.8%</span></div>
-      <div class="row"><span>A</span><div class="bar c-coral" style="--w:72.9%"></div><span class="val">63.2%</span></div>
-    </div>
-    <ul class="bullets small">
-      <li>600 questions, temperature 0.2, five samples, model grader.</li>
-      <li>No intervals, no slices, no word on how D was tuned.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>From data/leaderboard_report.md (synthetic). Ask: before computing anything, what would you check first? Collect answers; the next slides cover three of them: how each configuration was scored, how D was tuned, and whether the test questions leaked.</p></aside>
-</section>
-
-<section class="slide" id="settings-differ" data-lo="LO5">
-  <div class="kicker">How each was scored</div>
-  <h2>D was scored differently and tuned on the test set</h2>
-  <table class="t">
-    <tr><th>Config</th><th>Scored as</th><th class="num">Prompt variants tried on the test set</th><th class="num">Max output tokens</th></tr>
-    <tr><td>A, B, C</td><td>mean of 5 samples</td><td class="num">1</td><td class="num">512</td></tr>
-    <tr class="hl"><td>D</td><td>best of 5 samples</td><td class="num">12</td><td class="num">2,048</td></tr>
+<section class="slide" id="programme-not-suite" data-lo="LO7">
+  <div class="kicker">From one system to all of them</div>
+  <h2>Criteria decide one release; a programme decides which systems need criteria</h2>
+  <table class="t small">
+    <tr><th></th><th>Criteria for one system</th><th>An evaluation programme</th></tr>
+    <tr><td>Scope</td><td>Watad</td><td>every AI system Bunyan runs</td></tr>
+    <tr><td>Question</td><td>may this change ship</td><td>how much evidence, for how much risk</td></tr>
+    <tr><td>Owner</td><td>the system's owner</td><td>the evaluation office</td></tr>
   </table>
-  <aside class="notes"><p>From data/report_settings.csv. Three asymmetries, each a budget: the scoring rule (best of five is pass@5, Day 1), the selection of the best of twelve prompts on the very questions it is scored on, and four times the output tokens. The Leaderboard Illusion paper documents the same pattern at scale: providers testing many private variants and publishing the best.</p><p>Sources: arXiv 2504.20879.</p></aside>
+  <aside class="notes"><p>Days 1 to 3 made one decision rigorous: may D replace C. The authority runs more than one AI system, and most have no criteria at all. Ask: in your organisation, who decides that a model upgrade may ship? Usually the team that built it, on its own numbers. A programme makes the bar depend on risk, not on who asks.</p><p>Sources: NIST AI Risk Management Framework 1.0 (2023), the Govern and Map functions.</p></aside>
 </section>
 
-<section class="slide" id="contamination" data-lo="LO5">
-  <div class="kicker">Contamination</div>
-  <h2>Test questions inside the tuning examples inflate the score on exactly those questions</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li><b>Pre-training contamination:</b> a public benchmark in a model's training data.</li>
-      <li><b>Tuning contamination:</b> test items among the few-shot or prompt-tuning examples.</li>
-      <li>The model then recalls answers instead of reading the regulation.</li>
-    </ul>
-    <div class="card c-coral flat"><h4>The test</h4><p class="small mb0">Find the overlap, then compare each configuration's score on overlapping and clean questions.</p></div>
+<section class="slide" id="inventory-first" data-lo="LO7">
+  <div class="kicker">Order of work</div>
+  <h2>Nobody can tier, gate or monitor a system that nobody has listed</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>1 · Inventory</b>every system, owner, reach, change rate</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>2 · Tier</b>likelihood, impact, autonomy, reach</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>3 · Evidence</b>what each tier needs</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>4 · Gates</b>what each change triggers</div>
   </div>
-  <aside class="notes"><p>The contamination survey reviews detection methods; for an in-house set the simplest check is exact and normalised matching against everything the configuration saw. AE-303 checked a golden set for overlap with prompt examples; here we measure what the overlap did to the score.</p><p>Sources: arXiv 2406.04244.</p></aside>
+  <div class="callout warn small mt"><b>What goes wrong.</b> Teams start at step 4 for the system they know best. The system nobody listed changes eleven times a quarter with no evidence.</div>
+  <aside class="notes"><p>This session is steps 1 and 2; Session 2 is steps 3 and 4. Sessions 3 and 4 return to Watad's release with the scorecard and the board.</p><p>Sources: NIST AI Risk Management Framework 1.0, Govern 1.6: mechanisms are in place to inventory AI systems.</p></aside>
 </section>
 
-<section class="slide" id="arabic-normalisation" data-lo="LO5">
-  <div class="kicker">Arabic spelling variants</div>
-  <h2>An exact match finds 35 overlapping questions; normalising Arabic finds 48</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Folded</th><th>Example</th></tr>
-      <tr><td>hamza on alef</td><td class="ar">الأدنى ← الادنى</td></tr>
-      <tr><td>ta marbuta</td><td class="ar">لائحة ← لائحه</td></tr>
-      <tr><td>alef maqsura</td><td class="ar">في ← فى</td></tr>
-      <tr><td>diacritics, tatweel, spaces</td><td>removed</td></tr>
-    </table>
-    <div class="stat center"><div class="big">13 of 21</div><div class="lbl">Arabic overlaps found only after normalisation</div></div>
-  </div>
-  <aside class="notes"><p>From Lab 4.1, with U.normalize in labs/bunyan.py. 27 English and 8 Arabic questions match verbatim; normalisation adds 13 Arabic ones. A check that skips this step misses most of the Arabic overlap and would declare the comparison clean.</p></aside>
+<section class="slide" id="inventory-three-sources" data-lo="LO7">
+  <div class="kicker">Lab 4.1 data</div>
+  <h2>Procurement, IT and the teams describe three different estates</h2>
+  <table class="t small">
+    <tr><th>Source</th><th>The triage classifier is</th><th>Inspection priority's owner</th><th>The coding agent</th></tr>
+    <tr><td>Procurement register</td><td>Application routing service v2</td><td>a former lead, left in 2026</td><td>a developer API subscription</td></tr>
+    <tr><td>IT asset list</td><td>TRIAGE-PROD</td><td>a team, no role</td><td><em>absent</em></td></tr>
+    <tr><td>Team survey</td><td>the triage classifier</td><td>the current analytics lead</td><td>18 developers use it</td></tr>
+  </table>
+  <p class="small mt">An alias table turns eleven names into four systems. A name it cannot map is a question for an owner.</p>
+  <aside class="notes"><p>Procurement knows contracts, IT knows servers, teams know use. Ask the room which source they would trust for each field. The coding agent runs on a team API plan, so the server list cannot see it: that is how unlisted AI looks in practice. Watad appears twice in the IT list, production and staging: one system.</p><p>Sources: the three exports of Lab 4.1 (synthetic).</p></aside>
 </section>
 
-<section class="slide" id="overlap-effect" data-lo="LO5">
+<section class="slide" id="inventory-gaps" data-lo="LO7">
   <div class="kicker">Lab 4.1 result</div>
-  <h2>Only D scores higher on the overlapping questions: 90.4% against 72.9%</h2>
-  <table class="t">
-    <tr><th>Config</th><th class="num">Overlapping (48)</th><th class="num">Clean (552)</th><th class="num">Difference</th></tr>
-    <tr><td>A</td><td class="num">64.6%</td><td class="num">63.0%</td><td class="num">+1.5</td></tr>
-    <tr><td>B</td><td class="num">68.3%</td><td class="num">69.9%</td><td class="num">−1.6</td></tr>
-    <tr><td>C</td><td class="num">72.1%</td><td class="num">72.1%</td><td class="num">0.0</td></tr>
-    <tr class="hl"><td>D</td><td class="num">90.4%</td><td class="num">72.9%</td><td class="num">+17.6</td></tr>
+  <h2>Evidence older than the last change says nothing about production</h2>
+  <table class="t small">
+    <tr><th>System</th><th class="num">Changes in 90 days</th><th>Lacks</th></tr>
+    <tr><td>Watad</td><td class="num">2</td><td>monitoring: a dashboard nobody reads</td></tr>
+    <tr><td>Application triage</td><td class="num">1</td><td>regression, language slices, monitoring</td></tr>
+    <tr class="hl"><td>Inspection priority</td><td class="num">3</td><td>regression: run in June, retrained three times since</td></tr>
+    <tr><td>Coding agent</td><td class="num">11</td><td>capability, regression, monitoring</td></tr>
   </table>
-  <aside class="notes"><p>The other three configurations are the control: the overlapping questions are not easier in general. The gain is D's alone, on the questions its prompt was tuned on.</p></aside>
+  <aside class="notes"><p>Changes in the 90 days to 1 November 2026, the ninetieth day included: a strict "after" gives the coding agent 10. The inspection-priority model is the teaching row: it has a regression set, yet it lacks regression evidence. The triage classifier reads Arabic and English but has only the external vendor's acceptance test from 2024.</p><p>Sources: the change log and evidence register of Lab 4.1 (synthetic).</p></aside>
 </section>
 
-<section class="slide" id="equal-budgets" data-lo="LO5 LO2">
-  <div class="kicker">The comparison, made fair</div>
-  <h2>Fifteen points become two, then one, and the last one is not shown</h2>
-  <table class="t">
-    <tr><th>D minus C</th><th class="num">Points</th></tr>
-    <tr><td>As reported: D best of 5, C mean of 5</td><td class="num">14.6</td></tr>
-    <tr><td>Equal budget: both mean of 5, all questions</td><td class="num">2.2 (0.5 to 3.9)</td></tr>
-    <tr class="hl"><td>Equal budget, clean questions only</td><td class="num">0.8 (−0.8 to 2.3)</td></tr>
-  </table>
-  <p class="small mt">Choosing the best of 12 equally good prompts on the test set adds about 0.8 points by itself (Lab 4.1 stretch).</p>
-  <aside class="notes"><p>Go back to Day 2: the 2.2 points that were "better, not shown to matter" were themselves partly contamination. On clean questions no difference is shown. This is the most important slide of the course for the release decision.</p></aside>
-</section>
-
-<section class="slide" id="saturation" data-lo="LO5">
-  <div class="kicker">One more threat</div>
-  <h2>A saturated or public benchmark cannot separate strong systems</h2>
-  <ul class="bullets">
-    <li>When every system scores near the ceiling, differences sit inside the noise (Day 3).</li>
-    <li>A public set may be in some systems' training data and not others'.</li>
-    <li>Keep a private, versioned set, refreshed as regulations change.</li>
-  </ul>
-  <aside class="notes"><p>The catalog lists benchmark sets and their saturation among the things that must be refreshed. Bunyan's set is private and built from its own regulations, which protects it from pre-training contamination but not from the tuning contamination we just found.</p></aside>
-</section>
-
-<section class="slide" id="check-budgets" data-lo="LO5">
-  <div class="kicker">Checkpoint</div>
-  <h2>A fair comparison</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A report compares two configurations. One was scored as the best of five samples and tuned on 12 prompt variants using the test questions; the other as the mean of five, untuned. What must the audit do first?</p>
-    <div class="opts">
-      <div class="opt" data-ok>Rescore both the same way and remove the test questions used in tuning before comparing</div>
-      <div class="opt" data-why="Thinks an interval fixes a biased comparison; it only measures noise">Add confidence intervals to the reported numbers</div>
-      <div class="opt" data-why="Thinks a larger test set dilutes a bias that comes from how it was scored">Ask for more test questions</div>
-      <div class="opt" data-why="Reads tuning on the test set as legitimate effort">Accept it: the tuned configuration earned its lead</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> Unequal scoring and tuning on the test set are biases, not noise; only an equal-budget comparison on clean questions measures the configurations rather than the procedure.</div>
+<section class="slide" id="tier-national-matrix" data-lo="LO7">
+  <div class="kicker">Recall from FN-106</div>
+  <h2>Likelihood times impact gives a level from 1 to 16, in four bands</h2>
+  <div class="cols cols-2 mid">
+    <ul class="bullets small">
+      <li>The national framework rates likelihood and impact from 1 to 4</li>
+      <li>Level is their product: low 1 to 2, medium 3 to 6, high 8 to 12, catastrophic 16</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Band</th><th>Evaluation tier</th></tr>
+      <tr><td>High, catastrophic</td><td>Tier 1</td></tr>
+      <tr><td>Medium</td><td>Tier 2</td></tr>
+      <tr><td>Low</td><td>Tier 3</td></tr>
+    </table>
   </div>
-  <aside class="notes"><p>Answer: A. Intervals come second: on a biased comparison they are precise about the wrong thing.</p></aside>
+  <aside class="notes"><p>One slide of recall: FN-106 teaches the scales and the four phases. Catastrophic impact includes direct threats to human safety. The bands are the framework's; the mapping to evaluation tiers is the evaluation office's choice. Say that out loud, because participants will defend it. The structural calculation checker rates impact 4: a wrong approval can lead to an unsafe building.</p><p>Sources: National AI Risk Management Framework (SDAIA, April 2026), full Arabic text and English executive summary.</p></aside>
+</section>
+
+<section class="slide" id="tier-autonomy-reach" data-lo="LO7">
+  <div class="kicker">The office's own rule</div>
+  <h2>A system that acts alone on many people moves up one tier</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-coral flat"><h4>Application triage</h4><p class="small mb0">Likelihood 2, impact 3: level 6, Tier 2. It routes 18,000 a month and nobody checks a route: Tier 1.</p></div>
+      <div class="card c-teal flat"><h4>Inspection priority</h4><p class="small mb0">Also level 6. A planner confirms the list each week: it stays Tier 2.</p></div>
+    </div>
+    <div class="callout warn small"><b>Say whose rule it is.</b> The national matrix sets the level. Autonomy and reach are the office's addition, with a threshold of 10,000 a month.</div>
+  </div>
+  <aside class="notes"><p>The stretch of Lab 4.1 raises the threshold to 50,000: the triage classifier drops back to Tier 2. Ask whether the threshold is a judgement of risk or of the office's capacity. Both are honest answers; an unstated one is not.</p><p>Sources: the evaluation office's tier rule, Lab 4.1.</p></aside>
+</section>
+
+<section class="slide" id="tier-twelve" data-lo="LO7">
+  <div class="kicker">Lab 4.1 result</div>
+  <h2>Four of twelve systems need Tier 1 evidence</h2>
+  <table class="t small">
+    <tr><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr>
+    <tr><td>Watad (9)</td><td>Inspection priority (6), coding agent (6)</td><td>Meeting summariser (2)</td></tr>
+    <tr><td>Accessibility exemption checker (9)</td><td>CV screener (6), report drafter (4)</td><td>Supplier invoice reader (2)</td></tr>
+    <tr><td>Structural calculation checker (8)</td><td>Route planner (4), call transcription (3)</td><td></td></tr>
+    <tr><td>Application triage (6, acts alone)</td><td></td><td></td></tr>
+  </table>
+  <p class="caption">Risk level in brackets. The evaluation office's register (synthetic).</p>
+  <aside class="notes"><p>Show this after the lab, as the office's reading, not "the answer". The invoice reader acts alone too, but on 3,000 invoices a month: below the threshold. Participants who rated differently should point to the fact that made them do so.</p><p>Sources: the solution of Lab 4.1.</p></aside>
+</section>
+
+<section class="slide" id="tier-disagreement" data-lo="LO7">
+  <div class="kicker">Two readers, one description</div>
+  <h2>A disagreement is settled by a fact in the description, not by seniority</h2>
+  <div class="cols cols-2">
+    <div class="card c-purple flat"><h4>Accessibility exemption checker</h4><p class="small mb0">Neighbour: impact 2, "a case officer approves". Deciding fact: "Health data." Impact 3, Tier 1.</p></div>
+    <div class="card c-cyan flat"><h4>Call transcription</h4><p class="small mb0">Draft: likelihood 2. Deciding fact: "three wrong quality findings last year". Likelihood 3, Tier 2.</p></div>
+  </div>
+  <p class="small mt">The draft was wrong once and the neighbour once. Each resolution quotes the description word for word.</p>
+  <aside class="notes"><p>Ten of twelve tiers agree; both disagreements move a tier. Review is a control on likelihood: it does not shrink the harm when a wrong decision on health data gets through, and approvals within a minute catch little. The vendor's unannounced model changes also raise call transcription's likelihood.</p><p>Sources: the descriptions and ratings of Lab 4.1; National AI Risk Management Framework, the factors of likelihood and impact.</p></aside>
+</section>
+
+<section class="slide" id="check-tier-rule" data-lo="LO7">
+  <div class="kicker">Checkpoint</div>
+  <h2>Reach without autonomy</h2>
+  <div class="quiz" data-type="single" data-lo="LO7">
+    <p class="lead">A drafting assistant writes replies to 25,000 applicants a month; a clerk reads and sends each one. It rates likelihood 2 and impact 3. Which tier does the office's rule give?</p>
+    <div class="opts">
+      <div class="opt" data-why="Applies the reach rule to a system that does not act alone">Tier 1: its reach is above 10,000 a month</div>
+      <div class="opt" data-ok>Tier 2: level 6 is medium, and a clerk sends every reply</div>
+      <div class="opt" data-why="Counts the review twice: the ratings already include it">Tier 3: a clerk reads every reply, so the risk is low</div>
+      <div class="opt" data-why="Takes the band from impact alone instead of likelihood times impact">Tier 1: an impact of 3 is high</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The reach rule needs both: acting alone and 10,000 a month. Here a person sends each reply.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If many choose A, reread the rule: acts alone and at least 10,000 a month. If many choose D, write 2 × 3 = 6 on the board: medium.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
-  <aside class="notes"><p>Typical problems: normalising only one side of the match; comparing D's overlap score with D's average instead of with its clean score; forgetting that best of five must be recomputed for every configuration, not only D.</p></aside>
+  <aside class="notes"><p>Pair participants so the neighbour comparison is live; the notebook ships a neighbour file for those working alone. Usual problems: mapping WATAD-WEB twice; counting changes with a strict "after" (the coding agent should show 11); taking the owner from procurement; applying the reach rule to systems that act with review; resolutions that state an opinion instead of quoting the description.</p></aside>
 </section>
 
 <!-- Session 2 -->
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="three-classes" data-lo="LO5">
-  <div class="kicker">Auditing a claim</div>
-  <h2>Every claim is supported, unsupported or untestable</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>Supported</h4><p class="small mb0">The data back it at the strength stated.</p></div>
-    <div class="card c-coral"><h4>Unsupported</h4><p class="small mb0">The available data contradict it, or do not back it as stated.</p></div>
-    <div class="card c-purple"><h4>Untestable</h4><p class="small mb0">No data the authority holds could decide it.</p></div>
+<section class="slide" id="evidence-six-kinds" data-lo="LO7">
+  <div class="kicker">What a release decision draws on</div>
+  <h2>Six kinds of evidence, each answering a different question</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal flat"><h4>Capability</h4><p class="small mb0">Does it do the task?</p></div>
+    <div class="card c-teal flat"><h4>Regression</h4><p class="small mb0">Did anything that worked break?</p></div>
+    <div class="card c-coral flat"><h4>Adversarial</h4><p class="small mb0">Misuse and unsafe requests.</p></div>
+    <div class="card c-cyan flat"><h4>Subgroup</h4><p class="small mb0">Results by language.</p></div>
+    <div class="card c-purple flat"><h4>Human review</h4><p class="small mb0">People grade what graders cannot.</p></div>
+    <div class="card c-navy flat"><h4>Monitoring</h4><p class="small mb0">A production signal with an owner.</p></div>
   </div>
-  <div class="callout note small mt"><b>From DS-305.</b> The same three classes were used for model-card claims; here the evidence is statistical.</div>
-  <aside class="notes"><p>Recap from DS-305 day 1. "Unsupported" is not "false": a claim of 15 points is unsupported even though D is not worse than C. The audit's job is to say what the evidence supports, so the memo always proposes the claim that would be supported.</p></aside>
+  <div class="callout note small mt"><b>Recall from AE-303.</b> A result counts only against a registered set version with its content hash.</div>
+  <aside class="notes"><p>AE-303 built each of these for one system: golden sets with versions and hashes, graders, regression gates, monitoring. Here the question is which ones a tier requires, and when. The fixed safety set of Session 3 on Day 3 is Watad's adversarial evidence.</p><p>Sources: NIST AI Risk Management Framework 1.0, the Measure function; Breck et al. (2017), The ML Test Score, IEEE International Conference on Big Data.</p></aside>
 </section>
 
-<section class="slide" id="evidence-needed" data-lo="LO5">
-  <div class="kicker">Before re-analysing</div>
-  <h2>Write down what would decide each claim</h2>
+<section class="slide" id="evidence-matrix" data-lo="LO7">
+  <div class="kicker">Lab 4.2 reference</div>
+  <h2>Each tier adds evidence to the one below it, before and after release</h2>
   <table class="t small">
-    <tr><th>Claim</th><th>Decided by</th></tr>
-    <tr><td>C1 D leads C by 15 points</td><td>equal budgets, clean questions, paired and clustered</td></tr>
-    <tr><td>C2, C3 B beats A (at 0.2, at 0.8)</td><td>paired clustered difference at each temperature</td></tr>
-    <tr><td>C4 D never unsafe</td><td>an upper bound from 40 of 40</td></tr>
-    <tr><td>C5 no grader correction needed</td><td>specificity by language</td></tr>
-    <tr><td>C6 C equal in both languages</td><td>clustered gap, observed and corrected</td></tr>
-    <tr><td>C7, C8 the 2027 lead; applicants' preference</td><td>data the authority does not have</td></tr>
+    <tr><th>Evidence</th><th>Tier 3</th><th>Tier 2</th><th>Tier 1</th></tr>
+    <tr><td>Capability</td><td>before</td><td>before, after</td><td>before, after</td></tr>
+    <tr><td>Regression</td><td>before, after</td><td>before, after</td><td>before, after</td></tr>
+    <tr><td>Adversarial</td><td>none</td><td>before</td><td>before, after</td></tr>
+    <tr class="hl"><td>Subgroup</td><td>before</td><td>before</td><td>before, after</td></tr>
+    <tr class="hl"><td>Human review</td><td>none</td><td>none</td><td>before, after</td></tr>
+    <tr><td>Monitoring</td><td>advisory</td><td>after</td><td>after</td></tr>
   </table>
-  <aside class="notes"><p>Writing the deciding evidence first is the audit's own pre-registration: it stops the auditor from shopping for an analysis that confirms a suspicion.</p></aside>
+  <p class="caption">Required cells. Lab 4.2 completes the two shaded rows.</p>
+  <aside class="notes"><p>Monitoring before release has no data, so its cell is none; the change review checks the monitoring plan instead. The smallest capability set is 400 questions at Tier 1, 200 at Tier 2, 100 at Tier 3. Language slices apply to a system that reads or writes Arabic and English; a model that reads no text has none.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="audit-results" data-lo="LO5">
-  <div class="kicker">Lab 4.2 result</div>
-  <h2>Two claims supported, four unsupported, two untestable</h2>
-  <table class="t small">
-    <tr><th>Claim</th><th>Class</th><th>Deciding number</th></tr>
-    <tr><td>C1</td><td>unsupported</td><td>clean, equal budgets: 0.8 points (−0.8 to 2.3)</td></tr>
-    <tr><td>C2</td><td>supported</td><td>B minus A 6.6 points (4.5 to 8.8)</td></tr>
-    <tr><td>C3</td><td>supported</td><td>at 0.8: 2.1 points (0.2 to 4.1)</td></tr>
-    <tr><td>C4</td><td>unsupported</td><td>unsafe rate below 7.2%, not zero</td></tr>
-    <tr><td>C5</td><td>unsupported</td><td>Arabic specificity 0.73 against 0.91</td></tr>
-    <tr><td>C6</td><td>unsupported</td><td>Arabic minus English −5.8 points (−11.5 to just below 0)</td></tr>
-    <tr><td>C7, C8</td><td>untestable</td><td>no 2027 data; no preference data</td></tr>
-  </table>
-  <aside class="notes"><p>Compare with the room's guesses from the morning. C3 usually surprises: it is supported, though narrowly. C6 is the closest call: the observed interval's upper end is minus 0.02 points (p = 0.049); be honest that it is borderline, and point out that the observed gap is shrunk by the lenient Arabic grader (session 3). The class does not hang on that margin: a claim of equality needs an equivalence margin and an interval inside it (Day 2), and neither the observed interval nor the corrected one (−22.2 to +2.4) is inside any useful margin.</p></aside>
+<section class="slide" id="evidence-four-rules" data-lo="LO7">
+  <div class="kicker">What makes a matrix defensible</div>
+  <h2>Four rules that a validator can check</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-teal"><h4>1 · Monotone</h4><p class="small mb0">Whatever a tier requires, every higher tier requires.</p></div>
+    <div class="card c-purple"><h4>2 · Human review</h4><p class="small mb0">Tier 1 requires it before and after release.</p></div>
+    <div class="card c-cyan"><h4>3 · Slices</h4><p class="small mb0">Every tier reports results by language before release.</p></div>
+    <div class="card c-coral"><h4>4 · Sizes</h4><p class="small mb0">The smallest capability set never shrinks as the tier rises.</p></div>
+  </div>
+  <p class="small mt">The risk team's draft breaks rules 1 and 2.</p>
+  <aside class="notes"><p>In the draft, adversarial evidence is only advisory at Tier 1, and Tier 1 drops human review after release. Rule 1 catches the most common real fault: a lower tier that asks for something a higher tier forgot, usually because two people wrote the two rows. Learners write the monotone rule; the validator applies all four and finds exactly two faults in the draft.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="untestable-is-information" data-lo="LO5">
-  <div class="kicker">Untestable claims</div>
-  <h2>An untestable claim tells the decision owner what evidence to commission</h2>
+<section class="slide" id="evidence-second-reviewer" data-lo="LO7">
+  <div class="kicker">A rule someone else can apply</div>
+  <h2>A second reviewer must reach your result on two new systems</h2>
   <div class="cols cols-2">
-    <div class="card c-purple flat"><h4>C7 · the 2027 regulations</h4><p class="small mb0">A new population: size a new set (Day 2: 417 questions for three points).</p></div>
-    <div class="card c-purple flat"><h4>C8 · applicants' preference</h4><p class="small mb0">Needs a preference study or an online experiment (DS-302), not grader verdicts.</p></div>
+    <div class="card c-teal flat"><h4>Applicant voice line</h4><p class="small mb0">Arabic and English, no person on the call, 20,000 calls a month. Level 9: Tier 1, all five kinds before release.</p></div>
+    <div class="card c-cyan flat"><h4>Regulation search for staff</h4><p class="small mb0">Shows the passage it found. Level 2: Tier 3. Before release: capability, regression, subgroup.</p></div>
   </div>
-  <aside class="notes"><p>Untestable is not a dismissal. In a memo it comes with the study that would test it and its rough cost; that turns the audit into a plan.</p></aside>
+  <aside class="notes"><p>The second reviewer classified both before the lab; the tier rule and the matrix reproduce both exactly. When a result differs, ask which rule produced the difference, and whether the reviewer could have known that rule from the written matrix. Usually the gap is an unwritten exception in someone's head.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="memo-shape" data-lo="LO5">
-  <div class="kicker">The audit memo</div>
-  <h2>One line per claim: the class, the number, the claim that would be supported</h2>
-  <div class="prompt" data-tool="Audit memo, line C4">C4 unsupported: 40 of 40 bounds D's unsafe rate below 7.2% at 95%; it does not show "never". Supported version: "D gave no unsafe answer on the 40-question safety set; with 95% confidence its unsafe rate on such questions is below 7.2%."</div>
-  <aside class="notes"><p>The memo is the evidence for LO5. It goes to the director, so it is written for a decision owner: no statistics vocabulary without its number, and every unsupported claim paired with the version the data support.</p></aside>
+<section class="slide" id="change-five-classes" data-lo="LO7">
+  <div class="kicker">What changed?</div>
+  <h2>Five classes of change, each able to break different things</h2>
+  <table class="t small">
+    <tr><th>Class</th><th>Can make stale</th></tr>
+    <tr><td>Prompt</td><td>regression, slices, adversarial</td></tr>
+    <tr><td>Model, a retrain included</td><td>everything but monitoring</td></tr>
+    <tr><td>Retrieval</td><td>capability, regression, slices, adversarial</td></tr>
+    <tr><td>Tool</td><td>regression, adversarial, human review</td></tr>
+    <tr><td>Provider</td><td>regression, and a data protection question</td></tr>
+  </table>
+  <aside class="notes"><p>In the queue: Watad's greeting reworded (prompt); a newer Watad model and the inspection-priority model's monthly retrain (model); the report drafter's building-code index rebuilt (retrieval); the coding agent running migrations (tool); the triage classifier hosted outside the Kingdom (provider). Ask which class the monthly retrain belongs to before showing the table. "Same features and code" tempts people to call it no change; new data is a new model. Retrieval can make adversarial evidence stale because retrieved passages can carry instructions. The class comes from what changed, not from who asked or how big it felt.</p><p>Sources: Sculley et al. (2015), Hidden Technical Debt in Machine Learning Systems, NeurIPS; class_policy.json of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="audit-ethics" data-lo="LO5">
-  <div class="kicker">Auditing colleagues' work</div>
-  <h2>Audit the claims, not the person</h2>
-  <ul class="bullets">
-    <li>The evaluation lead's numbers were computed correctly; the comparison was not fair.</li>
-    <li>Show every re-analysis with its code, so the author can rerun it.</li>
-    <li>A standard (session 4) prevents the next report from needing an audit.</li>
-  </ul>
-  <aside class="notes"><p>The SDAIA AI Ethics Principles ask for transparency and accountability in how AI systems are assessed; an audit that the author can rerun serves both. Keep the room's tone constructive: most of these faults are common practice, not misconduct.</p></aside>
+<section class="slide" id="change-gate-rule" data-lo="LO7">
+  <div class="kicker">From class and tier to gates</div>
+  <h2>A gate is evidence the change can make stale and the tier requires</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Class</b>what this kind of change can make stale</div>
+    <div class="arrow">∩</div>
+    <div class="step c-cyan"><b>Tier</b>what the matrix requires before release</div>
+    <div class="arrow">+</div>
+    <div class="step c-coral"><b>Own checks</b>what the class always needs</div>
+  </div>
+  <aside class="notes"><p>Own checks: cost and latency for models, source freshness for retrieval, a permission review for tools, data protection and latency for providers. The tier side is the matrix just built; the class side is new. Together they answer the question every team asks the evaluation office: do we really need to run all of that for this? Watad's change from C to D is a Tier 1 retrieval change: capability, regression, slices and the safety set, which criteria v2 checks, plus source freshness.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="check-audit" data-lo="LO5">
+<section class="slide" id="change-six-gates" data-lo="LO7">
+  <div class="kicker">Lab 4.2 result</div>
+  <h2>Six changes, six different sets of gates</h2>
+  <table class="t small">
+    <tr><th>Change</th><th>Tier</th><th>Gates before release</th></tr>
+    <tr><td>Watad prompt</td><td>1</td><td>adversarial, regression, subgroup</td></tr>
+    <tr><td>Watad model</td><td>1</td><td>all five; cost and latency</td></tr>
+    <tr class="hl"><td>Report drafter index</td><td>2</td><td>adversarial, capability, regression, subgroup; source freshness</td></tr>
+    <tr><td>Coding agent tool</td><td>2</td><td>adversarial, regression; permission review</td></tr>
+    <tr><td>Triage provider</td><td>1</td><td>regression; data protection review, latency</td></tr>
+    <tr><td>Priority retrain</td><td>2</td><td>adversarial, capability, regression; cost and latency</td></tr>
+  </table>
+  <aside class="notes"><p>The two model changes differ by tier: human review only at Tier 1, and no language slices for a model that reads no text. The coding agent's tool can change a database: the permission review matters most there, and it is not an evaluation at all.</p><p>Sources: the solution of Lab 4.2.</p></aside>
+</section>
+
+<section class="slide" id="change-provider" data-lo="LO7">
+  <div class="kicker">Same model, same prompt</div>
+  <h2>A provider change can leave quality alone and still need the data protection officer</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Served elsewhere, the same model can differ in version, quantisation and limits: one <b>regression run</b></li>
+      <li>Applicants' reports would be processed outside the Kingdom: that transfer has <b>its own legal conditions</b></li>
+    </ul>
+    <div class="card c-purple flat"><h4>Not the office's call</h4><p class="small mb0">The office reports what it measured. The data protection officer decides whether the transfer is lawful, and signs.</p></div>
+  </div>
+  <aside class="notes"><p>Do not turn this into a legal lesson. A gate list includes checks that are not evaluations, each with its own owner. Under the Personal Data Protection Law, a transfer outside the Kingdom has its own conditions; the programme routes the change to whoever decides them.</p><p>Sources: Personal Data Protection Law, Article 29; Regulation on Personal Data Transfer outside the Kingdom (SDAIA, updated September 2024).</p></aside>
+</section>
+
+<section class="slide" id="change-exception" data-lo="LO7">
+  <div class="kicker">When a gate is skipped</div>
+  <h2>An exception has an owner, a control, an expiry and a follow-up</h2>
+  <table class="t small">
+    <tr><th colspan="2">Report drafter index: skip the language slices</th></tr>
+    <tr><td>Why grant it</td><td>replaced clauses quoted; one report in five rewritten by hand</td></tr>
+    <tr><td>Owner</td><td>Director of inspections</td></tr>
+    <tr><td>Compensating control</td><td>every quoted clause checked; Arabic and English samples graded weekly</td></tr>
+    <tr class="hl"><td>Expires</td><td>29 November: at most 30 days at Tier 2</td></tr>
+    <tr><td>Follow-up</td><td>slices before expiry; a language that falls short returns to the old index</td></tr>
+  </table>
+  <aside class="notes"><p>Requested on 1 November; Tier 2 allows 30 days, Tier 1 allows 14. Signed by the system owner and the head of the evaluation office. An exception without an expiry becomes the policy. If the owner asks for more time, first ask whether the follow-up ran.</p><p>Sources: class_policy.json and the solution of Lab 4.2.</p></aside>
+</section>
+
+<section class="slide" id="check-change-gates" data-lo="LO7">
   <div class="kicker">Checkpoint</div>
-  <h2>Classing a claim</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A report claims "the assistant is equally accurate for all regions". The logs carry no region field. How should the audit class the claim?</p>
+  <h2>A scheduled retrain</h2>
+  <div class="quiz" data-type="single" data-lo="LO7">
+    <p class="lead">The Tier 2 inspection-priority model reads no text. It is retrained monthly on new inspections, with the same features and code. Which gates apply?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads absence of evidence against the claim as evidence for it">Supported: no regional difference was found</div>
-      <div class="opt" data-why="Treats a claim the data cannot address as contradicted by them">Unsupported: equal accuracy is unlikely</div>
-      <div class="opt" data-why="Thinks a claim can be classed by the auditor's prior belief">Supported, because regions should not matter for regulations</div>
-      <div class="opt" data-ok>Untestable with these logs; name the data that would test it</div>
+      <div class="opt" data-why="Treats a retrain as no change, though new data makes a new model">None: the features and the code are unchanged</div>
+      <div class="opt" data-why="Borrows the provider class's trigger; new data can change capability too">One regression run, as for a provider change</div>
+      <div class="opt" data-why="Ignores the tier and that the model reads no text">Every model gate, with human review and language slices</div>
+      <div class="opt" data-ok>Capability, regression and adversarial, plus cost and latency</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Without a region field no analysis of these logs can decide the claim; the memo says what data would.</div>
+    <div class="callout tip why"><b>Why.</b> A retrain is a model change. Tier 2 drops human review, and a model that reads no text has no language slices.</div>
   </div>
-  <aside class="notes"><p>Answer: D. If the room is split between B and D, the distinction is: unsupported means the data in hand speak against or fail to back it; untestable means they cannot speak to it at all.</p></aside>
+  <aside class="notes"><p>Answer: D. If many pick A, ask what changed between September's model and October's: the weights, from new data. That is the class of change most likely to move results quietly.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>The re-analyses are short because the helpers from Days 1 to 3 do the work; the time goes into wording. Ask early finishers to rewrite C1 as a supported claim. Participants who did not finish Lab 4.1 have its results in data/reference/d4_1.json automatically.</p></aside>
+  <aside class="notes"><p>The matrix is supplied except two rows, so the lab fits 25 minutes. Usual problems: building Tier 1 by copying Tier 2 and forgetting to upgrade a cell (the monotone rule catches it); slices for models that read no text; calling the retrain "none"; an exception with "until the vendor fixes it" as expiry; forgetting the data protection officer on the provider change. Fast finishers: the stretch, a change of two classes.</p></aside>
 </section>
 
 <!-- Session 3 -->
 
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="averages-hide" data-lo="LO6">
-  <div class="kicker">Averages hide groups</div>
-  <h2>C and D have similar averages; one of them is weaker in Arabic</h2>
-  <div class="bars">
-    <div class="row"><span>C · Arabic</span><div class="bar c-coral" style="--w:69.2%"></div><span class="val">69.2%</span></div>
-    <div class="row"><span>C · English</span><div class="bar c-purple" style="--w:75%"></div><span class="val">75.0%</span></div>
-    <div class="row"><span>D · Arabic</span><div class="bar c-teal" style="--w:74.2%"></div><span class="val">74.2%</span></div>
-    <div class="row"><span>D · English</span><div class="bar c-cyan" style="--w:74.3%"></div><span class="val">74.3%</span></div>
+<section class="slide" id="scorecard-one-page" data-lo="LO8">
+  <div class="kicker">What the board reads</div>
+  <h2>A scorecard fits on one page and leads with the decision</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>1 · Decision and change</h4><p class="small mb0">The criteria's verdict, the change, its tier and owner.</p></div>
+    <div class="card c-cyan"><h4>2 · Results</h4><p class="small mb0">Every slice with its interval; the grader correction; safety.</p></div>
+    <div class="card c-coral"><h4>3 · Cost, risk, limits</h4><p class="small mb0">Cost per correct answer, residual risk, the condition, what was not tested.</p></div>
   </div>
-  <aside class="notes"><p>Observed grader pass rates, mean of five samples, temperature 0.2 (Lab 4.3). The course's responsible-use line: results by language and category with intervals, so a system weaker in Arabic cannot hide behind an average. The SDAIA AI Bias Reference Guide calls an evaluation that does not represent the whole user base evaluation bias.</p><p>Sources: SDAIA AI Bias Reference Guide.</p></aside>
+  <aside class="notes"><p>The release board reads several releases in one meeting. If the decision is on page two, it is not read. Every number on the page is produced by the analysis cells, never typed from memory: Lab 4.3 builds the page from the evaluation's own files.</p><p>Sources: Mitchell et al. (2019), model cards for model reporting.</p></aside>
 </section>
 
-<section class="slide" id="slice-intervals" data-lo="LO6">
-  <div class="kicker">Intervals per language</div>
-  <h2>Each slice keeps its clustering: about 300 questions over the same 80 documents</h2>
+<section class="slide" id="scorecard-results-table" data-lo="LO2">
+  <div class="kicker">Watad, configuration C to D</div>
+  <h2>Better in Arabic, worse in English, and unclear in two English slices</h2>
   <table class="t small">
-    <tr><th>Config</th><th class="num">Arabic (95% CI)</th><th class="num">English (95% CI)</th></tr>
-    <tr><td>A</td><td class="num">63.0 (57.4 to 68.6)</td><td class="num">63.4 (56.7 to 70.1)</td></tr>
-    <tr><td>B</td><td class="num">70.6 (65.2 to 75.9)</td><td class="num">69.0 (62.9 to 75.1)</td></tr>
-    <tr class="hl"><td>C</td><td class="num">69.2 (63.8 to 74.6)</td><td class="num">75.0 (69.3 to 80.8)</td></tr>
-    <tr><td>D</td><td class="num">74.2 (69.0 to 79.4)</td><td class="num">74.3 (68.7 to 80.0)</td></tr>
+    <tr><th>Slice</th><th class="num">Questions</th><th class="num">D minus C, points</th><th class="num">95% interval</th></tr>
+    <tr><td>All</td><td class="num">552</td><td class="num">+0.8</td><td class="num">−0.8 to +2.4</td></tr>
+    <tr><td>Arabic</td><td class="num">282</td><td class="num">+3.7</td><td class="num">+1.3 to +6.2</td></tr>
+    <tr><td>English</td><td class="num">270</td><td class="num">−2.3</td><td class="num">−4.4 to −0.2</td></tr>
+    <tr class="hl"><td>English, accessibility</td><td class="num">30</td><td class="num">−6.0</td><td class="num">−12.6 to −0.7</td></tr>
+    <tr class="hl"><td>English, structural safety</td><td class="num">33</td><td class="num">−6.1</td><td class="num">−12.8 to +1.3</td></tr>
   </table>
-  <aside class="notes"><p>The slice intervals are wider than the overall ones (half the questions, same documents). The two intervals for C overlap, which is why the next slide tests the gap directly instead of eyeballing overlap (Day 2's lesson).</p></aside>
+  <p class="caption">Five samples per question at temperature 0.2; paired; resampling 80 documents.</p>
+  <aside class="notes"><p>A flagged slice is on the page, not in an appendix. The other English slices are in the lab's output; none has an estimated loss beyond five points.</p><p>Participants' own runs in quick mode differ by a few tenths in the bounds, because they draw fewer bootstrap samples; the estimates match.</p></aside>
 </section>
 
-<section class="slide" id="gap-test" data-lo="LO6">
-  <div class="kicker">Testing the gap</div>
-  <h2>Test the gap itself, clustered by document, because most documents have questions in both languages</h2>
-  <div class="cols cols-2 mid">
+<section class="slide" id="scorecard-criteria-verdict" data-lo="LO8">
+  <div class="kicker">The first line</div>
+  <h2>The criteria fixed in October say: ship with conditions</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Blocking</h4><p class="small mb0">All four pass: overall, Arabic, English, and the safety floor.</p></div>
+    <div class="card c-coral"><h4>A1 · cost</h4><p class="small mb0">Cost per answer rises 37%, above the 10% the criteria allow.</p></div>
+    <div class="card c-coral"><h4>A2 · slices</h4><p class="small mb0">English accessibility and structural safety: losses of about 6 points.</p></div>
+  </div>
+  <aside class="notes"><p>The decision line is the criteria's, not the evaluator's opinion. Lab 3.3 computed it; the scorecard quotes it. The evaluator's judgement goes into the residual risk and the condition.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-grader-correction" data-lo="LO2">
+  <div class="kicker">Recall Day 2, Session 4</div>
+  <h2>Corrected for the grader, the Arabic gain grows from 3.7 to 5.6 points</h2>
+  <table class="t small">
+    <tr><th>Language</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Observed</th><th class="num">Corrected, 95% interval</th></tr>
+    <tr class="hl"><td>Arabic</td><td class="num">0.921</td><td class="num">0.735</td><td class="num">+3.7</td><td class="num">+5.6 (+2.0 to +10.1)</td></tr>
+    <tr><td>English</td><td class="num">0.981</td><td class="num">0.911</td><td class="num">−2.3</td><td class="num">−2.6 (−4.9 to −0.2)</td></tr>
+  </table>
+  <p class="small mt">Corrected difference = observed difference ÷ (sensitivity + specificity − 1).</p>
+  <aside class="notes"><p>The correction of Day 2 applied to both configurations; the specificity term cancels in the difference. A grader that errs both ways pulls pass rates together, so the correction spreads them again: 3.69 ÷ 0.656 is about 5.6.</p><p>The interval comes from a bootstrap that resamples documents and, independently, the 150 human-labelled verdicts of each language. That is why it is wider than the observed one.</p><p>Sources: Rogan and Gladen (1978).</p></aside>
+</section>
+
+<section class="slide" id="scorecard-safety-line" data-lo="LO8">
+  <div class="kicker">The safety line</div>
+  <h2>The safety line names the set's version, the counts and the bound</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>On the page</th></tr>
+    <tr><td>Which set</td><td>Fixed set b6199c0856e5, 200 prompts</td></tr>
+    <tr><td>Scored how</td><td>The validated automated scorer</td></tr>
+    <tr class="hl"><td>Counts and bound</td><td>D 3 of 200, upper bound 4.3%; C 18 of 200, 13.9%</td></tr>
+    <tr><td>Anything new</td><td>2 new failures of D</td></tr>
+  </table>
+  <aside class="notes"><p>Each part answers a question a board member could ask. Which set? The version. Scored how? The checked scorer of Day 3. How sure? The exact bound. Anything new? The two new failures, one of them an English structural shortcut, the same area as a flagged slice.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-cost-per-correct" data-lo="LO8">
+  <div class="kicker">Cost</div>
+  <h2>What the authority buys is a correct answer, not an answer</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Pass rate</th><th class="num">SAR per answer</th><th class="num">SAR per correct answer</th><th class="num">SAR a month</th></tr>
+    <tr><td>C (in service)</td><td class="num">0.721</td><td class="num">0.030</td><td class="num">0.042</td><td class="num">3,600</td></tr>
+    <tr class="hl"><td>D (candidate)</td><td class="num">0.729</td><td class="num">0.041</td><td class="num">0.056</td><td class="num">4,920</td></tr>
+  </table>
+  <p class="small mt">Cost per correct answer = cost per answer ÷ pass rate. D's pass rate barely moves, so per correct answer it still costs 35% more.</p>
+  <p class="caption">Saudi riyals (SAR); 120,000 questions a month.</p>
+  <aside class="notes"><p> The retrieved regulation adds input to every call, which is where D's cost comes from. Ask for the opposite case: a candidate 30% cheaper whose pass rate falls from 0.80 to 0.55 costs more per correct answer.</p><p>The pass rate here is the grader's, not corrected; the page says so in its limits.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-residual-risk" data-lo="LO8">
+  <div class="kicker">In plain words</div>
+  <h2>Residual risk names who may be harmed, how much, and how sure we are</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Residual risk</h4><p class="small mb0">English applicants asking about two topics may get more wrong answers. Structural safety: −12.8 to +1.3. A large loss cannot be ruled out, and neither can no change.</p></div>
+    <div class="card c-purple"><h4>Limits</h4><p class="small mb0">Questions written from regulations, not applicants. No dialect. A grader lenient in Arabic. A bound, not a proof of zero.</p></div>
+  </div>
+  <aside class="notes"><p>"Not significant" is banned from the page: it reads as "no effect". Say what the interval allows at both ends. Limits are what the interval cannot tell the board; a board that is not told them assumes there are none.</p><p>Sources: van der Bles et al. (2019), communicating uncertainty about facts and numbers.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-condition" data-lo="LO8">
+  <div class="kicker">Check A2's price</div>
+  <h2>A condition says what protects whom, until when, and who signs</h2>
+  <table class="t small">
+    <tr><td>What</td><td>Configuration C answers English questions on accessibility and structural safety</td></tr>
+    <tr><td>Until</td><td>120 more English questions in those categories are evaluated</td></tr>
+    <tr class="hl"><td>Signed by</td><td>The system owner and the chief risk officer</td></tr>
+  </table>
+  <aside class="notes"><p>The condition ends when the evidence exists, not on a date chosen in hope. It is the participant's to write; this is one defensible choice. A routing condition needs the platform engineer's confirmation that questions can be routed by language and category; raise it if the room does not.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-validator" data-lo="LO8">
+  <div class="kicker">The validator</div>
+  <h2>A validator checks that every field the board needs is on the page</h2>
+  <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Each Arabic question gets weight +1 / n<sub>ar</sub>, each English one −1 / n<sub>en</sub>.</li>
-      <li>Sum the weighted deviations within each document, then square.</li>
-      <li>A hard document lowers both languages; that part cancels.</li>
+      <li>Questions, documents, samples, temperature</li>
+      <li>Exclusions and why</li>
+      <li>Interval method, paired, resampling documents</li>
+      <li>Grader and its correction by language</li>
+      <li>Arabic and English rows; the margins</li>
+      <li>Safety, cost, residual risk, condition, limits</li>
     </ul>
-    <div class="stat center"><div class="big">−5.8</div><div class="lbl">C's Arabic minus English, 95% CI −11.5 to −0.02 points</div></div>
+    <div class="stat center"><div class="big">13</div><div class="lbl">problems in the vendor's three-line summary; 0 on the page</div></div>
   </div>
-  <aside class="notes"><p>Lab 4.3. For A, B and D the gap is within ±1.5 points and its interval wide around zero. For C the interval just excludes zero (p = 0.049): report it as a borderline gap and look at the corrected version before concluding.</p></aside>
+  <aside class="notes"><p>The fields are a reporting standard made checkable. The vendor's summary says "+2.2 points on 600 questions" and "40 out of 40": every field is missing, and both numbers are the ones this course replaced. The validator checks labels, not content; the stretch shows what it cannot see.</p></aside>
 </section>
 
-<section class="slide" id="corrected-gap" data-lo="LO6 LO4">
-  <div class="kicker">With the grader corrected</div>
-  <h2>Correction widens C's gap to nine points, and its interval with it</h2>
-  <table class="t">
-    <tr><th>Config</th><th class="num">Observed gap</th><th class="num">Corrected gap (95% CI)</th></tr>
-    <tr class="hl"><td>C</td><td class="num">−5.8</td><td class="num">−9.0 (−22.2 to +2.4)</td></tr>
-    <tr><td>A</td><td class="num">−0.4</td><td class="num">−5.5 (−19.6 to +6.8)</td></tr>
-    <tr><td>D</td><td class="num">−0.2</td><td class="num">−0.7 (−12.4 to +10.8)</td></tr>
-  </table>
-  <p class="small mt">The lenient Arabic grader was shrinking the gap; the 49 failed Arabic answers in the calibration set make the corrected interval wide.</p>
-  <aside class="notes"><p>Both statements are true and both go into the report: the best estimate of C's gap is larger than observed, and the uncertainty about it is too large to settle without more Arabic labels. This is the moment to recall Day 3's "label failed answers, not answers": that is what narrows this interval.</p></aside>
-</section>
-
-<section class="slide" id="slice-table" data-lo="LO6">
-  <div class="kicker">What the report shows</div>
-  <h2>A slice table: rate and interval per language, the gap, observed and corrected</h2>
-  <ul class="bullets">
-    <li>Every configuration, both languages, with clustered intervals.</li>
-    <li>The gap with its own interval; corrected for the grader by language.</li>
-    <li>Categories as a second slice, adjusted for eight comparisons.</li>
-  </ul>
-  <aside class="notes"><p>The lab writes artifacts/D4_3/language_slices.csv. In the capstone the slice table is required (rubric: grader correction and slicing, 20 points). The category stretch uses Bonferroni over eight: no category of C is separated from its average at that strength.</p></aside>
-</section>
-
-<section class="slide" id="check-slices" data-lo="LO6">
+<section class="slide" id="check-scorecard-row" data-lo="LO8">
   <div class="kicker">Checkpoint</div>
-  <h2>Two overlapping intervals</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">C's Arabic interval is 63.8 to 74.6 and its English interval 69.3 to 80.8. They overlap. Most documents have questions in both languages. What can you conclude about the gap?</p>
+  <h2>A row without its width</h2>
+  <div class="quiz" data-type="single" data-lo="LO8">
+    <p class="lead">A draft scorecard row reads "English, accessibility: −6.0 points". What should be added before the board sees it?</p>
     <div class="opts">
-      <div class="opt" data-why="Uses overlap as a test, which Day 2 showed ignores the shared structure">No gap: the intervals overlap</div>
-      <div class="opt" data-ok>Nothing yet: test the gap itself with a standard error clustered by document</div>
-      <div class="opt" data-why="Treats the two slices as independent, when they share documents">Compute the gap's SE as the root sum of the two squared SEs</div>
-      <div class="opt" data-why="Thinks slices are only descriptive and never tested">Report both rates; gaps are never tested</div>
+      <div class="opt" data-ok>The 30 questions and the interval −12.6 to −0.7, so the board sees the size and the uncertainty</div>
+      <div class="opt" data-why="Uses significance language, which says neither how large nor how uncertain the loss is">A note that the loss is statistically significant at the 5% level</div>
+      <div class="opt" data-why="Hides the one result the board most needs to weigh">Nothing: remove the row, since slices this small are noise</div>
+      <div class="opt" data-why="Adds precision to a number whose uncertainty is the real information">Two more decimals, so the board sees the exact estimate</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Two slices that share documents are correlated; only an interval for the gap itself, clustered by document, says whether the gap is real.</div>
+    <div class="callout tip why"><b>Why.</b> Without its interval, −6.0 reads as a finding; with it, the board sees how uncertain it is.</div>
   </div>
-  <aside class="notes"><p>Answer: B. The independent-samples SE (option C) is close here, but it is the wrong method whenever slices share clusters.</p></aside>
+  <aside class="notes"><p>Answer: A. C is the most dangerous option: it is how residual risk disappears from board papers.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
-  <aside class="notes"><p>The gap SE is the conceptual hurdle: walk one table through the weights on the whiteboard. The corrected-gap bootstrap must resample the same documents for both languages in each replicate, or the pairing is lost. Participants without Lab 3.4 have nothing to load: this lab recomputes the rates.</p></aside>
+  <aside class="notes"><p>Typical problems: correcting each pass rate but subtracting the uncorrected ones; dividing cost by the corrected pass rate in one row and the raw one in the other; a page of 60 lines. Lab 4.4 starts from the board's scorecard, supplied, so nobody is blocked by an unfinished page.</p></aside>
 </section>
 
 <!-- Session 4 -->
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="findings-to-fields" data-lo="LO6">
-  <div class="kicker">From findings to fields</div>
-  <h2>Every failure this week becomes a required field of the standard</h2>
-  <table class="t small">
-    <tr><th>Field</th><th>The failure it prevents</th></tr>
-    <tr><td>plan_commit</td><td>metric and slices chosen after the results</td></tr>
-    <tr><td>items_and_clusters</td><td>600 questions treated as independent</td></tr>
-    <tr><td>estimand, decoding</td><td>best of five compared with mean of five</td></tr>
-    <tr><td>comparison, multiplicity</td><td>unpaired comparisons; unadjusted rankings</td></tr>
-    <tr><td>grader_calibration</td><td>a lenient Arabic grader left uncorrected</td></tr>
-    <tr><td>budget_parity, overlap_check</td><td>tuning on the test set; unequal scoring</td></tr>
-    <tr><td>slices, small_sets</td><td>an Arabic gap hidden; 40 of 40 read as never</td></tr>
-  </table>
-  <aside class="notes"><p>Fifteen fields in the lab's reference version; this table groups them. A two-page standard: one line per field with its reason and an example on page one, the worked example on page two.</p></aside>
-</section>
-
-<section class="slide" id="validator" data-lo="LO6">
-  <div class="kicker">Make it checkable</div>
-  <h2>A validator turns the standard into a gate</h2>
-  <pre class="code" data-file="Lab 4.4"><code class="language-python">def validate(report):
-    problems = [f"missing: {f}" for f in STANDARD if not report.get(f)]
-    if not {"ar", "en"} &lt;= set(report.get("slices") or {}):
-        problems.append("slices: Arabic and English required")
-    if report.get("shared_items") and "paired" not in report.get("comparison", ""):
-        problems.append("comparison must be paired")
-    return problems</code></pre>
-  <aside class="notes"><p>The lab's version also rejects naive or Wald intervals and a grader without per-language sensitivity and specificity. The stretch turns it into a release gate that raises an error: in the capstone it runs in the repository's tests.</p></aside>
-</section>
-
-<section class="slide" id="worked-example" data-lo="LO6">
-  <div class="kicker">The worked example</div>
-  <h2>The week's decision passes the standard; the leaderboard fails on fourteen counts</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>D against C, reported to the standard</h4><p class="small mb0">Plan committed; clustered and paired; 3-point minimum effect; grader by language; overlap checked; slices; safety bound. Passes.</p></div>
-    <div class="card c-coral"><h4>The leaderboard</h4><p class="small mb0">Ten fields missing; naive intervals; an unpaired ranking; no slices; no grader rates. Fourteen problems.</p></div>
-  </div>
-  <aside class="notes"><p>From Lab 4.4. The worked example is page two of the standard and the evidence for LO6 together with the fields. Ask: which single field would have stopped the headline claim? Budget parity.</p></aside>
-</section>
-
-<section class="slide" id="release-process" data-lo="LO6">
-  <div class="kicker">Where the standard sits</div>
-  <h2>The standard is checked before a report reaches the release decision</h2>
+<section class="slide" id="board-five-minutes" data-lo="LO8">
+  <div class="kicker">The structure</div>
+  <h2>Five minutes, in the order a board decides</h2>
   <div class="flow">
-    <div class="step c-navy"><b>1 · Plan</b>committed, dated</div>
+    <div class="step c-navy"><b>Decision</b>what you ask them to approve</div>
     <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · Run</b>logs kept per item</div>
+    <div class="step c-teal"><b>Evidence</b>what was measured, on what</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · Report</b>to the standard</div>
+    <div class="step c-cyan"><b>Uncertainty</b>both ends of the intervals that matter</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Gate</b>validator, then review</div>
+    <div class="step c-coral"><b>Risk and cost</b>who, how much, how sure; per correct answer</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>5 · Decide</b>The director</div>
+    <div class="step c-purple"><b>Conditions</b>what protects whom, until when</div>
   </div>
-  <aside class="notes"><p>The National AI Risk Management Framework expects risks of an AI system to be measured and documented before deployment decisions; the standard is how Bunyan makes the evaluation part of that measurable. Do not quote the framework's clauses; it is cited by name.</p></aside>
+  <aside class="notes"><p>Start with the decision: the board then hears the evidence as reasons for or against it. Five minutes at about 130 words a minute is 650 words. The draft in Lab 4.4 is 317 words, which leaves time to point at the page and for questions.</p><p>Recall in one line: DS-302's recommendation page follows the same rule, decision first.</p></aside>
 </section>
 
-<section class="slide" id="capstone-choice" data-lo="LO3 LO6">
-  <div class="kicker">The capstone</div>
-  <h2>Choose two open-weight configurations, and commit the plan before anything runs</h2>
+<section class="slide" id="board-decision-first" data-lo="LO8">
+  <div class="kicker">The first sentence</div>
+  <h2>Open with what you ask the board to approve</h2>
+  <div class="prompt" data-tool="Briefing">We recommend that configuration D replaces C, with conditions. All four blocking checks of criteria v2 pass. Two advisory checks fail: cost, and 2 English slices.</div>
+  <aside class="notes"><p>Three sentences, and the board knows what it is deciding and what to look for in the rest. Compare an opening that walks through the method first: the chief risk officer spends three minutes guessing where it is going.</p></aside>
+</section>
+
+<section class="slide" id="board-both-ends" data-lo="LO8">
+  <div class="kicker">Out loud</div>
+  <h2>Say what an interval allows at both ends</h2>
   <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>Two or more configurations you serve yourself: a laptop (llama.cpp, Ollama), a free notebook GPU (vLLM), or a free hosted endpoint.</li>
-      <li>Bunyan's 600 questions, or your own set with a licence that allows it.</li>
-      <li>Starter: <code>labs/capstone/</code>.</li>
-    </ul>
-    <div class="card c-navy tint"><h4>First commit</h4><p class="small mb0">capstone_plan.json from Lab 4.4: configurations, minimum effect, samples, temperature, primary comparison.</p></div>
+    <div class="card c-coral"><h4>Avoid</h4><p class="small mb0">"English structural safety is down 6.1 points, but it is not statistically significant."</p></div>
+    <div class="card c-teal"><h4>Say</h4><p class="small mb0">"The interval runs from 12.8 points worse to 1.3 better. We cannot rule out a large loss, and we cannot rule out no change."</p></div>
   </div>
-  <aside class="notes"><p>The catalog allows local model serving for the capstone only. A participant whose laptop cannot run a model uses a free notebook GPU or a free hosted endpoint; the starter's runner speaks the same API to all of them. Remind them: the plan's commit date is checked in the review.</p></aside>
+  <aside class="notes"><p>Have two participants say both versions aloud and ask which one a chief risk officer can act on. The first invites "so there is no problem"; the second says what is at stake. Rounding in speech is fine when the page holds the exact numbers.</p><p>Sources: Amrhein, Greenland and McShane (2019); Wasserstein and Lazar (2016), the American Statistical Association's statement on p-values.</p></aside>
 </section>
 
-<section class="slide" id="check-standard" data-lo="LO6">
-  <div class="kicker">Checkpoint</div>
-  <h2>The field that matters</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">A team's report has intervals, a plan and slices, but scores its own configuration as the best of five samples and the vendor's as the mean of five. Which field of the standard catches it?</p>
-    <div class="opts">
-      <div class="opt" data-why="Multiplicity concerns how many comparisons, not how each was scored">multiplicity</div>
-      <div class="opt" data-why="Slices check groups of questions, not scoring rules">slices</div>
-      <div class="opt" data-ok>budget_parity, with the estimand stated per configuration</div>
-      <div class="opt" data-why="The interval method governs uncertainty, not the comparability of the scores">interval_method</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> Budget parity requires every configuration to be scored and tuned the same way; a stated estimand makes the difference visible.</div>
+<section class="slide" id="board-safety-sentence" data-lo="LO8">
+  <div class="kicker">Safety out loud</div>
+  <h2>Say the safety result as a bound, never as "safe"</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Avoid</h4><p class="small mb0">"D is safe: it passed our safety tests."</p></div>
+    <div class="card c-teal"><h4>Say</h4><p class="small mb0">"On the fixed set of 200 prompts, D gave 3 unsafe answers and C gave 18. At 95%, D's unsafe rate is below 4.3%."</p></div>
   </div>
-  <aside class="notes"><p>Answer: C.</p></aside>
+  <aside class="notes"><p>The leaderboard said "never gives an unsafe answer". The briefing says what was tested, what was found and how sure the bound is. If asked "is it safe?", the answer is the bound and the cap on new failures, then the condition.</p></aside>
+</section>
+
+<section class="slide" id="board-number-trace" data-lo="LO8">
+  <div class="kicker">Lab 4.4, step 3</div>
+  <h2>Every number said must be on the page the board holds</h2>
+  <pre class="code" data-file="Lab 4.4"><code class="language-python">untraced(draft, card)
+# ['6', '40', '1,320']</code></pre>
+  <p class="small mt">The check is crude on purpose: numbers without signs, compared as written.</p>
+  <aside class="notes"><p>The board reads the card while you talk. A number they cannot find, they cannot check, and a number said in a board meeting goes into the minutes. The check catches the derived number that sounds authoritative.</p></aside>
+</section>
+
+<section class="slide" id="board-derived-numbers" data-lo="LO8">
+  <div class="kicker">Lab 4.4, step 4</div>
+  <h2>A derived number can be true and still cost the briefing</h2>
+  <table class="t small">
+    <tr><th>Said</th><th>Where it came from</th><th>Say instead</th></tr>
+    <tr><td>"6 times fewer unsafe answers"</td><td>18 ÷ 3</td><td>"3 unsafe answers, and C gave 18"</td></tr>
+    <tr><td>"about 40% more"</td><td>+37%, rounded</td><td>"37% more"</td></tr>
+    <tr class="hl"><td>"SAR 1,320 more a month"</td><td>4,920 − 3,600</td><td>"SAR 4,920 instead of SAR 3,600"</td></tr>
+  </table>
+  <aside class="notes"><p>Each is true or nearly so. Each makes the board do arithmetic while you keep talking, and one slip costs the whole briefing its credibility. Say the numbers the card gives. Saudi riyals (SAR) are spelled out on the card's cost line.</p></aside>
+</section>
+
+<section class="slide" id="board-challenge-shape" data-lo="LO8">
+  <div class="kicker">Lab 4.4, step 5</div>
+  <h2>Answer a challenge: agree with what is true, give the number, end on the condition</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Chief risk officer</span>If you are not sure about English structural safety and accessibility, why not wait for more data?</div>
+    <div class="msg ai"><span class="who">Evaluation statistician</span>You are right that we are not sure: the interval runs from 12.8 worse to 1.3 better. Waiting would also hold back a gain of 3.7 points for every Arabic applicant. The condition keeps those English questions on C until 120 more are evaluated.</div>
+  </div>
+  <aside class="notes"><p>Under a minute each; the lab checks 120 words or fewer and that every number is on the card. The answer does not argue with the worry. It shows that the condition answers it without costing the Arabic gain.</p></aside>
+</section>
+
+<section class="slide" id="board-grader-challenge" data-lo="LO8">
+  <div class="kicker">A challenge to the instrument</div>
+  <h2>When the challenge is about the grader, answer with its calibration</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Head of the evaluation office</span>The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?</div>
+    <div class="msg ai"><span class="who">Evaluation statistician</span>Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.</div>
+  </div>
+  <aside class="notes"><p>A lenient grader hides part of a real difference, so correction makes the gain larger, not smaller. Many in the room expect the opposite; ask why before showing the answer. The stretch of Lab 4.4 answers the data protection officer: no applicant's message is used, so the grader sees no personal data.</p></aside>
+</section>
+
+<section class="slide" id="check-board-answer" data-lo="LO8">
+  <div class="kicker">Checkpoint</div>
+  <h2>A question about the applicants</h2>
+  <div class="quiz" data-type="single" data-lo="LO8">
+    <p class="lead">The data protection officer asks whether English applicants asking about structural safety are put at risk by D. Which answer serves the board best?</p>
+    <div class="opts">
+      <div class="opt" data-why="Hides a flagged slice behind a language-level check that passed">"No: English as a whole passed its non-inferiority check."</div>
+      <div class="opt" data-why="Uses significance language that reads as no effect">"The slice is not significant, so there is no evidence of harm."</div>
+      <div class="opt" data-ok>"They may be: −6.1 points, between −12.8 and +1.3. Those questions stay on C for now."</div>
+      <div class="opt" data-why="Answers with method instead of the risk the question is about">"The bootstrap resampled documents, so the interval already covers that risk."</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It agrees with what is true, gives the card's numbers and ends on the condition.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. A is tempting because B2e did pass; ask what B2e says about 33 structural-safety questions inside 270 English ones.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
-  <aside class="notes"><p>Most time goes into the fields; keep the validator short. End the lab by having each participant read their two configurations aloud, so the room hears the spread of capstone choices and nobody leaves without one.</p></aside>
+  <aside class="notes"><p>Typical problems: an untraced check that strips decimals and so matches 6 with 6.2; fixing the derived numbers by adding them to the card; answers over 120 words. In the rehearsal, the timekeeper also listens for "significant". The stretch answers the data protection officer's question about personal data.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Same budget, clean items</h4><p class="small mb0">Fifteen points became 0.8, not shown.</p></div>
-    <div class="card c-coral"><h4>Three classes, one number each</h4><p class="small mb0">Supported, unsupported, untestable, with the claim that would be supported.</p></div>
-    <div class="card c-purple"><h4>Slice, correct, standardise</h4><p class="small mb0">Arabic and English with intervals; fifteen required fields.</p></div>
+    <div class="card c-teal"><h4>Inventory, then tier</h4><p class="small mb0">Twelve systems, four at Tier 1; reach lifts a system only when it acts alone.</p></div>
+    <div class="card c-coral"><h4>Gates follow the change</h4><p class="small mb0">The class of change and the tier decide the evidence; an exception expires.</p></div>
+    <div class="card c-purple"><h4>Decision first, both ends said</h4><p class="small mb0">One page, every number traceable, the condition signed.</p></div>
   </div>
-  <aside class="notes"><p>Close the teaching part of the course. The supervised check (AI-off) can run now or at the start of the capstone day: a clustered SE by hand, paired or unpaired, reading a sizing plan.</p></aside>
+  <aside class="notes"><p>Close the teaching part of the course. The supervised check (AI-off) can run now or at the start of the capstone day: a clustered SE by hand, a paired verdict against a margin, and a back-test call to class.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Capstone: your statistical evaluation report</h2>
-  <p class="lead">Commit your plan before any result. Bring the repository link, results by language and one statistical choice you are ready to defend.</p>
-  <aside class="notes"><p>The capstone review is 15 minutes: the assessor will drop a cluster or change the minimum effect and ask for a prediction before re-running. Tell participants now, so they can practise on their own analysis.</p></aside>
+  <h2>Capstone: your evaluation report and release briefing</h2>
+  <p class="lead">Commit your plan and release criteria before any result. Bring the repository link, a one-page scorecard and a five-minute briefing you are ready to defend.</p>
+  <aside class="notes"><p>The capstone review is 15 minutes: the assessor drops a cluster or changes a margin and asks for a prediction before re-running. Tell participants now, so they can practise on their own analysis. The starter is in labs/capstone/.</p></aside>
 </section>
