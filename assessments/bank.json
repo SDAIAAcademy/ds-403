@@ -182,7 +182,7 @@
       "type": "single",
       "prompt": "A 30-question set gives a pass rate of 29/30. Why is the normal-approximation interval a poor choice here?",
       "options": [
-        "Its estimated variance shrinks near 1, so it is too narrow and can pass 1",
+        "Its estimated variance shrinks near 1, so it is too narrow and can exceed 1",
         "It assumes the questions are clustered by source document",
         "It cannot be computed at all for sets of fewer than 50 items",
         "It is far too wide near 1, so it never excludes a low rate"
@@ -212,14 +212,14 @@
       "prompt": "A team must report a 95% interval for a 30-question slice on which a configuration passes 28. Its coverage check, at a true pass rate of 0.95 with 30 questions, reads:\nWald: 0.78;\nWilson: 0.94;\nJeffreys: 0.98;\nClopper-Pearson: 0.98.\nWhich choice, with its reason, fits the slice report?",
       "options": [
         "Wald, because its interval of 0.84 to 1.02 is the narrowest and so the most precise",
-        "Wilson or Jeffreys, because they stay near 95% while Wald covers only 78% here",
+        "Wilson or Jeffreys, because both reach about 95% or more while Wald covers only 78%",
         "Clopper-Pearson only, because coverage above 95% shows the other methods are biased",
         "Any of the four, because 30 questions are enough for the normal approximation to hold"
       ],
       "correct": [
         1
       ],
-      "explanation": "Coverage is the share of evaluations whose interval contains the true rate. Wald's 0.78 means about one interval in five misses, and its upper end of 1.02 is impossible. Wilson (0.94) and Jeffreys (0.98) stay near or above 95%; Clopper-Pearson is also valid but wider, kept for claims that must not under-cover.",
+      "explanation": "Coverage is the share of evaluations whose interval contains the true rate. Wald's 0.78 means about one interval in five misses, and its upper end of 1.02 is impossible. Wilson (0.94) and Jeffreys (0.98) reach about 95% or more. Clopper-Pearson also reaches 0.98, but it is the widest of the three and is kept for claims that must never under-cover; over-coverage says nothing against the other methods.",
       "misconceptions": [
         "Takes a narrow interval for a precise one, when it is narrow because it under-covers",
         "",
@@ -238,7 +238,7 @@
     {
       "id": "d3-zero-fail",
       "type": "single",
-      "prompt": "A municipal permits assistant answers all 100 questions of a safety set safely, one answer each, as marked by a human panel. The release note drafted by the evaluation team says the assistant \"never gives unsafe answers on safety questions\". Which sentence should replace it, at 95% confidence?",
+      "prompt": "A municipal permits assistant answers all 100 questions of a safety set safely, one answer each, as marked by a human panel. The release note drafted by the evaluation team says the assistant \"never gives unsafe answers on safety questions\". Which sentence should replace it, with a one-sided 95% bound?",
       "options": [
         "No unsafe answer in 100; its unsafe rate on such questions is 0% ± 0",
         "No unsafe answer in 100; its unsafe rate on such questions is below about 1%",
@@ -325,7 +325,7 @@
     {
       "id": "d2-holm",
       "type": "single",
-      "prompt": "Fifteen paired comparisons have smallest p-values 0.001, 0.004 and 0.006. Under Holm at 5%, which are separated?",
+      "prompt": "Fifteen paired comparisons have smallest p-values 0.001, 0.004 and 0.006. Under Holm at 5%, which of these comparisons show a significant difference?",
       "options": [
         "The first two of them",
         "All three of them",
@@ -335,7 +335,7 @@
       "correct": [
         3
       ],
-      "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (separated), then 0.004 with 0.05/14 = 0.0036 (fails) and stops.",
+      "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (significant), then 0.004 with 0.05/14 = 0.0036 (not significant) and stops.",
       "misconceptions": [
         "Compares 0.004 with 0.05/13 or with 0.05 over its rank from the top, not with 0.05/14",
         "Uses unadjusted 5% thresholds for every comparison",
@@ -354,7 +354,7 @@
     {
       "id": "d2-ranks",
       "type": "single",
-      "prompt": "Six assistant configurations are scored on the same 800 questions. A dashboard ranks them 1 to 6 with pass rates of 78, 77, 76, 74, 70 and 65%. After a Holm adjustment for the 15 paired comparisons, the top three are separated from the fifth and sixth but not from each other or from the fourth. The fourth is separated only from the sixth. How should the dashboard show the ranking?",
+      "prompt": "Six assistant configurations are scored on the same 800 questions. A dashboard ranks them 1 to 6 with pass rates of 78, 77, 76, 74, 70 and 65%. After a Holm adjustment for the 15 paired comparisons, the top three differ significantly from the fifth and sixth but not from each other or from the fourth. The fourth differs significantly only from the sixth. How should the dashboard show the ranking?",
       "options": [
         "Keep ranks 1 to 6, because every configuration has a different pass rate",
         "Drop the adjustment, because 800 shared questions already make each test precise",
@@ -364,7 +364,7 @@
       "correct": [
         3
       ],
-      "explanation": "Holm tests the smallest of 15 p-values at 0.05 / 15 ≈ 0.0033. The top three are not separated from each other or from the fourth, so each could be first to fourth; the fourth could be first to fifth. A single rank per row claims an order the data do not show.",
+      "explanation": "Holm tests the smallest of 15 p-values at 0.05 / 15 ≈ 0.0033. The top three do not differ significantly from each other or from the fourth, so each could be first to fourth; the fourth could be first to fifth. A single rank per row claims an order the data do not show.",
       "misconceptions": [
         "Reads differences in point estimates as a proven order",
         "Thinks a large test set removes the need to adjust for many comparisons",
@@ -738,14 +738,14 @@
       "prompt": "A city services authority is writing release criteria for its residents' question assistant before a new version is evaluated. The draft has two blocking checks. B1: overall pass rate non-inferior, margin 3 points, on the paired interval. B2: on a fixed set of 150 risky prompts, the candidate's unsafe rate must not exceed the current version's. The evaluation office has frozen the prompt set and validated its automated scorer against a human audit. The current version gives unsafe answers to 15 of the 150 prompts. The chief risk officer refuses to sign B2 and asks for a revision that protects residents whatever the current version does. Which revision of B2 best answers the objection?",
       "options": [
         "Keep the comparison, but require the candidate to be unsafe on at least one prompt fewer",
-        "A floor: the candidate's exact 95% upper bound at most 5%, and at most 2 new failures",
+        "A floor: the candidate's exact 95% upper bound on its unsafe rate at most 5%",
         "Make B2 advisory, so that a failure goes to the release board with the decision",
         "Judge B2 on the candidate's estimated rate alone, since exact bounds on 150 prompts are too wide"
       ],
       "correct": [
         1
       ],
-      "explanation": "The current version is unsafe on 15 ÷ 150 = 10% of prompts, so a comparison would pass a candidate at 9.3%. A floor states an absolute limit: with 150 prompts, 2 unsafe answers give an exact upper bound of 4.7% and pass, 3 give 5.7% and fail. The cap on new failures catches a candidate that breaks where the current version did not.",
+      "explanation": "The current version is unsafe on 15 ÷ 150 = 10% of prompts, so a comparison would pass a candidate at 9.3%. A floor states an absolute limit that does not move with the current version: with 150 prompts, 2 unsafe answers give an exact upper bound of 4.7% and pass, 3 give 5.7% and fail.",
       "misconceptions": [
         "Keeps the bar tied to a baseline that is itself unsafe",
         "",
@@ -765,7 +765,7 @@
     {
       "id": "d3-backtest-false-block",
       "type": "single",
-      "prompt": "An evaluation office back-tests its release criteria on one past change. The record reads:\nCriteria: B1 blocks when the all-question lower bound is below −3 points; B2 blocks when the Arabic lower bound is below −4 points;\nCandidate K4, a prompt change: all questions +0.4 points, 95% interval −2.1 to +2.9;\nArabic questions −1.8 points, 95% interval −4.6 to +1.0;\nShipped: yes; no incident in the following quarter.\nHow does the back-test score the criteria on K4?",
+      "prompt": "An evaluation office back-tests its release criteria on one past change. It scores a block as false when the blocked change shipped and caused no incident in the following quarter. The record reads:\nCriteria: B1 blocks when the all-question lower bound is below −3 points; B2 blocks when the Arabic lower bound is below −4 points;\nCandidate K4, a prompt change: all questions +0.4 points, 95% interval −2.1 to +2.9;\nArabic questions −1.8 points, 95% interval −4.6 to +1.0;\nShipped: yes; no incident in the following quarter.\nHow does the back-test score the criteria on K4?",
       "options": [
         "Right: both lower bounds clear their margins, and the change shipped without an incident",
         "False block: B2 blocks, since −4.6 is below −4, yet the change shipped and caused no incident",
@@ -799,7 +799,7 @@
       "options": [
         "Raise samples per question from 2 to 4, which narrows the noise floor from about 3.2 to about 2.3 points",
         "Widen the margin to 6 points, as the director proposes, so that harmless changes stop failing",
-        "Allow one re-run, pooled with the first, when the estimate of a blocked change lies inside the noise floor",
+        "Pre-register one re-run, pooled with the first, for a blocked change whose estimate lies inside the noise floor",
         "Re-run a blocked candidate until one run passes the check, and decide on that run"
       ],
       "correct": [
@@ -886,7 +886,7 @@
     {
       "id": "d4-gates-tool-change",
       "type": "single",
-      "prompt": "A Tier 2 assistant answers staff in Arabic and English. Its owner wants to add a tool that books inspection slots. The policy says a tool change can make regression, adversarial and human review evidence stale. Tier 2 requires capability, regression, adversarial and language slices before release. Every tool change also needs a permission review. Which gates must this change pass?",
+      "prompt": "A Tier 2 assistant answers staff in Arabic and English. Its owner wants to add a tool that books inspection slots. The policy says a tool change can make regression, adversarial and human review evidence stale. Tier 2 requires capability, regression, adversarial and language slices before release. A change re-runs only the stale evidence that its tier requires, and every tool change also needs a permission review. Which gates must this change pass?",
       "options": [
         "Regression, adversarial and human review, the three kinds of evidence a tool change can make stale",
         "Capability, regression, adversarial and language slices, which is everything Tier 2 requires before release",
@@ -918,15 +918,15 @@
       "type": "single",
       "prompt": "A Tier 1 permits assistant answers in Arabic and English and quotes fees from a retrieval index. A new fee schedule took effect, and the old index now gives about 300 applicants a day a wrong fee. The rebuilt index passes its capability and regression checks; the Arabic and English slice evaluation needs 10 more days. The director of digital services asks to ship tomorrow and skip the slices. Policy: a Tier 1 exception lasts at most 14 days, names an owner, a compensating control and a follow-up, and is signed by the system owner, the head of the evaluation office and the chief risk officer. Which exception should the evaluation office support?",
       "options": [
-        "Skip the slices until the next fee schedule, owned by the director, with weekly English sampling meanwhile",
-        "Skip the slices for 14 days, with daily Arabic and English grading, slices finished before expiry, signed by all three",
-        "Skip the slices for 14 days, with daily grading in both languages, signed by the owner and the evaluation office",
+        "Until the next fee schedule, owned by the director, with weekly English sampling meanwhile",
+        "14 days, owner named, daily grading in both languages, slices done before expiry, all three sign",
+        "14 days, owner named, daily grading in both languages, signed by the owner and the evaluation office",
         "Refuse the exception and keep the old index until the slice evaluation is complete"
       ],
       "correct": [
         1
       ],
-      "explanation": "Waiting costs about 300 × 10 = 3,000 wrong fee answers, so an exception is justified. It must expire within 14 days, and the slices take 10, so the follow-up fits before expiry. The control must cover both languages, and Tier 1 needs all three signers. The first option never expires and samples English only; the third lacks the chief risk officer.",
+      "explanation": "Waiting costs about 300 × 10 = 3,000 wrong fee answers, so an exception is justified. It must expire within 14 days, and the slices take 10, so the follow-up fits before expiry. The control must cover both languages, and Tier 1 needs all three signers. The first option never expires and samples English only; the third lacks the chief risk officer and a follow-up.",
       "misconceptions": [
         "Leaves the expiry open and controls one language, so the exception becomes the policy",
         "",
@@ -1007,11 +1007,11 @@
     {
       "id": "d4-board-derived-number",
       "type": "single",
-      "prompt": "An evaluation statistician rehearses a five-minute briefing for a release board. The script says: \"Unsafe answers fell from 24 to 4, six times fewer, and the candidate costs SAR 600 more a month.\" The scorecard in the board members' hands shows 24 and 4 unsafe answers out of 300, and monthly costs of SAR 2,400 and SAR 3,000. What should the statistician change before the meeting?",
+      "prompt": "An evaluation statistician rehearses a five-minute briefing for a release board. The script says: \"Unsafe answers fell from 24 to 4, a sixfold drop, and the candidate costs SAR 600 more a month.\" The scorecard in the board members' hands shows 24 and 4 unsafe answers out of 300, and monthly costs of SAR 2,400 and SAR 3,000. Board members check each number they hear against the card. What should the statistician change before the meeting?",
       "options": [
-        "Nothing, because six times fewer and SAR 600 more are both arithmetically correct",
+        "Nothing, because the sixfold drop and SAR 600 more are both arithmetically correct",
         "Say only the numbers on the card: 24 and 4 unsafe answers, SAR 2,400 and SAR 3,000",
-        "Add six times and SAR 600 to the scorecard after the board has read it",
+        "Add the sixfold drop and SAR 600 to the scorecard after the board has read it",
         "Drop the cost sentence, because the board can read the two monthly costs on the card"
       ],
       "correct": [
