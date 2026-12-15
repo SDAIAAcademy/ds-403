@@ -514,13 +514,13 @@ draw = (p + spec - 1) / (sens + spec - 1)</code></pre>
     <p class="lead">You corrected an Arabic pass rate with the grader's two error rates from 150 labelled answers. The interval uses the test set's clustered standard error only. What is wrong?</p>
     <div class="opts">
       <div class="opt" data-why="Thinks correction removes uncertainty instead of adding it">Nothing: the correction removes the grader's error</div>
-      <div class="opt" data-ok>The interval ignores the uncertainty of sensitivity and specificity, so it is too narrow</div>
       <div class="opt" data-why="Confuses which set needs clustering: the calibration verdicts are separate answers">The calibration set should have been clustered by document too</div>
+      <div class="opt" data-ok>The interval ignores the uncertainty of sensitivity and specificity, so it is too narrow</div>
       <div class="opt" data-why="Believes a corrected rate cannot have an interval at all">Corrected rates should be reported without intervals</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Sensitivity and specificity are estimates from a small labelled set; resampling it with the test set carries that uncertainty into the corrected rate's interval.</div>
   </div>
-  <aside class="notes"><p>Answer: B. For C in Arabic the test-only half-width is about 8 points; the full bootstrap gives about 12.</p></aside>
+  <aside class="notes"><p>Answer: C. For C in Arabic the test-only half-width is about 8 points; the full bootstrap gives about 12.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
