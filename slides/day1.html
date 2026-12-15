@@ -361,7 +361,7 @@
     <tr><td>Clopper-Pearson</td><td>exact, from Beta quantiles; never under-covers</td><td class="num">0.831 to 0.994</td></tr>
     <tr><td>Jeffreys</td><td>Beta(0.5, 0.5) prior, posterior interval</td><td class="num">0.849 to 0.989</td></tr>
   </table>
-  <aside class="notes"><p>Wald's upper end of 1.018 is an impossible pass rate: the first sign that something is wrong. In code: statsmodels' proportion_confint offers all of these by name; SciPy's binomtest gives Clopper-Pearson and Wilson.</p><p>Sources: Brown, Cai and DasGupta (2001); statsmodels and SciPy documentation.</p></aside>
+  <aside class="notes"><p>Recall for Data Science learners: DS-309 taught the Wilson interval for fairness evidence; here it is compared with three others for small benchmark sets. Wald's upper end of 1.018 is an impossible pass rate: the first sign that something is wrong. In code: statsmodels' proportion_confint offers all of these by name; SciPy's binomtest gives Clopper-Pearson and Wilson.</p><p>Sources: Brown, Cai and DasGupta (2001); statsmodels and SciPy documentation.</p></aside>
 </section>
 
 <section class="slide" id="coverage-table" data-lo="LO1">
