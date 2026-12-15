@@ -1,7 +1,7 @@
 ---
-course: "Statistical Evaluation of AI Systems"
+course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -9,17 +9,17 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/slides/day2.html"
 ---
 
-# Statistical Evaluation of AI Systems
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
 ## Day 2: Comparing systems
 
-Decide whether one configuration beats another, and plan an evaluation big enough to tell
+Decide whether one configuration beats another, size the next evaluation within a budget, and correct pass rates for the grader
 
 #### [day2#title] Comparing systems
 
-*SDAIA Academy · Statistical Evaluation of AI Systems*
+*SDAIA Academy · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
 
-Day 2: Decide whether one configuration beats another, and plan an evaluation big enough to tell
+Day 2: Decide whether one configuration beats another, size the next evaluation within a budget, and correct pass rates for the grader
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-403
 
@@ -27,10 +27,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Paired designs**: The same questions for both configurations: the paired difference, its standard error, and a verdict against a minimum effect
+- **Session 1 · Paired designs**: The same questions for both configurations, against a plan fixed before the results: the paired difference, its standard error, and a verdict against a minimum effect
 - **Session 2 · Many configurations**: Six configurations and fifteen comparisons: family-wise error, adjusted intervals and ranks that are honest about ties
-- **Session 3 · Sizing an evaluation**: How many questions are needed to detect a three-point difference: the power formula with a design effect, checked by simulation
-- **Session 4 · Spending the budget**: More questions or more samples per question at a fixed cost, with the grader calls in the budget
+- **Session 3 · Sizing an evaluation within a budget**: Questions for a stated difference by formula and by simulation, samples per question at a fixed cost, and the plan priced against the budget
+- **Session 4 · Correcting for grader error**: The grader as an instrument: sensitivity and specificity by language, what agreement hides, the correction, and intervals that carry the calibration
 
 #### [day2#review-day1] Which standard error belongs in the report?
 
@@ -61,6 +61,17 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Paired.** One difference per question, D minus C, and the standard error of that one column.
 
 > **Same mean, different width.** Both estimate D minus C = 2.2 points; only the paired analysis uses the fact that the questions are shared.
+
+#### [day2#plan-recall] The comparison follows a plan fixed before anyone saw a result
+
+*Recall: the plan came first*
+
+| Field | For C against D |
+| --- | --- |
+| Metric | mean grader pass rate, 5 samples, temperature 0.2 |
+| Analysis | paired difference D minus C, clustered by document |
+| Minimum effect | 3 points, set by the director of digital services |
+| Decision rule | whole interval above 3: switch; above 0 but includes values below 3: better, not shown to matter; includes 0: keep C |
 
 #### [day2#variance-of-difference] Hard questions are hard for both, and the difference removes what they share
 
@@ -239,15 +250,15 @@ Rank six configurations on the same 600 questions with paired intervals adjusted
 - [ ] A rank table with plausible ranks (5 min)
 - [ ] ✱ Stretch: Bootstrap the rank of each configuration over documents
 
-### Session 3: Sizing an evaluation
+### Session 3: Sizing an evaluation within a budget
 
-#### [day2#s3] Sizing an evaluation
+#### [day2#s3] Sizing an evaluation within a budget
 
 *Session 3*
 
-- Derive the number of items from the paired variance, the design effect and the minimum effect
-- Check a sizing formula by simulation over documents
-- Explain what the pilot can and cannot tell
+- Compute the questions needed to detect a minimum effect with stated power, including the design effect
+- Check the formula by simulating the planned test over resampled documents
+- Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit
 
 #### [day2#sizing-question] Size the evaluation for the difference that matters, not for the one you hope to see
 
@@ -297,52 +308,6 @@ Rank six configurations on the same 600 questions with paired intervals adjusted
 
 The formula is slightly conservative here, because the difference's design effect is below 1 and the formula floored it.
 
-#### [day2#sizing-plan] Three lines that go into the committed plan
-
-*The sizing plan*
-
-Prompt for Sizing plan:
-
-```text
-Detect D minus C = 3 points (paired, two-sided, alpha 0.05) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%.
-```
-
-#### [day2#check-sizing] Sizing from a pilot
-
-*Checkpoint*
-
-**Question:** A pilot of two configurations on 200 shared questions shows a 6-point difference and an SD of per-question differences of 0.25. The decision needs to detect 3 points. Which inputs should the sizing use?
-
-- A. The 6-point difference and SD 0.25
-- B. The 3-point minimum effect and SD 0.25
-- C. 3 points and the SD of each configuration's scores
-- D. 200 questions, since the pilot already found a difference
-
-#### [day2#lab-2-3] Sizing for three points
-
-Lab 2.3 · 25 min
-
-Size an evaluation to detect a three-point difference between two configurations with 80% power, using the pilot variance and the design effect, and check the power by simulation.
-
-[D2_3_size_evaluation_three.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb)
-
-- [ ] Pilot variance of the paired difference (4 min)
-- [ ] The formula: items for 80% power (6 min)
-- [ ] The design effect in the formula (4 min)
-- [ ] Power by simulation over documents (8 min)
-- [ ] The sizing plan in three lines (3 min)
-- [ ] ✱ Stretch: Size the unpaired design and compare the cost
-
-### Session 4: Spending the budget
-
-#### [day2#s4] Spending the budget
-
-*Session 4*
-
-- Write the variance of a score as a function of items and samples
-- Find the number of samples per item that minimises variance at fixed cost
-- Include grader calls and human labels in an evaluation budget
-
 #### [day2#budget-question] Every riyal buys either new questions or more samples of the old ones
 
 *A fixed budget*
@@ -360,13 +325,13 @@ Size an evaluation to detect a three-point difference between two configurations
 *The trade-off*
 
 - **Variance.** `(between + within / K) / n`
-- **Cost.** `n × (15 + 0.10 K) ≤ 6,000`
+- **Cost.** `n × (15 + 0.10 K) ≤ 6,000` for one configuration
 
 Minimising the first under the second gives `K* = √((15 / 0.10) × within / between)`.
 
 #### [day2#budget-result] The optimum is flat: from five to ten samples changes the error by 1%
 
-*Lab 2.4 result*
+*Lab 2.3 result*
 
 | Temperature | K\* | Best design | SE | At K = 5 |
 | --- | --- | --- | --- | --- |
@@ -375,57 +340,208 @@ Minimising the first under the second gives `K* = √((15 / 0.10) × within / be
 
 Questions cost 150 samples each, so several samples per question pay; more of them pay at 0.8, where sampling noise is larger.
 
-#### [day2#grader-in-budget] Leave the grader out of the cost and you over-sample; leave people out and you cannot correct
+#### [day2#plan-over-budget] The plan for three points costs SAR 6,672, and the budget is SAR 6,000
 
-*What the budget must include*
+*Lab 2.3 result*
 
-- **Grader call forgotten.** K\* at 0.2 rises from 9.1 to 14.4: the plan buys samples it cannot afford to grade.
-- **Human labels reserved.** SAR 1,200 for 300 labels leaves 300 questions × 10: SE 0.0208 instead of 0.0186.
+`cost = n × (15 + 2 × K × 0.10)`
 
-#### [day2#clusters-in-budget] With documents in the picture, new questions should come from new documents
+- 417 questions × SAR 16 at K = 5: SAR 6,672.
+- The questions alone cost SAR 6,255: no K fits.
+- SAR 6,000 buys 375 questions: power 76%.
 
-*One more term*
+- **Two honest options.** Raise the budget by about SAR 700. Or accept missing a true three-point gain one time in four.
 
-- The between-item part is inflated by the design effect, about 2.4 for one score.
-- That favours spending on questions over samples, and on documents over questions per document.
-- A full model has three costs: a document, a question, a sample.
+#### [day2#sizing-plan] Four lines that go into the committed plan
 
-#### [day2#check-budget] Spending the next SAR 6,000
+*The sizing plan*
+
+Prompt for Sizing plan:
+
+```text
+Detect D minus C = 3 points (paired, two-sided, alpha 0.05) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.
+```
+
+#### [day2#check-sizing] Sizing from a pilot
 
 *Checkpoint*
 
-**Question:** A new question costs SAR 15 and a sample with its grader call SAR 0.10. At temperature 0.8 within-item variance exceeds between-item variance. Which design is closest to the best at a fixed budget?
+**Question:** A pilot of two configurations on 200 shared questions shows a 6-point difference and an SD of per-question differences of 0.25. The decision needs to detect 3 points. Which inputs should the sizing use?
 
-- A. As many questions as possible, one sample each
-- B. Few questions, thirty samples each
-- C. Whatever K, since the grader cost does not enter
-- D. About ten to fifteen samples per question, the rest on questions
+- A. The 6-point difference and SD 0.25
+- B. The 3-point minimum effect and SD 0.25
+- C. 3 points and the SD of each configuration's scores
+- D. 200 questions, since the pilot already found a difference
 
-#### [day2#lab-2-4] Items or samples at fixed cost
+#### [day2#lab-2-3] Sizing for three points within the budget
+
+Lab 2.3 · 25 min
+
+Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.
+
+[D2_3_size_within_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
+
+- [ ] Pilot spread and design effect of the difference (3 min)
+- [ ] The formula: questions for 80% power (6 min)
+- [ ] Power by simulation over documents (7 min)
+- [ ] Samples per question at fixed cost (5 min)
+- [ ] Does the plan fit the budget? (4 min)
+- [ ] ✱ Stretch: Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question
+
+### Session 4: Correcting for grader error
+
+#### [day2#s4] Correcting for grader error
+
+*Session 4*
+
+- Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts
+- Correct a pass rate for grader error and state when the correction is valid
+- Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts
+
+#### [day2#grader-instrument] Every pass rate so far was a model's verdict, and a model makes errors
+
+*The grader is a measuring instrument*
+
+- **Sensitivity.** Of answers people pass, the share the grader passes.
+- **Specificity.** Of answers people fail, the share the grader fails.
+
+> **Graders are built and validated in AE-303.** Here the grader is given; the question is what its errors do to pass rates and their intervals.
+
+#### [day2#calibration-set] The human panel labelled 300 answers, 150 in each language
+
+*The calibration set*
+
+| Arabic | grader fails | grader passes |
+| --- | --- | --- |
+| people fail | 36 | 13 |
+| people pass | 8 | 93 |
+
+| English | grader fails | grader passes |
+| --- | --- | --- |
+| people fail | 41 | 4 |
+| people pass | 2 | 103 |
+
+#### [day2#rates-by-language] The grader passes a quarter of the bad Arabic answers
+
+*Lab 2.4 result*
+
+|  | Sensitivity | Specificity |
+| --- | --- | --- |
+| Arabic | 0.921 (0.851 to 0.959) | 0.735 (0.597 to 0.838) |
+| English | 0.981 (0.933 to 0.995) | 0.911 (0.793 to 0.965) |
+
+Wilson intervals. Specificity rests on 49 failed answers in Arabic and 45 in English.
+
+#### [day2#agreement-hides] Ninety-one per cent agreement, and an Arabic error that inflates every Arabic score
+
+*What agreement hides*
+
+| Item | Value |
+| --- | --- |
+| Agreement, overall | 91% |
+| Agreement, English | 96% |
+| Agreement, Arabic | 86% |
+| Bad Arabic answers passed | 26.5% |
+
+#### [day2#correction-formula] Solve the grader's mixing for the true pass rate
+
+*The correction*
+
+`observed = θ × sens + (1 − θ) × (1 − spec)`
+
+`θ = (observed + spec − 1) / (sens + spec − 1)`
+
+- **Example.** C in Arabic: observed 0.692, sens 0.921, spec 0.735, corrected 0.652.
+
+> **It needs sens + spec above 1,** and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.
+
+#### [day2#correction-point] The correction lowers Arabic rates four times as much as English ones for C
+
+*Lab 2.4 result*
+
+|  | Observed | Corrected | Change |
+| --- | --- | --- | --- |
+| C, Arabic | 69.2% | 65.2% | −4.1 |
+| C, English | 75.0% | 74.1% | −0.9 |
+| D, Arabic | 74.2% | 72.7% | −1.5 |
+| D, English | 74.3% | 73.4% | −1.0 |
+
+#### [day2#two-uncertainties] The corrected rate is uncertain because of the test set and because of the calibration set
+
+*Two sources of uncertainty*
+
+- **Test set only.** Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points for C in Arabic. Too narrow.
+- **Both.** Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.
+
+#### [day2#bootstrap-both-code] Resample both sets, then correct
+
+*One replicate*
+
+```python
+# file: Lab 2.4
+pick = rng.integers(0, len(sums), size=len(sums))      # documents
+p = sums[pick].sum() / cnts[pick].sum()
+j = rng.integers(0, len(h), size=len(h))               # calibration verdicts
+sens = v[j][h[j] == 1].mean()
+spec = 1 - v[j][h[j] == 0].mean()
+draw = (p + spec - 1) / (sens + spec - 1)
+```
+
+#### [day2#corrected-table] Corrected rates are lower and their intervals much wider, most of all in Arabic
+
+*The evidence for LO4*
+
+|  | Observed (95% CI) | Corrected (95% CI) |
+| --- | --- | --- |
+| C, Arabic | 69.2 (63.8 to 74.6) | 65.2 (52.1 to 76.4) |
+| C, English | 75.0 (69.3 to 80.8) | 74.1 (66.8 to 80.9) |
+| D, Arabic | 74.2 (69.0 to 79.4) | 72.7 (60.5 to 83.6) |
+| D, English | 74.3 (68.7 to 80.0) | 73.4 (65.6 to 80.3) |
+
+#### [day2#correction-assumption] The correction holds only if the grader errs on test answers as it did on calibration answers
+
+*The assumption*
+
+- Calibrate per language, and per configuration if their answers differ in style.
+- Draw calibration answers from the same population as the test answers.
+- Re-calibrate when the grader, its prompt or the configurations change.
+
+#### [day2#check-correction] An interval for a corrected rate
+
+*Checkpoint*
+
+**Question:** You corrected an Arabic pass rate with the grader's two error rates from 150 labelled answers. The interval uses the test set's clustered standard error only. What is wrong?
+
+- A. Nothing: the correction removes the grader's error
+- B. The calibration set should have been clustered by document too
+- C. The interval ignores the uncertainty of sensitivity and specificity, so it is too narrow
+- D. Corrected rates should be reported without intervals
+
+#### [day2#lab-2-4] Correcting the pass rate for grader error
 
 Lab 2.4 · 25 min
 
-Choose between more questions and more samples per question for the next evaluation at a fixed budget, from the variance components and the unit costs, at two temperatures.
+Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together.
 
-[D2_4_choose_more_items.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb)
+[D2_4_correct_grader_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
 
-- [ ] Unit costs and the budget (3 min)
-- [ ] Variance for n items and K samples (5 min)
-- [ ] Every affordable design and its standard error (7 min)
-- [ ] The optimal K by formula (5 min)
-- [ ] The choice at each temperature, with the grader in the cost (5 min)
-- [ ] ✱ Stretch: Reserve part of the budget for human labels of the grader and redo the choice
+- [ ] Sensitivity and specificity per language (5 min)
+- [ ] What overall agreement hides (3 min)
+- [ ] The correction formula and corrected rates (5 min)
+- [ ] A bootstrap over test questions and calibration verdicts (8 min)
+- [ ] The table: observed and corrected, by language (4 min)
+- [ ] ✱ Stretch: Find the observed rates at which the correction leaves 0 to 1
 
 #### [day2#wrap-up] Three things to keep
 
 *Day 2 · wrap-up*
 
-- **Pair whenever you can.** Same questions, one column of differences: four times narrower here.
-- **Adjust for the comparisons you make.** Six configurations, fifteen pairs: report plausible ranks.
-- **Size for the effect that matters.** 417 questions for three points, checked by simulation; spend between questions and samples.
+- **Pair, and adjust for many.** Same questions, one column of differences; six configurations, plausible ranks.
+- **Size within the budget.** 417 questions for three points cost SAR 6,672: say what SAR 6,000 buys.
+- **Correct for the grader, by language.** And carry the calibration's uncertainty into the interval.
 
-#### [day2#next] Day 3: Small sets and imperfect graders
+#### [day2#next] Day 3: Safety, contamination and release criteria
 
 *Next*
 
-Tomorrow: a 40-item safety set where one configuration passes everything, and a grader that is more lenient in Arabic than in English.
+Tomorrow: safety scored on a fixed prompt set, and the leaderboard's lead audited for contamination. Then release criteria, tested on eight past releases.

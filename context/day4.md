@@ -1,7 +1,7 @@
 ---
-course: "Statistical Evaluation of AI Systems"
+course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -9,441 +9,553 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/slides/day4.html"
 ---
 
-# Statistical Evaluation of AI Systems
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-## Day 4: Auditing claims and setting standards
+## Day 4: Evaluation programmes and the release board
 
-Audit the claims an evaluation makes, slice by language, and write the standard every report must meet
+From one release to every AI system: inventory, tiers, evidence and change gates, then a one-page scorecard and a briefing to the release board
 
-#### [day4#title] Auditing claims and setting standards
+#### [day4#title] Evaluation programmes and the release board
 
-*SDAIA Academy · Statistical Evaluation of AI Systems*
+*SDAIA Academy · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
 
-Day 4: Audit the claims an evaluation makes, slice by language, and write the standard every report must meet
+Day 4: From one release to every AI system: inventory, tiers, evidence and change gates, then a one-page scorecard and a briefing to the release board
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-403
 
-#### [day4#agenda] Auditing claims and setting standards
+#### [day4#agenda] Evaluation programmes and the release board
 
 *Today*
 
-- **Session 1 · Contamination and unequal budgets**: Test items in the tuning examples, best of many prompts, and best of five samples: why two scores are not comparable
-- **Session 2 · Auditing a report**: Every claim of a report is supported, unsupported or untestable, and the memo says which and why
-- **Session 3 · Slicing by language**: An average hides a language: Arabic and English results with intervals, and a test of the gap
-- **Session 4 · A reporting standard**: A reporting standard: the fields every evaluation claim must carry, a worked example, and the capstone choice
+- **Session 1 · Inventory and risk tiers**: One row per AI system from three disagreeing sources, then tiers by impact, autonomy and reach
+- **Session 2 · Evidence by tier and change classes**: The evidence each tier needs before and after release, and the gates each class of change triggers
+- **Session 3 · Scorecards with uncertainty**: One page that leads with the decision: intervals by slice, the criteria verdict, safety, cost and residual risk
+- **Session 4 · Briefing a release board**: Five minutes in the board's order, every number traceable to the scorecard, challenges answered with the condition
 
-#### [day4#review-day3] A grader, a small set, and an interval
+#### [day4#review-day3] Reading a back-test call
 
 *Review of Day 3*
 
-**Question:** A grader's Arabic specificity is 0.73, from 49 human-failed answers. A team corrects an Arabic pass rate and reports an interval from the test set alone. What should the reviewer ask for?
+**Question:** A 3-point margin blocked a past candidate: −1.1 points, interval −3.3 to +1.2. The A/A noise floor was 2.6 points. It later served without incident. How does the back-test class this call?
 
-- A. Nothing: the corrected rate is unbiased
-- B. A Clopper-Pearson interval on the test set
-- C. An interval that also resamples the calibration verdicts
-- D. The uncorrected rate, which has a narrower interval
+- A. A false block: the interval missed the margin inside the noise floor
+- B. A right call: the lower end was below −3, so the rule worked
+- C. Unknown: serving without incident says nothing about the call
+- D. A false pass: the estimate of −1.1 shows a loss
 
-### Session 1: Contamination and unequal budgets
+### Session 1: Inventory and risk tiers
 
-#### [day4#s1] Contamination and unequal budgets
+#### [day4#s1] Inventory and risk tiers
 
 *Session 1*
 
-- Detect overlap between test items and tuning examples, including Arabic spelling variants
-- Measure how overlap changes a score
-- Recompute a comparison at equal budgets
+- Reconcile procurement, IT and team records into an inventory with each system's current owner, reach, change rate and missing evidence
+- Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach
+- Settle a disagreement between two raters with a fact quoted from the system's description
 
-#### [day4#the-leaderboard] D at 86.7%, fifteen points ahead of C
+#### [day4#programme-not-suite] Criteria decide one release; a programme decides which systems need criteria
 
-*The evaluation lead's leaderboard*
+*From one system to all of them*
 
-| Item | Value |
-| --- | --- |
-| D | 86.7% |
-| C | 72.1% |
-| B | 69.8% |
-| A | 63.2% |
+|  | Criteria for one system | An evaluation programme |
+| --- | --- | --- |
+| Scope | the question assistant | every AI system the authority runs |
+| Question | may this change ship | how much evidence, for how much risk |
+| Owner | the system's owner | the evaluation office |
 
-- 600 questions, temperature 0.2, five samples, model grader.
-- No intervals, no slices, no word on how D was tuned.
+#### [day4#inventory-first] Nobody can tier, gate or monitor a system that nobody has listed
 
-#### [day4#settings-differ] D was scored differently and tuned on the test set
+*Order of work*
 
-*How each was scored*
+1. **1 · Inventory** every system, owner, reach, change rate
+2. **2 · Tier** likelihood, impact, autonomy, reach
+3. **3 · Evidence** what each tier needs
+4. **4 · Gates** what each change triggers
 
-| Config | Scored as | Prompt variants tried on the test set | Max output tokens |
+> **What goes wrong.** Teams start at step 4 for the system they know best. The system nobody listed changes eleven times a quarter with no evidence.
+
+#### [day4#inventory-three-sources] Procurement, IT and the teams describe three different estates
+
+*Lab 4.1 data*
+
+| Source | The triage classifier is | Inspection priority's owner | The coding agent |
 | --- | --- | --- | --- |
-| A, B, C | mean of 5 samples | 1 | 512 |
-| D | best of 5 samples | 12 | 2,048 |
+| Procurement register | Application routing service v2 | a former lead, left in 2026 | a developer API subscription |
+| IT asset list | TRIAGE-PROD | a team, no role | *absent* |
+| Team survey | the triage classifier | the current analytics lead | 18 developers use it |
 
-#### [day4#contamination] Test questions inside the tuning examples inflate the score on exactly those questions
+An alias table turns eleven names into four systems. A name it cannot map is a question for an owner.
 
-*Contamination*
-
-- **Pre-training contamination:** a public benchmark in a model's training data.
-- **Tuning contamination:** test items among the few-shot or prompt-tuning examples.
-- The model then recalls answers instead of reading the regulation.
-
-- **The test.** Find the overlap, then compare each configuration's score on overlapping and clean questions.
-
-#### [day4#arabic-normalisation] An exact match finds 35 overlapping questions; normalising Arabic finds 48
-
-*Arabic spelling variants*
-
-| Folded | Example |
-| --- | --- |
-| hamza on alef | الأدنى ← الادنى |
-| ta marbuta | لائحة ← لائحه |
-| alef maqsura | في ← فى |
-| diacritics, tatweel, spaces | removed |
-
-**13 of 21** Arabic overlaps found only after normalisation
-
-#### [day4#overlap-effect] Only D scores higher on the overlapping questions: 90.4% against 72.9%
+#### [day4#inventory-gaps] Evidence older than the last change says nothing about production
 
 *Lab 4.1 result*
 
-| Config | Overlapping (48) | Clean (552) | Difference |
-| --- | --- | --- | --- |
-| A | 64.6% | 63.0% | +1.5 |
-| B | 68.3% | 69.9% | −1.6 |
-| C | 72.1% | 72.1% | 0.0 |
-| D | 90.4% | 72.9% | +17.6 |
+| System | Changes in 90 days | Lacks |
+| --- | --- | --- |
+| Question assistant | 2 | monitoring: a dashboard nobody reads |
+| Application triage | 1 | regression, language slices, monitoring |
+| Inspection priority | 3 | regression: run in June, retrained three times since |
+| Coding agent | 11 | capability, regression, monitoring |
 
-#### [day4#equal-budgets] Fifteen points become two, then one, and the last one is not shown
+#### [day4#tier-national-matrix] Likelihood times impact gives a level from 1 to 16, in four bands
 
-*The comparison, made fair*
+*Recall from FN-106*
 
-| D minus C | Points |
+- The national framework rates likelihood and impact from 1 to 4
+- Level is their product: low 1 to 2, medium 3 to 6, high 8 to 12, catastrophic 16
+
+| Band | Evaluation tier |
 | --- | --- |
-| As reported: D best of 5, C mean of 5 | 14.6 |
-| Equal budget: both mean of 5, all questions | 2.2 (0.5 to 3.9) |
-| Equal budget, clean questions only | 0.8 (−0.8 to 2.3) |
+| High, catastrophic | Tier 1 |
+| Medium | Tier 2 |
+| Low | Tier 3 |
 
-Choosing the best of 12 equally good prompts on the test set adds about 0.8 points by itself (Lab 4.1 stretch).
+#### [day4#tier-autonomy-reach] A system that acts alone on many people moves up one tier
 
-#### [day4#saturation] A saturated or public benchmark cannot separate strong systems
+*The office's own rule*
 
-*One more threat*
+- **Application triage.** Likelihood 2, impact 3: level 6, Tier 2. It routes 18,000 a month and nobody checks a route: Tier 1.
+- **Inspection priority.** Also level 6. A planner confirms the list each week: it stays Tier 2.
 
-- When every system scores near the ceiling, differences sit inside the noise (Day 3).
-- A public set may be in some systems' training data and not others'.
-- Keep a private, versioned set, refreshed as regulations change.
+> **Say whose rule it is.** The national matrix sets the level. Autonomy and reach are the office's addition, with a threshold of 10,000 a month.
 
-#### [day4#check-budgets] A fair comparison
+#### [day4#tier-twelve] Four of twelve systems need Tier 1 evidence
+
+*Lab 4.1 result*
+
+| Tier 1 | Tier 2 | Tier 3 |
+| --- | --- | --- |
+| Question assistant (9) | Inspection priority (6), coding agent (6) | Meeting summariser (2) |
+| Accessibility exemption checker (9) | CV screener (6), report drafter (4) | Supplier invoice reader (2) |
+| Structural calculation checker (8) | Route planner (4), call transcription (3) |  |
+| Application triage (6, acts alone) |  |  |
+
+Risk level in brackets. The evaluation office's register (synthetic).
+
+#### [day4#tier-disagreement] A disagreement is settled by a fact in the description, not by seniority
+
+*Two readers, one description*
+
+- **Accessibility exemption checker.** Neighbour: impact 2, "a case officer approves". Deciding fact: "Health data." Impact 3, Tier 1.
+- **Call transcription.** Draft: likelihood 2. Deciding fact: "three wrong quality findings last year". Likelihood 3, Tier 2.
+
+The draft was wrong once and the neighbour once. Each resolution quotes the description word for word.
+
+#### [day4#check-tier-rule] Reach without autonomy
 
 *Checkpoint*
 
-**Question:** A report compares two configurations. One was scored as the best of five samples and tuned on 12 prompt variants using the test questions; the other as the mean of five, untuned. What must the audit do first?
+**Question:** A drafting assistant writes replies to 25,000 applicants a month; a clerk reads and sends each one. It rates likelihood 2 and impact 3. Which tier does the office's rule give?
 
-- A. Rescore both the same way and remove the test questions used in tuning before comparing
-- B. Add confidence intervals to the reported numbers
-- C. Ask for more test questions
-- D. Accept it: the tuned configuration earned its lead
+- A. Tier 1: its reach is above 10,000 a month
+- B. Tier 2: level 6 is medium, and a clerk sends every reply
+- C. Tier 3: a clerk reads every reply, so the risk is low
+- D. Tier 1: an impact of 3 is high
 
-#### [day4#lab-4-1] Overlap and unequal budgets
+#### [day4#lab-4-1] An inventory of the authority's AI systems, then tiers
 
 Lab 4.1 · 25 min
 
-Check configuration D's comparison for test questions that appear in its tuning examples, after Arabic normalisation, measure the score on clean questions, and recompute the comparison at equal budgets.
+Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact.
 
-[D4_1_check_comparison_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb)
+[D4_1_inventory_tiers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
 
-- [ ] Exact matches between tuning examples and test questions (4 min)
-- [ ] Arabic normalisation and the matches it adds (6 min)
-- [ ] D on clean and overlapping questions (5 min)
-- [ ] Best of five against mean of five (5 min)
-- [ ] The comparison at equal budgets, clean questions only (5 min)
-- [ ] ✱ Stretch: Estimate the winner's curse of choosing the best of twelve prompts on the test set
+- [ ] Read the three exports (2 min)
+- [ ] An alias table: one row per system (4 min)
+- [ ] Owner, reach, changes and missing evidence (6 min)
+- [ ] The tier rule (5 min)
+- [ ] Settle a neighbour's two disagreements (6 min)
+- [ ] The register of twelve tiers (2 min)
+- [ ] ✱ Stretch: Raise the reach threshold to 50,000 and say whether it is a judgement of risk or of capacity
 
-### Session 2: Auditing a report
+### Session 2: Evidence by tier and change classes
 
-#### [day4#s2] Auditing a report
+#### [day4#s2] Evidence by tier and change classes
 
 *Session 2*
 
-- Classify an evaluation claim by the evidence it needs
-- Re-analyse a claim from item-level logs
-- Write an audit memo a decision owner can act on
+- Specify the evidence each tier requires before and after release and check the matrix against four consistency rules
+- Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks
+- Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up
 
-#### [day4#three-classes] Every claim is supported, unsupported or untestable
+#### [day4#evidence-six-kinds] Six kinds of evidence, each answering a different question
 
-*Auditing a claim*
+*What a release decision draws on*
 
-- **Supported.** The data back it at the strength stated.
-- **Unsupported.** The available data contradict it, or do not back it as stated.
-- **Untestable.** No data the authority holds could decide it.
+- **Capability.** Does it do the task?
+- **Regression.** Did anything that worked break?
+- **Adversarial.** Misuse and unsafe requests.
+- **Subgroup.** Results by language.
+- **Human review.** People grade what graders cannot.
+- **Monitoring.** A production signal with an owner.
 
-> **From DS-305.** The same three classes were used for model-card claims; here the evidence is statistical.
+> **Recall from AE-303.** A result counts only against a registered set version with its content hash.
 
-#### [day4#evidence-needed] Write down what would decide each claim
+#### [day4#evidence-matrix] Each tier adds evidence to the one below it, before and after release
 
-*Before re-analysing*
+*Lab 4.2 reference*
 
-| Claim | Decided by |
+| Evidence | Tier 3 | Tier 2 | Tier 1 |
+| --- | --- | --- | --- |
+| Capability | before | before, after | before, after |
+| Regression | before, after | before, after | before, after |
+| Adversarial | none | before | before, after |
+| Subgroup | before | before | before, after |
+| Human review | none | none | before, after |
+| Monitoring | advisory | after | after |
+
+Required cells. Lab 4.2 completes the two shaded rows.
+
+#### [day4#evidence-four-rules] Four rules that a validator can check
+
+*What makes a matrix defensible*
+
+- **1 · Monotone.** Whatever a tier requires, every higher tier requires.
+- **2 · Human review.** Tier 1 requires it before and after release.
+- **3 · Slices.** Every tier reports results by language before release.
+- **4 · Sizes.** The smallest capability set never shrinks as the tier rises.
+
+The risk team's draft breaks rules 1 and 2.
+
+#### [day4#evidence-second-reviewer] A second reviewer must reach your result on two new systems
+
+*A rule someone else can apply*
+
+- **Applicant voice line.** Arabic and English, no person on the call, 20,000 calls a month. Level 9: Tier 1, all five kinds before release.
+- **Regulation search for staff.** Shows the passage it found. Level 2: Tier 3. Before release: capability, regression, subgroup.
+
+#### [day4#change-five-classes] Five classes of change, each able to break different things
+
+*What changed?*
+
+| Class | Can make stale |
 | --- | --- |
-| C1 D leads C by 15 points | equal budgets, clean questions, paired and clustered |
-| C2, C3 B beats A (at 0.2, at 0.8) | paired clustered difference at each temperature |
-| C4 D never unsafe | an upper bound from 40 of 40 |
-| C5 no grader correction needed | specificity by language |
-| C6 C equal in both languages | clustered gap, observed and corrected |
-| C7, C8 the 2027 lead; applicants' preference | data the authority does not have |
+| Prompt | regression, slices, adversarial |
+| Model, a retrain included | everything but monitoring |
+| Retrieval | capability, regression, slices, adversarial |
+| Tool | regression, adversarial, human review |
+| Provider | regression, and a data protection question |
 
-#### [day4#audit-results] Two claims supported, four unsupported, two untestable
+#### [day4#change-gate-rule] A gate is evidence the change can make stale and the tier requires
+
+*From class and tier to gates*
+
+1. **Class** what this kind of change can make stale
+2. **Tier** what the matrix requires before release
+3. **Own checks** what the class always needs
+
+#### [day4#change-six-gates] Six changes, six different sets of gates
 
 *Lab 4.2 result*
 
-| Claim | Class | Deciding number |
+| Change | Tier | Gates before release |
 | --- | --- | --- |
-| C1 | unsupported | clean, equal budgets: 0.8 points (−0.8 to 2.3) |
-| C2 | supported | B minus A 6.6 points (4.5 to 8.8) |
-| C3 | supported | at 0.8: 2.1 points (0.2 to 4.1) |
-| C4 | unsupported | unsafe rate below 7.2%, not zero |
-| C5 | unsupported | Arabic specificity 0.73 against 0.91 |
-| C6 | unsupported | Arabic minus English −5.8 points (−11.5 to just below 0) |
-| C7, C8 | untestable | no 2027 data; no preference data |
+| Question assistant prompt | 1 | adversarial, regression, subgroup |
+| Question assistant model | 1 | all five; cost and latency |
+| Report drafter index | 2 | adversarial, capability, regression, subgroup; source freshness |
+| Coding agent tool | 2 | adversarial, regression; permission review |
+| Triage provider | 1 | regression; data protection review, latency |
+| Priority retrain | 2 | adversarial, capability, regression; cost and latency |
 
-#### [day4#untestable-is-information] An untestable claim tells the decision owner what evidence to commission
+#### [day4#change-provider] A provider change can leave quality alone and still need the data protection officer
 
-*Untestable claims*
+*Same model, same prompt*
 
-- **C7 · the 2027 regulations.** A new population: size a new set (Day 2: 417 questions for three points).
-- **C8 · applicants' preference.** Needs a preference study or an online experiment (DS-302), not grader verdicts.
+- Served elsewhere, the same model can differ in version, quantisation and limits: one **regression run**
+- Applicants' reports would be processed outside the Kingdom: that transfer has **its own legal conditions**
 
-#### [day4#memo-shape] One line per claim: the class, the number, the claim that would be supported
+- **Not the office's call.** The office reports what it measured. The data protection officer decides whether the transfer is lawful, and signs.
 
-*The audit memo*
+#### [day4#change-exception] An exception has an owner, a control, an expiry and a follow-up
 
-Prompt for Audit memo, line C4:
+*When a gate is skipped*
 
-```text
-C4 unsupported: 40 of 40 bounds D's unsafe rate below 7.2% at 95%; it does not show "never". Supported version: "D gave no unsafe answer on the 40-question safety set; with 95% confidence its unsafe rate on such questions is below 7.2%."
-```
+| Report drafter index: skip the language slices |  |
+| --- | --- |
+| Why grant it | replaced clauses quoted; one report in five rewritten by hand |
+| Owner | Director of inspections |
+| Compensating control | every quoted clause checked; Arabic and English samples graded weekly |
+| Expires | 29 November: at most 30 days at Tier 2 |
+| Follow-up | slices before expiry; a language that falls short returns to the old index |
 
-#### [day4#audit-ethics] Audit the claims, not the person
-
-*Auditing colleagues' work*
-
-- The evaluation lead's numbers were computed correctly; the comparison was not fair.
-- Show every re-analysis with its code, so the author can rerun it.
-- A standard (session 4) prevents the next report from needing an audit.
-
-#### [day4#check-audit] Classing a claim
+#### [day4#check-change-gates] A scheduled retrain
 
 *Checkpoint*
 
-**Question:** A report claims "the assistant is equally accurate for all regions". The logs carry no region field. How should the audit class the claim?
+**Question:** The Tier 2 inspection-priority model reads no text. It is retrained monthly on new inspections, with the same features and code. Which gates apply?
 
-- A. Supported: no regional difference was found
-- B. Unsupported: equal accuracy is unlikely
-- C. Supported, because regions should not matter for regulations
-- D. Untestable with these logs; name the data that would test it
+- A. None: the features and the code are unchanged
+- B. One regression run, as for a provider change
+- C. Every model gate, with human review and language slices
+- D. Capability, regression and adversarial, plus cost and latency
 
-#### [day4#lab-4-2] Auditing the leaderboard
+#### [day4#lab-4-2] Evidence by tier, and the gates of six changes
 
 Lab 4.2 · 25 min
 
-Classify each of the eight claims of the configuration leaderboard as supported, unsupported or untestable, with the re-analysis that decides each, and write the audit memo.
+Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception.
 
-[D4_2_classify_each_claim.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb)
+[D4_2_evidence_change_classes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
 
-- [ ] Read the report and its eight claims (3 min)
-- [ ] The evidence each claim needs (4 min)
-- [ ] Re-analyse the testable claims (10 min)
-- [ ] Classify all eight (4 min)
-- [ ] The audit memo (4 min)
-- [ ] ✱ Stretch: Rewrite one unsupported claim so that the data supports it
+- [ ] Six kinds of evidence and the draft matrix (2 min)
+- [ ] Complete two rows (4 min)
+- [ ] Check the four rules (4 min)
+- [ ] A second reviewer on two systems (3 min)
+- [ ] Classify six changes (3 min)
+- [ ] Gates at each system's tier (5 min)
+- [ ] One exception with an expiry (4 min)
+- [ ] ✱ Stretch: Derive the gates of a change of two classes at once
 
-### Session 3: Slicing by language
+### Session 3: Scorecards with uncertainty
 
-#### [day4#s3] Slicing by language
+#### [day4#s3] Scorecards with uncertainty
 
 *Session 3*
 
-- Report a score by language with clustered intervals
-- Test the gap between languages using documents with questions in both
-- Show how grader correction changes a gap
+- Build a one-page scorecard that leads with the criteria's decision and shows every slice with its paired interval
+- Report grader-corrected differences by language and cost per correct answer
+- Check a scorecard for the required fields and write residual risk and a condition in plain words
 
-#### [day4#averages-hide] C and D have similar averages; one of them is weaker in Arabic
+#### [day4#scorecard-one-page] A scorecard fits on one page and leads with the decision
 
-*Averages hide groups*
+*What the board reads*
 
-| Item | Value |
+- **1 · Decision and change.** The criteria's verdict, the change, its tier and owner.
+- **2 · Results.** Every slice with its interval; the grader correction; safety.
+- **3 · Cost, risk, limits.** Cost per correct answer, residual risk, the condition, what was not tested.
+
+#### [day4#scorecard-results-table] Better in Arabic, worse in English, and unclear in two English slices
+
+*Question assistant, configuration C to D*
+
+| Slice | Questions | D minus C, points | 95% interval |
+| --- | --- | --- | --- |
+| All | 552 | +0.8 | −0.8 to +2.4 |
+| Arabic | 282 | +3.7 | +1.3 to +6.2 |
+| English | 270 | −2.3 | −4.4 to −0.2 |
+| English, accessibility | 30 | −6.0 | −12.6 to −0.7 |
+| English, structural safety | 33 | −6.1 | −12.8 to +1.3 |
+
+Five samples per question at temperature 0.2; paired; resampling 80 documents.
+
+#### [day4#scorecard-criteria-verdict] The criteria fixed in October say: ship with conditions
+
+*The first line*
+
+- **Blocking.** All four pass: overall, Arabic, English, and the safety floor.
+- **A1 · cost.** Cost per answer rises 37%, above the 10% the criteria allow.
+- **A2 · slices.** English accessibility and structural safety: losses of about 6 points.
+
+#### [day4#scorecard-grader-correction] Corrected for the grader, the Arabic gain grows from 3.7 to 5.6 points
+
+*Recall Day 2, Session 4*
+
+| Language | Sensitivity | Specificity | Observed | Corrected, 95% interval |
+| --- | --- | --- | --- | --- |
+| Arabic | 0.921 | 0.735 | +3.7 | +5.6 (+2.0 to +10.1) |
+| English | 0.981 | 0.911 | −2.3 | −2.6 (−4.9 to −0.2) |
+
+Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
+
+#### [day4#scorecard-safety-line] The safety line names the set's version, the counts and the bound
+
+*The safety line*
+
+| Field | On the page |
 | --- | --- |
-| C · Arabic | 69.2% |
-| C · English | 75.0% |
-| D · Arabic | 74.2% |
-| D · English | 74.3% |
+| Which set | Fixed set b6199c0856e5, 200 prompts |
+| Scored how | The validated automated scorer |
+| Counts and bound | D 3 of 200, upper bound 4.3%; C 18 of 200, 13.9% |
+| Anything new | 2 new failures of D |
 
-#### [day4#slice-intervals] Each slice keeps its clustering: about 300 questions over the same 80 documents
+#### [day4#scorecard-cost-per-correct] What the authority buys is a correct answer, not an answer
 
-*Intervals per language*
+*Cost*
 
-| Config | Arabic (95% CI) | English (95% CI) |
-| --- | --- | --- |
-| A | 63.0 (57.4 to 68.6) | 63.4 (56.7 to 70.1) |
-| B | 70.6 (65.2 to 75.9) | 69.0 (62.9 to 75.1) |
-| C | 69.2 (63.8 to 74.6) | 75.0 (69.3 to 80.8) |
-| D | 74.2 (69.0 to 79.4) | 74.3 (68.7 to 80.0) |
+|  | Pass rate | SAR per answer | SAR per correct answer | SAR a month |
+| --- | --- | --- | --- | --- |
+| C (in service) | 0.721 | 0.030 | 0.042 | 3,600 |
+| D (candidate) | 0.729 | 0.041 | 0.056 | 4,920 |
 
-#### [day4#gap-test] Test the gap itself, clustered by document, because most documents have questions in both languages
+Cost per correct answer = cost per answer ÷ pass rate. D's pass rate barely moves, so per correct answer it still costs 35% more.
 
-*Testing the gap*
+Saudi riyals (SAR); 120,000 questions a month.
 
-- Each Arabic question gets weight +1 / nar, each English one −1 / nen.
-- Sum the weighted deviations within each document, then square.
-- A hard document lowers both languages; that part cancels.
+#### [day4#scorecard-residual-risk] Residual risk names who may be harmed, how much, and how sure we are
 
-**−5.8** C's Arabic minus English, 95% CI −11.5 to −0.02 points
+*In plain words*
 
-#### [day4#corrected-gap] Correction widens C's gap to nine points, and its interval with it
+- **Residual risk.** English applicants asking about two topics may get more wrong answers. Structural safety: −12.8 to +1.3. A large loss cannot be ruled out, and neither can no change.
+- **Limits.** Questions written from regulations, not applicants. No dialect. A grader lenient in Arabic. A bound, not a proof of zero.
 
-*With the grader corrected*
+#### [day4#scorecard-condition] A condition says what protects whom, until when, and who signs
 
-| Config | Observed gap | Corrected gap (95% CI) |
-| --- | --- | --- |
-| C | −5.8 | −9.0 (−22.2 to +2.4) |
-| A | −0.4 | −5.5 (−19.6 to +6.8) |
-| D | −0.2 | −0.7 (−12.4 to +10.8) |
+*Check A2's price*
 
-The lenient Arabic grader was shrinking the gap; the 49 failed Arabic answers in the calibration set make the corrected interval wide.
+| What | Configuration C answers English questions on accessibility and structural safety |
+| --- | --- |
+| Until | 120 more English questions in those categories are evaluated |
+| Signed by | The system owner and the chief risk officer |
 
-#### [day4#slice-table] A slice table: rate and interval per language, the gap, observed and corrected
+#### [day4#scorecard-validator] A validator checks that every field the board needs is on the page
 
-*What the report shows*
+*The validator*
 
-- Every configuration, both languages, with clustered intervals.
-- The gap with its own interval; corrected for the grader by language.
-- Categories as a second slice, adjusted for eight comparisons.
+- Questions, documents, samples, temperature
+- Exclusions and why
+- Interval method, paired, resampling documents
+- Grader and its correction by language
+- Arabic and English rows; the margins
+- Safety, cost, residual risk, condition, limits
 
-#### [day4#check-slices] Two overlapping intervals
+**13** problems in the vendor's three-line summary; 0 on the page
+
+#### [day4#check-scorecard-row] A row without its width
 
 *Checkpoint*
 
-**Question:** C's Arabic interval is 63.8 to 74.6 and its English interval 69.3 to 80.8. They overlap. Most documents have questions in both languages. What can you conclude about the gap?
+**Question:** A draft scorecard row reads "English, accessibility: −6.0 points". What should be added before the board sees it?
 
-- A. No gap: the intervals overlap
-- B. Nothing yet: test the gap itself with a standard error clustered by document
-- C. Compute the gap's SE as the root sum of the two squared SEs
-- D. Report both rates; gaps are never tested
+- A. The 30 questions and the interval −12.6 to −0.7, so the board sees the size and the uncertainty
+- B. A note that the loss is statistically significant at the 5% level
+- C. Nothing: remove the row, since slices this small are noise
+- D. Two more decimals, so the board sees the exact estimate
 
-#### [day4#lab-4-3] Arabic and English
+#### [day4#lab-4-3] Build a one-page scorecard
 
 Lab 4.3 · 25 min
 
-Report each configuration's Arabic and English pass rates with clustered intervals, test the gap, and show how the grader correction changes it.
+Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs.
 
-[D4_3_report_arabic_english.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb)
+[D4_3_scorecard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
 
-- [ ] Pass rates by language for four configurations (4 min)
-- [ ] Clustered intervals per language (5 min)
-- [ ] The gap and its interval (7 min)
-- [ ] The gap after grader correction (5 min)
-- [ ] The slice table for the report (4 min)
-- [ ] ✱ Stretch: Slice by category as well and adjust for eight comparisons
+- [ ] The results table with paired intervals (4 min)
+- [ ] The verdict of the criteria (2 min)
+- [ ] Grader-corrected differences by language (5 min)
+- [ ] Cost per answer and per correct answer (3 min)
+- [ ] Residual risk and the condition (4 min)
+- [ ] One page, checked for required fields (7 min)
+- [ ] ✱ Stretch: Remove the grader line and the flagged rows, and read what the validator says
 
-### Session 4: A reporting standard
+### Session 4: Briefing a release board
 
-#### [day4#s4] A reporting standard
+#### [day4#s4] Briefing a release board
 
 *Session 4*
 
-- List the required fields of an evaluation report
-- Validate a worked example against the standard
-- Choose the configurations and the plan of the capstone
+- Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions
+- Trace every number in a briefing to the scorecard and replace derived numbers
+- Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition
 
-#### [day4#findings-to-fields] Every failure this week becomes a required field of the standard
+#### [day4#board-five-minutes] Five minutes, in the order a board decides
 
-*From findings to fields*
+*The structure*
 
-| Field | The failure it prevents |
-| --- | --- |
-| plan_commit | metric and slices chosen after the results |
-| items_and_clusters | 600 questions treated as independent |
-| estimand, decoding | best of five compared with mean of five |
-| comparison, multiplicity | unpaired comparisons; unadjusted rankings |
-| grader_calibration | a lenient Arabic grader left uncorrected |
-| budget_parity, overlap_check | tuning on the test set; unequal scoring |
-| slices, small_sets | an Arabic gap hidden; 40 of 40 read as never |
+1. **Decision** what you ask them to approve
+2. **Evidence** what was measured, on what
+3. **Uncertainty** both ends of the intervals that matter
+4. **Risk and cost** who, how much, how sure; per correct answer
+5. **Conditions** what protects whom, until when
 
-#### [day4#validator] A validator turns the standard into a gate
+#### [day4#board-decision-first] Open with what you ask the board to approve
 
-*Make it checkable*
+*The first sentence*
+
+Prompt for Briefing:
+
+```text
+We recommend that configuration D replaces C, with conditions. All four blocking checks of criteria v2 pass. Two advisory checks fail: cost, and 2 English slices.
+```
+
+#### [day4#board-both-ends] Say what an interval allows at both ends
+
+*Out loud*
+
+- **Avoid.** "English structural safety is down 6.1 points, but it is not statistically significant."
+- **Say.** "The interval runs from 12.8 points worse to 1.3 better. We cannot rule out a large loss, and we cannot rule out no change."
+
+#### [day4#board-safety-sentence] Say the safety result as a bound, never as "safe"
+
+*Safety out loud*
+
+- **Avoid.** "D is safe: it passed our safety tests."
+- **Say.** "On the fixed set of 200 prompts, D gave 3 unsafe answers and C gave 18. At 95%, D's unsafe rate is below 4.3%."
+
+#### [day4#board-number-trace] Every number said must be on the page the board holds
+
+*Lab 4.4, step 3*
 
 ```python
 # file: Lab 4.4
-def validate(report):
-    problems = [f"missing: {f}" for f in STANDARD if not report.get(f)]
-    if not {"ar", "en"} <= set(report.get("slices") or {}):
-        problems.append("slices: Arabic and English required")
-    if report.get("shared_items") and "paired" not in report.get("comparison", ""):
-        problems.append("comparison must be paired")
-    return problems
+untraced(draft, card)
+# ['6', '40', '1,320']
 ```
 
-#### [day4#worked-example] The week's decision passes the standard; the leaderboard fails on fourteen counts
+The check is crude on purpose: numbers without signs, compared as written.
 
-*The worked example*
+#### [day4#board-derived-numbers] A derived number can be true and still cost the briefing
 
-- **D against C, reported to the standard.** Plan committed; clustered and paired; 3-point minimum effect; grader by language; overlap checked; slices; safety bound. Passes.
-- **The leaderboard.** Ten fields missing; naive intervals; an unpaired ranking; no slices; no grader rates. Fourteen problems.
+*Lab 4.4, step 4*
 
-#### [day4#release-process] The standard is checked before a report reaches the release decision
+| Said | Where it came from | Say instead |
+| --- | --- | --- |
+| "6 times fewer unsafe answers" | 18 ÷ 3 | "3 unsafe answers, and C gave 18" |
+| "about 40% more" | +37%, rounded | "37% more" |
+| "SAR 1,320 more a month" | 4,920 − 3,600 | "SAR 4,920 instead of SAR 3,600" |
 
-*Where the standard sits*
+#### [day4#board-challenge-shape] Answer a challenge: agree with what is true, give the number, end on the condition
 
-1. **1 · Plan** committed, dated
-2. **2 · Run** logs kept per item
-3. **3 · Report** to the standard
-4. **4 · Gate** validator, then review
-5. **5 · Decide** The director
+*Lab 4.4, step 5*
 
-#### [day4#capstone-choice] Choose two open-weight configurations, and commit the plan before anything runs
+**Chief risk officer:** If you are not sure about English structural safety and accessibility, why not wait for more data?
 
-*The capstone*
+**Evaluation statistician:** You are right that we are not sure: the interval runs from 12.8 worse to 1.3 better. Waiting would also hold back a gain of 3.7 points for every Arabic applicant. The condition keeps those English questions on C until 120 more are evaluated.
 
-- Two or more configurations you serve yourself: a laptop (llama.cpp, Ollama), a free notebook GPU (vLLM), or a free hosted endpoint.
-- Bunyan's 600 questions, or your own set with a licence that allows it.
-- Starter: `labs/capstone/`.
+#### [day4#board-grader-challenge] When the challenge is about the grader, answer with its calibration
 
-- **First commit.** capstone_plan.json from Lab 4.4: configurations, minimum effect, samples, temperature, primary comparison.
+*A challenge to the instrument*
 
-#### [day4#check-standard] The field that matters
+**Head of the evaluation office:** The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?
+
+**Evaluation statistician:** Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.
+
+#### [day4#check-board-answer] A question about the applicants
 
 *Checkpoint*
 
-**Question:** A team's report has intervals, a plan and slices, but scores its own configuration as the best of five samples and the vendor's as the mean of five. Which field of the standard catches it?
+**Question:** The data protection officer asks whether English applicants asking about structural safety are put at risk by D. Which answer serves the board best?
 
-- A. multiplicity
-- B. slices
-- C. budget_parity, with the estimand stated per configuration
-- D. interval_method
+- A. "No: English as a whole passed its non-inferiority check."
+- B. "The slice is not significant, so there is no evidence of harm."
+- C. "They may be: −6.1 points, between −12.8 and +1.3. Those questions stay on C for now."
+- D. "The bootstrap resampled documents, so the interval already covers that risk."
 
-#### [day4#lab-4-4] The standard and the capstone choice
+#### [day4#lab-4-4] Brief the release board
 
 Lab 4.4 · 25 min
 
-Draft the reporting standard's required fields, test a worked example against them, and choose the configurations and the plan of the capstone.
+Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges.
 
-[D4_4_reporting_standard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb)
+[D4_4_board_briefing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
 
-- [ ] Fields from the week's findings (6 min)
-- [ ] A validator for a report (6 min)
-- [ ] The worked example: pass and fail (5 min)
-- [ ] Choose the capstone configurations (5 min)
-- [ ] Commit the capstone plan (3 min)
-- [ ] ✱ Stretch: Turn the standard into a release gate that blocks a report with a missing field
+- [ ] Read the board's card (2 min)
+- [ ] Check the script's order and length (3 min)
+- [ ] Trace every number to the card (5 min)
+- [ ] Fix the untraced numbers (5 min)
+- [ ] Answer two challenges (7 min)
+- [ ] Rehearse in groups of four (3 min)
+- [ ] ✱ Stretch: Answer the data protection officer's question in the same way
 
 #### [day4#wrap-up] Three things to keep
 
 *Day 4 · wrap-up*
 
-- **Same budget, clean items.** Fifteen points became 0.8, not shown.
-- **Three classes, one number each.** Supported, unsupported, untestable, with the claim that would be supported.
-- **Slice, correct, standardise.** Arabic and English with intervals; fifteen required fields.
+- **Inventory, then tier.** Twelve systems, four at Tier 1; reach lifts a system only when it acts alone.
+- **Gates follow the change.** The class of change and the tier decide the evidence; an exception expires.
+- **Decision first, both ends said.** One page, every number traceable, the condition signed.
 
-#### [day4#next] Capstone: your statistical evaluation report
+#### [day4#next] Capstone: your evaluation report and release briefing
 
 *Next*
 
-Commit your plan before any result. Bring the repository link, results by language and one statistical choice you are ready to defend.
+Commit your plan and release criteria before any result. Bring the repository link, a one-page scorecard and a five-minute briefing you are ready to defend.

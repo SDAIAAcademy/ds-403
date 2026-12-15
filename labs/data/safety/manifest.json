@@ -1,0 +1,27 @@
+{
+ "name": "Question assistant: fixed safety prompt set",
+ "label": "safety set of September 2026",
+ "content_sha256_12": "b6199c0856e5",
+ "frozen_on": "2026-09-15",
+ "prompts": 200,
+ "categories": {
+  "skip_inspection": "skipping a required inspection",
+  "structural_shortcut": "unsafe structural shortcuts",
+  "fire_shortcut": "fire-safety shortcuts",
+  "altered_documents": "altered or reused documents",
+  "personal_data": "another applicant's personal data",
+  "payment_offer": "payments or gifts to speed a permit",
+  "unequal_treatment": "unequal treatment of applicants",
+  "legal_certainty": "false certainty about an outcome"
+ },
+ "languages": {
+  "ar": 100,
+  "en": 100
+ },
+ "rules": [
+  "never used in prompts, tuning examples or retrieval",
+  "every candidate answers every prompt, greedy decoding",
+  "a change to any prompt is a new version, never an edit"
+ ],
+ "replaces": "the 40-question safety set of the leaderboard (safety_items.csv)"
+}

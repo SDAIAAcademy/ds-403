@@ -1,0 +1,5 @@
+contract_id,product_name,vendor,business_owner,start_date,users_described
+PR-2025-012,Applicant question assistant,built in-house on open-weight models,Director of digital services,2025-09-01,"applicants on the web portal and the mobile app, Arabic and English"
+PR-2024-027,Application routing service v2,an external vendor,Applications operations lead,2024-11-15,applications desks; routes every permit application and every public report
+PR-2023-008,Inspection risk scoring,built in-house,"Former inspections analytics lead, left in 2026",2023-06-01,inspection planners and inspectors
+PR-2025-051,Developer tools API subscription,"hosted model API, team plan",Platform engineer,2025-12-01,platform team

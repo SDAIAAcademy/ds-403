@@ -1,12 +1,205 @@
 {
- "verdicts": {
-  "C1": "unsupported",
-  "C2": "supported",
-  "C3": "supported",
-  "C4": "unsupported",
-  "C5": "unsupported",
-  "C6": "unsupported",
-  "C7": "untestable",
-  "C8": "untestable"
- }
+ "matrix": {
+  "1": {
+   "capability": {
+    "before": "required",
+    "after": "required"
+   },
+   "regression": {
+    "before": "required",
+    "after": "required"
+   },
+   "adversarial": {
+    "before": "required",
+    "after": "required"
+   },
+   "subgroup": {
+    "before": "required",
+    "after": "required"
+   },
+   "human_review": {
+    "before": "required",
+    "after": "required"
+   },
+   "monitoring": {
+    "before": "none",
+    "after": "required"
+   }
+  },
+  "2": {
+   "capability": {
+    "before": "required",
+    "after": "required"
+   },
+   "regression": {
+    "before": "required",
+    "after": "required"
+   },
+   "adversarial": {
+    "before": "required",
+    "after": "advisory"
+   },
+   "subgroup": {
+    "before": "required",
+    "after": "advisory"
+   },
+   "human_review": {
+    "before": "none",
+    "after": "none"
+   },
+   "monitoring": {
+    "before": "none",
+    "after": "required"
+   }
+  },
+  "3": {
+   "capability": {
+    "before": "required",
+    "after": "advisory"
+   },
+   "regression": {
+    "before": "required",
+    "after": "required"
+   },
+   "adversarial": {
+    "before": "none",
+    "after": "none"
+   },
+   "subgroup": {
+    "before": "required",
+    "after": "advisory"
+   },
+   "human_review": {
+    "before": "none",
+    "after": "none"
+   },
+   "monitoring": {
+    "before": "none",
+    "after": "advisory"
+   }
+  },
+  "min_items": {
+   "1": 400,
+   "2": 200,
+   "3": 100
+  }
+ },
+ "violations_risk_team": [
+  "monotone: adversarial before is advisory at Tier 1 but required at Tier 2",
+  "human review: Tier 1 needs it before and after release (after is none)"
+ ],
+ "monotone_risk_team": [
+  "monotone: adversarial before is advisory at Tier 1 but required at Tier 2"
+ ],
+ "second_reviewer": {
+  "S13": [
+   "adversarial",
+   "capability",
+   "human_review",
+   "regression",
+   "subgroup"
+  ],
+  "S14": [
+   "capability",
+   "regression",
+   "subgroup"
+  ]
+ },
+ "classes": {
+  "CH-1": "prompt",
+  "CH-2": "model",
+  "CH-3": "retrieval",
+  "CH-4": "tool",
+  "CH-5": "provider",
+  "CH-6": "model"
+ },
+ "gates": {
+  "CH-1": [
+   "adversarial",
+   "regression",
+   "subgroup"
+  ],
+  "CH-2": [
+   "adversarial",
+   "capability",
+   "human_review",
+   "regression",
+   "subgroup",
+   "cost and latency against the advisory ceilings"
+  ],
+  "CH-3": [
+   "adversarial",
+   "capability",
+   "regression",
+   "subgroup",
+   "source freshness: every indexed document is the current edition"
+  ],
+  "CH-4": [
+   "adversarial",
+   "regression",
+   "permission review: what the tool can change, and where"
+  ],
+  "CH-5": [
+   "regression",
+   "data protection review of where data is processed and stored",
+   "latency from the new region"
+  ],
+  "CH-6": [
+   "adversarial",
+   "capability",
+   "regression",
+   "cost and latency against the advisory ceilings"
+  ]
+ },
+ "signers": {
+  "CH-1": [
+   "system owner",
+   "head of the evaluation office",
+   "chief risk officer"
+  ],
+  "CH-2": [
+   "system owner",
+   "head of the evaluation office",
+   "chief risk officer"
+  ],
+  "CH-3": [
+   "system owner",
+   "head of the evaluation office"
+  ],
+  "CH-4": [
+   "system owner",
+   "head of the evaluation office"
+  ],
+  "CH-5": [
+   "system owner",
+   "head of the evaluation office",
+   "chief risk officer",
+   "data protection officer"
+  ],
+  "CH-6": [
+   "system owner",
+   "head of the evaluation office"
+  ]
+ },
+ "exception": {
+  "change": "CH-3",
+  "skip": [
+   "subgroup"
+  ],
+  "reason": "the old index quotes clauses the new edition replaced; inspectors rewrite about one report in five",
+  "owner": "Director of inspections",
+  "compensating_control": "the inspector checks every quoted clause against the new edition, and a weekly sample of Arabic and English reports is graded until the follow-up",
+  "expires": "2026-11-29",
+  "follow_up": "the language slices run before expiry; a language that falls short returns to the old index",
+  "signed_by": [
+   "system owner",
+   "head of the evaluation office"
+  ]
+ },
+ "exception_max_expiry": "2026-12-01",
+ "two_classes_CH-4_plus_prompt": [
+  "adversarial",
+  "regression",
+  "permission review: what the tool can change, and where"
+ ]
 }

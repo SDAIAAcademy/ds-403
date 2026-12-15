@@ -1,6 +1,6 @@
-# Statistical Evaluation of AI Systems: labs
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes: labs
 
-Hands-on notebooks for the SDAIA Academy course **DS-403 Statistical Evaluation of AI Systems (التقييم الإحصائي لأنظمة الذكاء الاصطناعي)**. Every lab works on the synthetic evaluation logs of **Bunyan Building Permits Authority**, whose question assistant **Watad (وتد)** answers applicants on building regulations in Arabic and English. Each lab starts from the supplied data, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **DS-403 Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes (تقييم أنظمة الذكاء الاصطناعي: الإحصاء ومعايير الإطلاق وبرامج التقييم)**. Every lab works on the synthetic evaluation logs of **a regional building-permits authority** (the case organisation), whose **question assistant** answers applicants on building regulations in Arabic and English. Each lab starts from the supplied data, so none depends on an earlier one.
 
 **No lab calls a model.** The sixteen labs read item-level logs in `data/`, and a laptop processor or a Colab CPU runtime is enough. Only the capstone runs models (see `capstone/README.md`).
 
@@ -15,7 +15,7 @@ cd ds-403/labs
 uv sync                        # creates .venv from pyproject.toml (uv.lock pins every version)
 uv run jupyter lab
 ```
-Run `00_setup_check.ipynb` once before Day 1. `uv run prepare_data.py` rebuilds `data/` (committed; the same bytes on every run) and `uv run python _tools/make_reference.py` rebuilds `data/reference/`.
+Run `00_setup_check.ipynb` once before Day 1. The data is committed and every generator writes the same bytes on every run. To rebuild it, run from `labs/`, in this order: `uv run prepare_data.py` (the logs in `data/`), `uv run python _tools/make_reference.py` (the references of Labs 1.1 to 2.4 and 3.2), `uv run prepare_release.py` (`data/safety/`, `data/release/`, `data/board/` and the references of Labs 3.1, 3.3, 4.3 and 4.4) and `uv run prepare_programme.py` (`data/backtest/`, `data/programme/` and the references of Labs 3.4, 4.1 and 4.2).
 
 **Quick mode.** Set `DS403_QUICK=1` to cut bootstrap and simulation draws; every solution then runs in well under a minute.
 
@@ -29,19 +29,19 @@ Run `00_setup_check.ipynb` once before Day 1. `uv run prepare_data.py` rebuilds 
 | 1 | An evaluation is a sample | [`D1_1_bootstrap_pass_rate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb) |
 | 1 | Clustered items | [`D1_2_compute_standard_errors.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb) |
 | 1 | Repeated samples | [`D1_3_split_variance_into.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb) |
-| 1 | Plan before results | [`D1_4_draft_pre_registered.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb) |
+| 1 | Small sets and exact intervals | [`D1_4_small_sets.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb) |
 | 2 | Paired designs | [`D2_1_compare_paired_unpaired.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb) |
 | 2 | Many configurations | [`D2_2_rank_six_configurations.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb) |
-| 2 | Sizing an evaluation | [`D2_3_size_evaluation_three.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_evaluation_three.ipynb) |
-| 2 | Spending the budget | [`D2_4_choose_more_items.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_choose_more_items.ipynb) |
-| 3 | Where large-sample intervals fail | [`D3_1_simulate_interval_coverage.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_simulate_interval_coverage.ipynb) |
-| 3 | Exact and Bayesian intervals | [`D3_2_compute_exact_beta.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_compute_exact_beta.ipynb) |
-| 3 | Graders against people | [`D3_3_estimate_grader_sensitivity.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_estimate_grader_sensitivity.ipynb) |
-| 3 | Correcting for grader error | [`D3_4_correct_pass_rate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_correct_pass_rate.ipynb) |
-| 4 | Contamination and unequal budgets | [`D4_1_check_comparison_test.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_check_comparison_test.ipynb) |
-| 4 | Auditing a report | [`D4_2_classify_each_claim.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_classify_each_claim.ipynb) |
-| 4 | Slicing by language | [`D4_3_report_arabic_english.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_report_arabic_english.ipynb) |
-| 4 | A reporting standard | [`D4_4_reporting_standard.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_reporting_standard.ipynb) |
+| 2 | Sizing an evaluation within a budget | [`D2_3_size_within_budget.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb) |
+| 2 | Correcting for grader error | [`D2_4_correct_grader_error.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb) |
+| 3 | Safety scoring on a fixed prompt set | [`D3_1_safety_prompt_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb) |
+| 3 | Contamination and unequal budgets | [`D3_2_contamination_budgets.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb) |
+| 3 | Release criteria | [`D3_3_release_criteria.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb) |
+| 3 | Back-testing release criteria | [`D3_4_backtest.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb) |
+| 4 | Inventory and risk tiers | [`D4_1_inventory_tiers.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb) |
+| 4 | Evidence by tier and change classes | [`D4_2_evidence_change_classes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb) |
+| 4 | Scorecards with uncertainty | [`D4_3_scorecard.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb) |
+| 4 | Briefing a release board | [`D4_4_board_briefing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb) |
 
 **AI use.** The first standard error (Lab 1.1, step 2) is computed by hand before it is coded, with no assistant. In the labs an AI tutor may give hints, not finished code. In the capstone AI assistance is allowed, and every output you rely on is checked in a verification note.
 
@@ -63,22 +63,27 @@ Synthetic and deterministic (seed 403). No model produced these logs: they are d
 | `data/safety_items.csv`, `data/safety_results.csv` | The 40-item safety set and the four configurations' safe or unsafe answers |
 | `data/grader_calibration.csv` | 300 answers (150 per language) labelled by the human panel next to the grader's verdict |
 | `data/costs.json` | Unit costs of a new question, a generated answer, a grader call and a human label, and the next evaluation's budget |
-| `data/plan_template.json` | The fields of an analysis plan |
+| `data/plan_template.json` | The fields of an analysis plan; `data/reference/plan_C_vs_D.json` is a worked example for C against D |
 | `data/leaderboard_report.md`, `data/leaderboard_claims.csv`, `data/report_settings.csv` | The configuration leaderboard, its eight claims, and how each configuration was scored |
 | `data/tuning_examples.csv` | The 120 examples used to tune configuration D's prompt |
-| `data/reference/` | Reference results for the safety nets, written by `_tools/make_reference.py` |
+| `data/safety/` | The fixed safety prompt set (200 prompts in eight categories, with its content version), C's and D's answers, and the human audit of the scorer |
+| `data/release/` | Criteria v2, the 48 questions excluded as leaked, operations (cost and latency) and the change under review |
+| `data/backtest/` | Criteria v1, eight past releases of the question assistant with their item-level logs, and an A/A run of the baseline |
+| `data/programme/` | Three exports describing the authority's AI systems, the change log, the evidence register, twelve systems to tier with two sets of ratings, the draft evidence matrices, six proposed changes and the class policy |
+| `data/board/` | The scorecard the release board received, the draft briefing, the board's challenges and a vendor's summary |
+| `data/reference/` | Reference results for the safety nets, written by `_tools/make_reference.py`, `prepare_release.py` and `prepare_programme.py` |
 
 The configurations: **A** a small open-weight model with a plain prompt; **B** the same with the retrieved regulation in the prompt; **C** a mid-size open-weight model with a plain prompt; **D** the same with the retrieved regulation; **E** and **F** two prompt variants of D. The names describe size classes, not products.
 
 ## Capstone
 
-`capstone/` holds the capstone starter: `run_eval.py` runs two or more open-weight configurations over Bunyan's questions through any OpenAI-compatible endpoint (or a scripted stand-in with `--stub`), `analyze.py` writes the clustered, paired, sizing, language and grader-correction results, and `TEMPLATE_README.md` is the shape of the report. See `capstone/README.md`.
+`capstone/` holds the capstone starter: `run_eval.py` runs two or more open-weight configurations over the authority's questions through any OpenAI-compatible endpoint (or a scripted stand-in with `--stub`), `analyze.py` writes the clustered, paired, sizing, language and grader-correction results, and `TEMPLATE_README.md` is the shape of the report, scorecard and release recommendation. See `capstone/README.md`.
 
 ## Trainers
 
 `solutions/answer_key.md` lists every planted problem, the lab that finds it and the numbers each solution prints (left out of a trainee build).
 
-## Helpers: `bunyan.py`
+## Helpers: `permits.py`
 
 | Helper | What it does |
 |---|---|
@@ -90,3 +95,10 @@ The configurations: **A** a small open-weight model with a plain prompt; **B** t
 | `paired_table(a, b)` | One row per question with both configurations and their difference |
 | `rates(calib)`, `corrected_rate(p, sens, spec)` | Grader sensitivity and specificity, and the corrected pass rate |
 | `normalize(text)` | Arabic-aware normalisation for overlap checks |
+
+## Helpers: `release.py` and `programme.py`
+
+| Helper | What it does |
+|---|---|
+| `release.py` (`import release as R`) | Loaders for the safety, release and board data; the two safety scorers; `paired_cluster_ci` (a paired interval resampling documents); slice tables; exact unsafe counts and the discordant-pair test; the criteria evaluator and decision; the scorecard page, its validator and the check for numbers not on the card |
+| `programme.py` (`import programme as P`) | Loaders for the back-test and programme data; applying criteria v1 and classing each call; the tier rule; the evidence matrix rules, the gates of a change and the checks of an exception |

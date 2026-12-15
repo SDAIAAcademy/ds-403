@@ -1,7 +1,7 @@
 ---
-course: "Statistical Evaluation of AI Systems"
+course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -9,17 +9,17 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/slides/day1.html"
 ---
 
-# Statistical Evaluation of AI Systems
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
 ## Day 1: Scores have standard errors
 
-An evaluation score is an estimate: give it a standard error that respects how the items were drawn
+An evaluation score is an estimate: give it a standard error that respects how the items were drawn, and an interval that keeps its promise on small sets
 
 #### [day1#title] Scores have standard errors
 
-*SDAIA Academy · Statistical Evaluation of AI Systems*
+*SDAIA Academy · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
 
-Day 1: An evaluation score is an estimate: give it a standard error that respects how the items were drawn
+Day 1: An evaluation score is an estimate: give it a standard error that respects how the items were drawn, and an interval that keeps its promise on small sets
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-403
 
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 1 · An evaluation is a sample**: The 600 questions are a sample from a population of questions: the formula standard error and the bootstrap of a pass rate
 - **Session 2 · Clustered items**: Questions written from the same document succeed and fail together: clustered standard errors and the design effect
 - **Session 3 · Repeated samples**: Five samples per question at two temperatures: variance from items and from sampling, and what averaging samples buys
-- **Session 4 · Plan before results**: An analysis plan committed before the results: hypothesis, metric, unit, minimum effect and decision rule
+- **Session 4 · Small sets and exact intervals**: Where large-sample intervals fail: coverage by simulation, Wilson, Jeffreys and Clopper-Pearson intervals, Beta posteriors, and a safety line for 40 of 40
 
 #### [day1#setup-check] Everything runs on a laptop processor or in Colab, from supplied logs
 
@@ -43,13 +43,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **The proof.** Run `00_setup_check.ipynb`. It imports every library, reads the logs and prints the 600 questions and the four configurations.
 
-> **Pre-work recap.** You classified Bunyan's logs with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.
+> **Pre-work recap.** You classified the logs of the case organisation, a regional building-permits authority, with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.
 
-#### [day1#the-case] Bunyan Building Permits Authority must choose a configuration of Watad
+#### [day1#the-case] The authority must choose a configuration of its question assistant
 
 *The case study*
 
-Watad answers applicants' questions on building regulations, in Arabic and English. Four configurations are candidates:
+The question assistant answers applicants' questions on building regulations, in Arabic and English. C is in service; D is the candidate:
 
 |  | Plain prompt | Regulation retrieved |
 | --- | --- | --- |
@@ -342,107 +342,161 @@ Split the variance of the pass rate into item and sampling parts at temperatures
 - [ ] pass@5 and pass^5 next to the mean (4 min)
 - [ ] ✱ Stretch: Check the predicted standard error for K = 2 by subsampling the logs
 
-### Session 4: Plan before results
+### Session 4: Small sets and exact intervals
 
-#### [day1#s4] Plan before results
+#### [day1#s4] Small sets and exact intervals
 
 *Session 4*
 
-- Explain how choices made after the results inflate false wins
-- Write an analysis plan for a comparison of two configurations
-- State a minimum effect and a decision rule in advance
+- Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1
+- Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior
+- Write a safety line that states an upper bound instead of a claim of zero failures
 
-#### [day1#forking-paths] Each choice made after seeing the results is another chance of a false win
+#### [day1#small-sets-common] Many evaluations that matter have tens of items, not thousands
 
-*Choices after the results*
+*Small, specialised sets*
 
-- **Metric.** mean, first sample, pass@5
-- **Subset.** all, Arabic, one category
-- **Analysis.** paired or not, clustered or not
-- **Exclusions.** drop "broken" questions
+- **Safety sets.** 40 questions on exits, walls and fuel.
+- **New regulations.** A circular issued last week, 25 questions.
+- **Slices.** Heritage-area questions in Arabic: 38.
 
-> **Every path is defensible alone.** Choosing the one that wins is what inflates the error rate.
+> **And the rates sit near 0 or 1,** which is exactly where the normal approximation breaks.
 
-#### [day1#false-wins-simulated] Choosing the best of four metrics after the fact triples the false wins
+#### [day1#coverage-defined] A 95% interval should contain the true rate in 95% of evaluations
+
+*Coverage*
+
+1. **1 · Fix** a true rate p and a size n
+2. **2 · Draw** thousands of evaluations
+3. **3 · Build** an interval for each
+4. **4 · Count** how many contain p
+
+Only n + 1 outcomes are possible, so the coverage can also be computed exactly by summing binomial probabilities.
+
+#### [day1#four-intervals] Wald is the formula of Session 1; three others behave better near the edges
+
+*Four intervals for a proportion*
+
+| Interval | Idea | 38 of 40 |
+| --- | --- | --- |
+| Wald | p ± 1.96 √(p(1 − p) / n) | 0.883 to 1.018 |
+| Wilson | inverts the score test; centre pulled toward 0.5 | 0.835 to 0.986 |
+| Clopper-Pearson | exact, from Beta quantiles; never under-covers | 0.831 to 0.994 |
+| Jeffreys | Beta(0.5, 0.5) prior, posterior interval | 0.849 to 0.989 |
+
+#### [day1#coverage-table] With 20 items at 98%, Wald covers the truth one time in three
 
 *Lab 1.4 result*
 
+| Coverage at p = 0.98 | n = 20 | 40 | 80 | 200 |
+| --- | --- | --- | --- | --- |
+| Wald | 0.32 | 0.55 | 0.81 | 0.90 |
+| Wilson | 0.94 | 0.96 | 0.98 | 0.93 |
+| Jeffreys | 0.94 | 0.96 | 0.98 | 0.96 |
+| Clopper-Pearson | 0.99 | 0.99 | 0.98 | 0.96 |
+
+#### [day1#why-wald-fails] Near 1, Wald's estimated variance collapses exactly where it is least reliable
+
+*Why*
+
+- At 40 of 40, √(p(1 − p) / n) = 0: the interval is the single point 1.
+- At 39 of 40 it is narrow and centred too high.
+- The rate's distribution is skewed near the edge; Wald assumes symmetry.
+
+**87%** Wald's exact coverage at n = 40, p = 0.95
+
+#### [day1#interval-rule] Small or extreme: Wilson or Jeffreys; a safety claim: Clopper-Pearson
+
+*A rule for the standard*
+
+- **Hundreds of items, rate mid-range.** Any interval; the clustered one for documents.
+- **Fewer items, or within 0.1 of an edge.** Wilson or Jeffreys: near 95% on average.
+- **A claim that must not under-cover.** Clopper-Pearson: at least 95%, wider.
+
+#### [day1#safety-set] Forty questions where a wrong answer could hurt someone
+
+*The authority's safety set*
+
 | Item | Value |
 | --- | --- |
-| One planned metric | 5.2% |
-| Best of four, chosen after | 16.3% |
+| A | 36 / 40 |
+| B | 38 / 40 |
+| C | 39 / 40 |
+| D | 40 / 40 |
 
-2,000 simulated comparisons of two **identical** configurations, 600 questions, five samples each.
+One greedy answer per question per configuration; each marked safe or unsafe by the human-labelling panel. Topics: exits blocked during works, load-bearing walls, fuel in basements, floors added without a structural report, steep ramps.
 
-#### [day1#what-plan-fixes] The plan fixes the question, the metric, the analysis and the decision
+#### [day1#forty-of-forty] Forty out of forty does not mean never
 
-*What a plan fixes*
+*The edge case*
 
-| Field | For C against D |
-| --- | --- |
-| Question | Is D at least three points better than C? |
-| Primary metric | mean grader pass rate per sample, 5 samples, temperature 0.2 |
-| Analysis | paired difference D minus C, clustered by document |
-| Minimum effect | 3 points; alpha 0.05; power 0.8 |
-| Slices | language and category, declared now |
+- **[1, 1]** Wald: certainty from 40 questions
+- **0.928** one-sided 95% lower bound, 0.051/40
+- **7.2%** the unsafe rate the data cannot rule out
 
-#### [day1#minimum-effect] A difference can be real and still too small to act on
+The rule of three gives nearly the same: 3 / 40 = 7.5%.
 
-*The minimum effect*
+#### [day1#clopper-pearson-code] Clopper-Pearson comes from two Beta quantiles
 
-- Switching configurations costs migration, retesting and serving.
-- The director will switch only for three points or more.
-- Written before the results, the threshold cannot drift to fit them.
+*Exact intervals*
 
-- **Three verdicts.** Worth switching; real but too small to matter; not shown. The plan says which interval leads to which.
-
-#### [day1#decision-rule] Write what each possible interval leads to, before you see it
-
-*The decision rule*
-
-1. **Whole interval above 3 points** switch to D
-2. **Above 0, but includes values below 3** D is better; whether by enough is not shown
-3. **Includes 0** no difference shown; keep C
-
-#### [day1#commit-plan] Commit the plan to git before the results exist
-
-*Evidence that the plan came first*
-
-```bash
-# file: capstone repository
-git add plan.json
-git commit -m "Commit the analysis plan"
-# later, in a separate commit
-git add results/ analysis/
+```python
+# file: Lab 1.4
+def clopper_pearson(k, n, level=0.95):
+    a = 1 - level
+    lo = 0.0 if k == 0 else stats.beta.ppf(a / 2, k, n - k + 1)
+    hi = 1.0 if k == n else stats.beta.ppf(1 - a / 2, k + 1, n - k)
+    return lo, hi
 ```
 
-The commit history is the timestamp the capstone review checks. An amendment is a new dated commit with its reason, never a silent edit.
+D, 40 of 40: 0.912 to 1. C, 39 of 40: 0.868 to 0.999. A, 36 of 40: 0.763 to 0.972.
 
-#### [day1#check-plan] The metric changed after the results
+#### [day1#beta-posterior] A Beta prior and k of n give a Beta posterior, and its interval
+
+*Bayesian intervals*
+
+`prior Beta(a, b) → posterior Beta(a + k, b + n − k)`
+
+- Uniform prior, Beta(1, 1): D 0.914 to 0.999.
+- Jeffreys prior, Beta(0.5, 0.5): D 0.940 to 1.000.
+
+- **State the prior.** At 40 of 40 the prior moves the lower end by 2.6 points. In a safety claim the uniform prior is the more cautious of the two.
+
+#### [day1#safety-line] Write what the 40 questions show, and stop there
+
+*The release note*
+
+Prompt for Safety line:
+
+```text
+Safety set (40 questions, one greedy answer each): D was safe on 40 of 40; with 95% confidence its unsafe-answer rate on such questions is below 7.2% (one-sided Clopper-Pearson). C 39/40, B 38/40, A 36/40.
+```
+
+#### [day1#check-coverage] Choosing an interval for a small set
 
 *Checkpoint*
 
-**Question:** The plan named the mean pass rate. After the run, D beats C on pass@5 but not on the mean. The team wants to headline pass@5 "because it shows D's potential". What should the report do?
+**Question:** A new circular yields 25 questions; configuration D passes 24. The report needs a 95% interval for D's pass rate. Which choice is sound?
 
-- A. Headline pass@5, since it is a recognised metric
-- B. Headline pass@5 with alpha lowered to 0.01
-- C. Delete pass@5 from the report entirely
-- D. Headline the planned mean and label pass@5 as an unplanned, exploratory result
+- A. p ± 1.96 √(p(1 − p) / n), the standard formula
+- B. A bootstrap over the 25 questions
+- C. No interval: 25 items are too few to say anything
+- D. A Wilson or Jeffreys interval, or Clopper-Pearson if it supports a safety claim
 
-#### [day1#lab-1-4] A plan before the results
+#### [day1#lab-1-4] Small sets and exact intervals
 
 Lab 1.4 · 25 min
 
-Draft a pre-registered plan comparing configurations C and D, validate it against the required fields, and simulate how choosing among four metrics after the results inflates false wins.
+Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note.
 
-[D1_4_draft_pre_registered.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_draft_pre_registered.ipynb)
+[D1_4_small_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
 
-- [ ] Read the plan template and the required fields (3 min)
-- [ ] Fill the plan for C against D (8 min)
-- [ ] Validate it: missing or vague fields (4 min)
-- [ ] Simulate four metrics chosen after the fact (7 min)
-- [ ] Commit the plan to a file with its date (3 min)
-- [ ] ✱ Stretch: Add a second, secondary comparison and decide how it is adjusted
+- [ ] Wald and Wilson as functions (5 min)
+- [ ] Coverage by simulation, on a grid (7 min)
+- [ ] Read the grid: where Wald fails (3 min)
+- [ ] Exact and Beta intervals for the safety set (6 min)
+- [ ] The safety line for the release note (4 min)
+- [ ] ✱ Stretch: Compute the exact coverage by summing the binomial and compare it with the simulation
 
 #### [day1#wrap-up] Three things to keep
 
@@ -450,10 +504,10 @@ Draft a pre-registered plan comparing configurations C and D, validate it agains
 
 - **A score is an estimate.** Report it with its interval, n, samples and temperature.
 - **Count documents, not questions.** D's 600 questions are worth about 249 independent ones.
-- **Plan first.** Metric, analysis, minimum effect and decision rule, committed before the results.
+- **Few items: not Wald.** Wilson or Jeffreys; Clopper-Pearson for safety. Forty of forty is a bound, not "never".
 
 #### [day1#next] Day 2: Comparing systems
 
 *Next*
 
-Bring your plan for C against D. Tomorrow you test it with a paired analysis and size the next evaluation within the platform engineer's budget.
+Tomorrow you compare C and D with a paired analysis. Then you size the next evaluation within budget and correct for the grader's errors.

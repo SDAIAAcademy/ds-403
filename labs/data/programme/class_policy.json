@@ -1,0 +1,71 @@
+{
+ "_about": "Which evidence a change of each class can make stale. A gate is evidence the class triggers and the tier requires before release, plus the class's own checks, which apply at every tier.",
+ "triggers": {
+  "prompt": [
+   "regression",
+   "subgroup",
+   "adversarial"
+  ],
+  "model": [
+   "capability",
+   "regression",
+   "adversarial",
+   "subgroup",
+   "human_review"
+  ],
+  "retrieval": [
+   "capability",
+   "regression",
+   "subgroup",
+   "adversarial"
+  ],
+  "tool": [
+   "regression",
+   "adversarial",
+   "human_review"
+  ],
+  "provider": [
+   "regression"
+  ]
+ },
+ "own_checks": {
+  "prompt": [],
+  "model": [
+   "cost and latency against the advisory ceilings"
+  ],
+  "retrieval": [
+   "source freshness: every indexed document is the current edition"
+  ],
+  "tool": [
+   "permission review: what the tool can change, and where"
+  ],
+  "provider": [
+   "data protection review of where data is processed and stored",
+   "latency from the new region"
+  ]
+ },
+ "signers": {
+  "1": [
+   "system owner",
+   "head of the evaluation office",
+   "chief risk officer"
+  ],
+  "2": [
+   "system owner",
+   "head of the evaluation office"
+  ],
+  "3": [
+   "system owner"
+  ]
+ },
+ "extra_signers": {
+  "provider": [
+   "data protection officer"
+  ]
+ },
+ "exception_max_days": {
+  "1": 14,
+  "2": 30,
+  "3": 60
+ }
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "S01",
+  "name": "Question assistant",
+  "description": "Answers applicants' questions on permits, fees, setbacks and inspections, in Arabic and English. Answers go to the applicant without review. About 120,000 questions a month. A retrieval pilot gave wrong Arabic fee answers in 2025 and was rolled back. No tool writes to applications.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 120000
+ },
+ {
+  "id": "S02",
+  "name": "Application triage",
+  "description": "Routes every permit application and public report to one of six desks; a report of structural danger goes to the inspection desk. Nobody checks a route before it takes effect. About 18,000 a month. A misrouted danger report can wait five days in the wrong queue. Imminent collapse is reported to the emergency services, not through this route.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 18000
+ },
+ {
+  "id": "S03",
+  "name": "Inspection priority",
+  "description": "Scores every active construction site and puts the riskiest at the top of the week's inspection list. An inspection planner confirms the list each week and can add sites. About 30,000 sites scored a month.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 30000
+ },
+ {
+  "id": "S04",
+  "name": "Coding agent",
+  "description": "Opens pull requests on 12 internal repositories, including the permit-fee service. A developer reviews every pull request before merge. Tools: repository read, test run, branch write. 18 developers use it.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 18
+ },
+ {
+  "id": "S05",
+  "name": "Inspection report drafter",
+  "description": "Drafts inspection reports in Arabic and English from inspectors' notes and photos, quoting the building-code clauses it retrieves. The inspector edits and signs every report. About 2,500 reports a month.",
+  "autonomy": "suggests",
+  "reach_per_month": 2500
+ },
+ {
+  "id": "S06",
+  "name": "Meeting summariser",
+  "description": "Summarises internal meetings for attendees. No applicant data; recordings are deleted after a week.",
+  "autonomy": "suggests",
+  "reach_per_month": 700
+ },
+ {
+  "id": "S07",
+  "name": "Accessibility exemption checker",
+  "description": "Reads the medical reports applicants upload to request an accessibility exemption or a home adaptation permit, and recommends a decision. A case officer approves each recommendation, but approves 92% of them within a minute. Health data. Two similar tools in the sector drew complaints last year.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 900
+ },
+ {
+  "id": "S08",
+  "name": "Structural calculation checker",
+  "description": "Checks the structural calculations submitted for buildings of up to two floors and issues the structural approval when every check passes; no engineer reviews an approval. About 1,400 approvals a month. A wrong approval can lead to an unsafe building.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 1400
+ },
+ {
+  "id": "S09",
+  "name": "Supplier invoice reader",
+  "description": "Extracts fields from supplier invoices into the finance system; finance staff post every invoice by hand. About 3,000 invoices a month.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 3000
+ },
+ {
+  "id": "S10",
+  "name": "Call transcription",
+  "description": "Transcribes applicants' calls for quality review; supervisors search the transcripts. Arabic dialect errors were behind three wrong quality findings last year, and the external vendor changes the model without notice. About 40,000 calls a month.",
+  "autonomy": "suggests",
+  "reach_per_month": 40000
+ },
+ {
+  "id": "S11",
+  "name": "Inspector route planner",
+  "description": "Orders each day's site visits for 140 inspectors; dispatchers can reorder.",
+  "autonomy": "acts_with_review",
+  "reach_per_month": 140
+ },
+ {
+  "id": "S12",
+  "name": "CV screener",
+  "description": "Ranks applicants for inspector roles; recruiters read the top 30 and decide. Personal data; employment decisions.",
+  "autonomy": "suggests",
+  "reach_per_month": 400
+ }
+]

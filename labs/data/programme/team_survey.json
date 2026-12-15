@@ -1,0 +1,66 @@
+[
+ {
+  "team": "Digital Services",
+  "respondent": "Director of digital services",
+  "systems": [
+   {
+    "name": "the question assistant",
+    "what": "answers applicants' questions on permits, fees, setbacks and inspections",
+    "users": "applicants",
+    "reach_per_month": 120000,
+    "languages": [
+     "ar",
+     "en"
+    ],
+    "owner": "Director of digital services",
+    "note": "a quality dashboard was built at launch; nobody is assigned to read it"
+   }
+  ]
+ },
+ {
+  "team": "Applications Operations",
+  "respondent": "Applications operations lead",
+  "systems": [
+   {
+    "name": "the triage classifier",
+    "what": "routes every permit application and public report to one of six desks; a report of structural danger goes to the inspection desk",
+    "users": "applications desks; applicants indirectly",
+    "reach_per_month": 18000,
+    "languages": [
+     "ar",
+     "en"
+    ],
+    "owner": "Applications operations lead"
+   }
+  ]
+ },
+ {
+  "team": "Inspections Analytics",
+  "respondent": "Inspections analytics lead",
+  "systems": [
+   {
+    "name": "the inspection-priority model",
+    "what": "scores active construction sites; the riskiest top the week's inspection list",
+    "users": "inspection planners, inspectors; site owners indirectly",
+    "reach_per_month": 30000,
+    "languages": [],
+    "owner": "Inspections analytics lead (since 2026-07; the previous owner left)"
+   }
+  ]
+ },
+ {
+  "team": "Platform",
+  "respondent": "Platform engineer",
+  "systems": [
+   {
+    "name": "the coding agent",
+    "what": "opens pull requests on 12 internal repositories, including the permit-fee service",
+    "users": "18 developers",
+    "reach_per_month": 18,
+    "languages": [],
+    "owner": "Platform engineer",
+    "note": "runs on the developer tools API subscription; not in the IT asset list"
+   }
+  ]
+ }
+]

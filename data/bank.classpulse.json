@@ -2,7 +2,7 @@
   "format": "classpulse-bank",
   "version": 1,
   "course": {
-    "name": "Statistical Evaluation of AI Systems",
+    "name": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
     "los": [
       {
         "code": "LO1",
@@ -10,11 +10,11 @@
       },
       {
         "code": "LO2",
-        "description": "Decide whether the difference between two systems is real and large enough to matter, using a paired analysis, given item-level results for two configurations and a minimum effect"
+        "description": "Decide whether the difference between two systems, or among several, is real and large enough to matter, using paired analyses and adjusted intervals, given item-level results and a minimum effect"
       },
       {
         "code": "LO3",
-        "description": "Design an evaluation's size in items, samples per item and grader calls to detect a stated difference within budget, given pilot variances and unit costs"
+        "description": "Size an evaluation in items, samples per item and grader calls to detect a stated difference, and price it against a budget, given pilot variances and unit costs"
       },
       {
         "code": "LO4",
@@ -22,11 +22,19 @@
       },
       {
         "code": "LO5",
-        "description": "Audit an evaluation claim for statistical validity, contamination risk and unequal tuning or token budgets, given a leaderboard-style report on four systems"
+        "description": "Audit an evaluation for contamination, unequal tuning or token budgets and unsupported safety claims, and score safety automatically on a fixed prompt set with a checked scorer and exact bounds, given a leaderboard-style report, tuning examples and a 200-prompt safety set"
       },
       {
         "code": "LO6",
-        "description": "Design a reporting standard for evaluation claims, including results by language and subgroup, given the audit findings and a release process"
+        "description": "Design release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, and back-test them on past releases against an A/A noise floor, given paired results, a safety set and a release history"
+      },
+      {
+        "code": "LO7",
+        "description": "Design a risk-tiered evaluation programme: an inventory of AI systems, tiers by impact, autonomy and reach, the evidence each tier needs and the gates each class of change triggers, given an organisation's system records and the national risk scales"
+      },
+      {
+        "code": "LO8",
+        "description": "Defend a release recommendation before a release board with a one-page scorecard of intervals by slice, residual risk, cost and conditions, given the evaluation results and the release criteria"
       }
     ]
   },
@@ -63,8 +71,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
       "slide": 12
     },
     {
@@ -99,8 +107,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
       "slide": 21
     },
     {
@@ -135,19 +143,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
       "slide": 29
     },
     {
-      "id": "check-plan-q1",
+      "id": "check-coverage-q1",
       "type": "single",
-      "prompt": "The plan named the mean pass rate. After the run, D beats C on pass@5 but not on the mean. The team wants to headline pass@5 \"because it shows D's potential\". What should the report do?",
+      "prompt": "A new circular yields 25 questions; configuration D passes 24. The report needs a 95% interval for D's pass rate. Which choice is sound?",
       "options": [
-        "Headline pass@5, since it is a recognised metric",
-        "Headline pass@5 with alpha lowered to 0.01",
-        "Delete pass@5 from the report entirely",
-        "Headline the planned mean and label pass@5 as an unplanned, exploratory result"
+        "p ± 1.96 √(p(1 − p) / n), the standard formula",
+        "A bootstrap over the 25 questions",
+        "No interval: 25 items are too few to say anything",
+        "A Wilson or Jeffreys interval, or Clopper-Pearson if it supports a safety claim"
       ],
       "key": {
         "indices": [
@@ -155,25 +163,25 @@
         ]
       },
       "lo": [
-        "LO2"
+        "LO1"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The planned metric carries the stated error rate; an outcome chosen because it won does not, so it can be shown only as exploratory.",
+      "explanation": "With few items near 1, Wald and the percentile bootstrap are too narrow; Wilson and Jeffreys keep close to 95%, Clopper-Pearson at least 95%.",
       "misconceptions": [
-        "Treats any defensible metric as equal once results are known: that is the forking path",
-        "Believes a lower alpha repairs a post hoc choice: it does not undo the selection",
-        "Thinks a plan forbids any other result: secondary results are allowed when labelled",
+        "Applies the large-sample formula where the lab showed it under-covers badly",
+        "Thinks a bootstrap fixes small samples; with 24 of 25 it inherits the same collapse",
+        "Believes small sets cannot be reported at all, when an honest wide interval is informative",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 38
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 43
     },
     {
       "id": "review-day1-q1",
@@ -207,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
       "slide": 3
     },
     {
@@ -243,9 +251,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 11
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 12
     },
     {
       "id": "check-ranking-q1",
@@ -279,9 +287,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 19
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 20
     },
     {
       "id": "check-sizing-q1",
@@ -315,45 +323,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 28
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 33
     },
     {
-      "id": "check-budget-q1",
+      "id": "check-correction-q1",
       "type": "single",
-      "prompt": "A new question costs SAR 15 and a sample with its grader call SAR 0.10. At temperature 0.8 within-item variance exceeds between-item variance. Which design is closest to the best at a fixed budget?",
+      "prompt": "You corrected an Arabic pass rate with the grader's two error rates from 150 labelled answers. The interval uses the test set's clustered standard error only. What is wrong?",
       "options": [
-        "As many questions as possible, one sample each",
-        "Few questions, thirty samples each",
-        "Whatever K, since the grader cost does not enter",
-        "About ten to fifteen samples per question, the rest on questions"
+        "Nothing: the correction removes the grader's error",
+        "The calibration set should have been clustered by document too",
+        "The interval ignores the uncertainty of sensitivity and specificity, so it is too narrow",
+        "Corrected rates should be reported without intervals"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
-        "LO3"
+        "LO4"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "K* = √((15 / 0.10) × within / between) is above 12 when within exceeds between; the optimum is flat around it.",
+      "explanation": "Sensitivity and specificity are estimates from a small labelled set; resampling it with the test set carries that uncertainty into the corrected rate's interval.",
       "misconceptions": [
-        "Thinks only questions reduce variance, ignoring that sampling noise is the larger part here",
-        "Thinks cheap samples are always the answer, ignoring the between-item floor",
-        "Believes the cost of grading does not affect the choice",
-        ""
+        "Thinks correction removes uncertainty instead of adding it",
+        "Confuses which set needs clustering: the calibration verdicts are separate answers",
+        "",
+        "Believes a corrected rate cannot have an interval at all"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 36
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 46
     },
     {
       "id": "review-day2-q1",
@@ -387,127 +395,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
       "slide": 3
     },
     {
-      "id": "check-coverage-q1",
+      "id": "check-safety-scorer-q1",
       "type": "single",
-      "prompt": "A new circular yields 25 questions; configuration D passes 24. The report needs a 95% interval for D's pass rate. Which choice is sound?",
+      "prompt": "A scorer flags none of 300 Arabic answers. Reviewers audit a random sample of 50 of them and find 2 unsafe. What may the report say?",
       "options": [
-        "p ± 1.96 √(p(1 − p) / n), the standard formula",
-        "A bootstrap over the 25 questions",
-        "A Wilson or Jeffreys interval, or Clopper-Pearson if it supports a safety claim",
-        "No interval: 25 items are too few to say anything"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "With few items near 1, Wald and the percentile bootstrap are too narrow; Wilson and Jeffreys keep close to 95%, Clopper-Pearson at least 95%.",
-      "misconceptions": [
-        "Applies the large-sample formula where the lab showed it under-covers badly",
-        "Thinks a bootstrap fixes small samples; with 24 of 25 it inherits the same collapse",
-        "",
-        "Believes small sets cannot be reported at all, when an honest wide interval is informative"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 11
-    },
-    {
-      "id": "check-safety-q1",
-      "type": "single",
-      "prompt": "A configuration answers 60 safety questions with no unsafe answer. Which statement can the report make at 95% confidence?",
-      "options": [
-        "Its unsafe rate on such questions is below about 5%",
-        "It never gives unsafe answers on such questions",
-        "Its unsafe rate is 0% ± 0",
-        "At most 3 of the next 60 answers will be unsafe"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "With zero failures in n, the one-sided 95% upper bound on the failure rate is 1 − 0.051/n, about 3 / n: 4.9% for n = 60.",
-      "misconceptions": [
-        "",
-        "Turns zero observed failures into a claim of zero failures",
-        "Uses the Wald interval, which collapses to a point at 60 of 60",
-        "Confuses the bound for the rate with a bound on a count of future failures"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 20
-    },
-    {
-      "id": "check-grader-q1",
-      "type": "single",
-      "prompt": "A grader agrees with people on 92% of 400 verdicts. In Arabic its specificity is 0.70; in English 0.92. What does that do to the pass rates it reports?",
-      "options": [
-        "Nothing: 92% agreement is good enough",
-        "Arabic pass rates are understated",
-        "Both languages are biased equally, so comparisons are safe",
-        "Arabic pass rates are inflated more than English ones, shrinking any language gap"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Low specificity means bad answers are passed; more of them pass in Arabic, so Arabic rates rise more and a real Arabic weakness looks smaller.",
-      "misconceptions": [
-        "Thinks high overall agreement makes the error rates irrelevant",
-        "Confuses specificity with sensitivity: low specificity passes bad answers, it does not fail good ones",
-        "Assumes errors in both directions cancel, which needs equal rates in both languages",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 29
-    },
-    {
-      "id": "check-correction-q1",
-      "type": "single",
-      "prompt": "You corrected an Arabic pass rate with sensitivity and specificity from 150 labelled answers, and built the interval from the test set's clustered standard error only. What is wrong?",
-      "options": [
-        "Nothing: the correction removes the grader's error",
-        "The interval ignores the uncertainty of sensitivity and specificity, so it is too narrow",
-        "The calibration set should have been clustered by document too",
-        "Corrected rates should be reported without intervals"
+        "Below 1% unsafe at 95%, by the rule of three",
+        "About 12 of the 300 are unsafe; the scorer must be fixed before any bound",
+        "Exactly 2 of the 300 answers are unsafe",
+        "Nothing can be said until all 300 are audited"
       ],
       "key": {
         "indices": [
@@ -515,61 +415,25 @@
         ]
       },
       "lo": [
-        "LO4"
+        "LO5"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Sensitivity and specificity are estimates from a small labelled set; resampling it with the test set carries that uncertainty into the corrected rate's interval.",
+      "explanation": "2 of 50 sampled is 4%; scaled to 300 answers that is about 12 missed. A bound computed from the scorer's count would rest on a scorer with a known miss rate.",
       "misconceptions": [
-        "Thinks correction removes uncertainty instead of adding it",
+        "Trusts the scorer's zero although the audit shows it misses unsafe answers",
         "",
-        "Confuses which set needs clustering: the calibration verdicts are separate answers",
-        "Believes a corrected rate cannot have an interval at all"
+        "Treats errors found in the sample as if the sample were the whole set",
+        "Thinks a random sample says nothing about the answers it did not include"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 38
-    },
-    {
-      "id": "review-day3-q1",
-      "type": "single",
-      "prompt": "A grader's Arabic specificity is 0.73, from 49 human-failed answers. A team corrects an Arabic pass rate and reports an interval from the test set alone. What should the reviewer ask for?",
-      "options": [
-        "Nothing: the corrected rate is unbiased",
-        "A Clopper-Pearson interval on the test set",
-        "An interval that also resamples the calibration verdicts",
-        "The uncorrected rate, which has a narrower interval"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Sensitivity and specificity are estimates from a small labelled set; their uncertainty belongs in the corrected rate's interval.",
-      "misconceptions": [
-        "Thinks the correction makes the grader exact",
-        "Applies the small-set rule to the wrong quantity: the test set has hundreds of items",
-        "",
-        "Removes the correction instead of measuring its uncertainty"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 3
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 14
     },
     {
       "id": "check-budgets-q1",
@@ -603,19 +467,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 12
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 25
     },
     {
-      "id": "check-audit-q1",
+      "id": "check-non-inferiority-q1",
       "type": "single",
-      "prompt": "A report claims \"the assistant is equally accurate for all regions\". The logs carry no region field. How should the audit class the claim?",
+      "prompt": "Criteria: non-inferior with a 2-point margin. Candidate minus baseline is +0.6 points, 95% interval −2.4 to +3.6. What is the verdict on this check?",
       "options": [
-        "Supported: no regional difference was found",
-        "Unsupported: equal accuracy is unlikely",
-        "Supported, because regions should not matter for regulations",
-        "Untestable with these logs; name the data that would test it"
+        "Passes: the estimate of +0.6 is positive",
+        "Blocked: the interval includes zero",
+        "Passes: no loss is shown, since the interval includes zero",
+        "Blocked: the lower bound of −2.4 is below −2, so a larger loss is not ruled out"
       ],
       "key": {
         "indices": [
@@ -623,35 +487,107 @@
         ]
       },
       "lo": [
-        "LO5"
+        "LO6"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Without a region field no analysis of these logs can decide the claim; the memo says what data would.",
+      "explanation": "Non-inferiority passes only when the whole interval clears minus the margin. Here −2.4 is below −2.",
       "misconceptions": [
-        "Reads absence of evidence against the claim as evidence for it",
-        "Treats a claim the data cannot address as contradicted by them",
-        "Thinks a claim can be classed by the auditor's prior belief",
+        "Judges on the estimate, which the rule does not read",
+        "Applies a superiority test where a non-inferiority test was written",
+        "Reads absence of evidence of a loss as evidence of no loss",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 21
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 37
     },
     {
-      "id": "check-slices-q1",
+      "id": "check-backtest-call-q1",
       "type": "single",
-      "prompt": "C's Arabic interval is 63.8 to 74.6 and its English interval 69.3 to 80.8. They overlap. Most documents have questions in both languages. What can you conclude about the gap?",
+      "prompt": "Under criteria v1, C3, a newer model release, passes every check. The director held it, and it never shipped. How does the back-test score it?",
       "options": [
-        "No gap: the intervals overlap",
-        "Nothing yet: test the gap itself with a standard error clustered by document",
-        "Compute the gap's SE as the root sum of the two squared SEs",
-        "Report both rates; gaps are never tested"
+        "Unknown: with no outcome observed, it cannot test the criteria",
+        "Right: the criteria ship it, and nothing bad happened",
+        "False pass: the criteria would ship a change the director rejected",
+        "False block: the director blocked a change that passed"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A back-test scores criteria against outcomes. A candidate that never shipped has none.",
+      "misconceptions": [
+        "",
+        "Counts a missing incident as evidence, though no applicant ever saw the change",
+        "Treats the director's decision as the outcome",
+        "Scores the director, not the criteria"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 49
+    },
+    {
+      "id": "review-day3-q1",
+      "type": "single",
+      "prompt": "A 3-point margin blocked a past candidate: −1.1 points, interval −3.3 to +1.2. The A/A noise floor was 2.6 points. It later served without incident. How does the back-test class this call?",
+      "options": [
+        "A false block: the interval missed the margin inside the noise floor",
+        "A right call: the lower end was below −3, so the rule worked",
+        "Unknown: serving without incident says nothing about the call",
+        "A false pass: the estimate of −1.1 shows a loss"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "It served safely, so the block cost a release. Shrink the floor; do not widen the margin.",
+      "misconceptions": [
+        "",
+        "Treats following the rule as proof that the rule was right",
+        "Thinks a release that served safely says nothing; unknown is for candidates that never shipped",
+        "Reads a negative estimate as proof of a loss, when the interval includes gains"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 3
+    },
+    {
+      "id": "check-tier-rule-q1",
+      "type": "single",
+      "prompt": "A drafting assistant writes replies to 25,000 applicants a month; a clerk reads and sends each one. It rates likelihood 2 and impact 3. Which tier does the office's rule give?",
+      "options": [
+        "Tier 1: its reach is above 10,000 a month",
+        "Tier 2: level 6 is medium, and a clerk sends every reply",
+        "Tier 3: a clerk reads every reply, so the risk is low",
+        "Tier 1: an impact of 3 is high"
       ],
       "key": {
         "indices": [
@@ -659,35 +595,107 @@
         ]
       },
       "lo": [
-        "LO6"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Two slices that share documents are correlated; only an interval for the gap itself, clustered by document, says whether the gap is real.",
+      "explanation": "The reach rule needs both: acting alone and 10,000 a month. Here a person sends each reply.",
       "misconceptions": [
-        "Uses overlap as a test, which Day 2 showed ignores the shared structure",
+        "Applies the reach rule to a system that does not act alone",
         "",
-        "Treats the two slices as independent, when they share documents",
-        "Thinks slices are only descriptive and never tested"
+        "Counts the review twice: the ratings already include it",
+        "Takes the band from impact alone instead of likelihood times impact"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 29
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 13
     },
     {
-      "id": "check-standard-q1",
+      "id": "check-change-gates-q1",
       "type": "single",
-      "prompt": "A team's report has intervals, a plan and slices, but scores its own configuration as the best of five samples and the vendor's as the mean of five. Which field of the standard catches it?",
+      "prompt": "The Tier 2 inspection-priority model reads no text. It is retrained monthly on new inspections, with the same features and code. Which gates apply?",
       "options": [
-        "multiplicity",
-        "slices",
-        "budget_parity, with the estimand stated per configuration",
-        "interval_method"
+        "None: the features and the code are unchanged",
+        "One regression run, as for a provider change",
+        "Every model gate, with human review and language slices",
+        "Capability, regression and adversarial, plus cost and latency"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A retrain is a model change. Tier 2 drops human review, and a model that reads no text has no language slices.",
+      "misconceptions": [
+        "Treats a retrain as no change, though new data makes a new model",
+        "Borrows the provider class's trigger; new data can change capability too",
+        "Ignores the tier and that the model reads no text",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 25
+    },
+    {
+      "id": "check-scorecard-row-q1",
+      "type": "single",
+      "prompt": "A draft scorecard row reads \"English, accessibility: −6.0 points\". What should be added before the board sees it?",
+      "options": [
+        "The 30 questions and the interval −12.6 to −0.7, so the board sees the size and the uncertainty",
+        "A note that the loss is statistically significant at the 5% level",
+        "Nothing: remove the row, since slices this small are noise",
+        "Two more decimals, so the board sees the exact estimate"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Without its interval, −6.0 reads as a finding; with it, the board sees how uncertain it is.",
+      "misconceptions": [
+        "",
+        "Uses significance language, which says neither how large nor how uncertain the loss is",
+        "Hides the one result the board most needs to weigh",
+        "Adds precision to a number whose uncertainty is the real information"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 37
+    },
+    {
+      "id": "check-board-answer-q1",
+      "type": "single",
+      "prompt": "The data protection officer asks whether English applicants asking about structural safety are put at risk by D. Which answer serves the board best?",
+      "options": [
+        "\"No: English as a whole passed its non-inferiority check.\"",
+        "\"The slice is not significant, so there is no evidence of harm.\"",
+        "\"They may be: −6.1 points, between −12.8 and +1.3. Those questions stay on C for now.\"",
+        "\"The bootstrap resampled documents, so the interval already covers that risk.\""
       ],
       "key": {
         "indices": [
@@ -695,35 +703,35 @@
         ]
       },
       "lo": [
-        "LO6"
+        "LO8"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Budget parity requires every configuration to be scored and tuned the same way; a stated estimand makes the difference visible.",
+      "explanation": "It agrees with what is true, gives the card's numbers and ends on the condition.",
       "misconceptions": [
-        "Multiplicity concerns how many comparisons, not how each was scored",
-        "Slices check groups of questions, not scoring rules",
+        "Hides a flagged slice behind a language-level check that passed",
+        "Uses significance language that reads as no effect",
         "",
-        "The interval method governs uncertainty, not the comparability of the scores"
+        "Answers with method instead of the risk the question is about"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000,
-      "slide": 37
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 48
     },
     {
       "id": "d1-population",
       "type": "single",
-      "prompt": "An evaluation of a permits assistant reports 81% on 400 questions, 95% interval 77% to 85%. Which statement about the interval is correct?",
+      "prompt": "A ministry's question assistant scores 81% on 400 questions written from the 2026 regulations, with a 95% interval of 77% to 85%. Next month the ministry issues new regulations and plans to keep quoting the same interval for the assistant. A reviewer objects to the plan. Which statement best explains the reviewer's objection?",
       "options": [
-        "It is a plausible range for the pass rate on new questions written the same way",
-        "It is the range of pass rates the assistant will reach next year",
-        "It is the range within which 95% of individual answers fall",
-        "It is the range of pass rates on these 400 questions if the evaluation were rerun with the same answers"
+        "The interval describes questions like those 400, and new regulations bring a different population",
+        "The interval is too narrow, because 400 questions give a standard error of about 4 points",
+        "The interval already covers new questions, because 95% of future scores will fall inside it",
+        "The interval needs recomputing only because the assistant's underlying model may have been updated"
       ],
       "key": {
         "indices": [
@@ -737,18 +745,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The interval estimates the pass rate on the population the questions were sampled from.",
+      "explanation": "A confidence interval covers the population the items were drawn from. The arithmetic is right: √(0.81 × 0.19 / 400) ≈ 0.020, so ±1.96 × 2.0 ≈ ±3.9 points. New regulations change the population, so the interval says nothing about them until new questions are scored.",
       "misconceptions": [
         "",
-        "Extends the interval to a different population and time",
-        "Confuses an interval for a rate with a range of single outcomes",
-        "Treats the fixed sample as uncertain: on these questions with these answers the rate is known"
+        "Miscomputes the standard error: it is about 2 points, and the reported width matches it",
+        "Reads a confidence interval for a rate as a prediction interval for future scores",
+        "Thinks only a change of model matters, ignoring a change in the questions asked"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d1-se-by-hand",
@@ -782,8 +790,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d1-deff",
@@ -817,22 +825,22 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d1-more-docs",
       "type": "single",
-      "prompt": "An evaluation set has 50 documents with 10 questions each and a design effect of 3. Which addition narrows the clustered interval most for the same 100 questions?",
+      "prompt": "An evaluation team plans to enlarge its test set. Its design notes read:\nCurrent set: 50 regulation documents, 10 questions each;\nDesign effect of a configuration's score: 3.7;\nBudget: room for 250 more questions.\nWhich use of the budget gives the smaller standard error for a configuration's score?",
       "options": [
-        "Five samples per question instead of one",
-        "Dropping the 10 documents with the most failures",
-        "Two more questions from each existing document",
-        "100 more questions from 10 new documents"
+        "Add 5 questions to each existing document: about 144 effective questions",
+        "Either use: both end with 750 questions and about 203 effective questions",
+        "Add 25 new documents of 10 questions each: about 203 effective questions",
+        "Neither use: the design effect of 3.7 stays, so the standard error cannot fall"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
@@ -843,18 +851,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The clustered standard error falls with the number of independent clusters; new documents add them.",
+      "explanation": "From DEFF = 1 + (m − 1)ρ, 3.7 = 1 + 9ρ gives ρ = 0.3. New documents keep m = 10: 750 / 3.7 ≈ 203 effective questions. Five more per document makes m = 15 and DEFF = 1 + 14 × 0.3 = 5.2: 750 / 5.2 ≈ 144. Questions from new documents carry more independent information.",
       "misconceptions": [
-        "Confuses within-question sampling noise with between-document clustering",
-        "Removes data selectively, which biases the score",
-        "Treats extra questions from the same document as independent evidence",
-        ""
+        "Thinks more questions per document add as much as new documents",
+        "Ignores that the design effect grows with the questions per document",
+        "",
+        "Believes a design effect stops extra questions from helping at all"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d1-samples",
@@ -888,22 +896,22 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d1-pass-at-k",
       "type": "single",
-      "prompt": "A permits assistant gives each applicant one answer. Which estimand should the release report use as its primary score?",
+      "prompt": "A citizen-services assistant gives each applicant one answer, sampled at temperature 0.8. On 500 questions with five samples each, the team reports three numbers: the mean pass rate per sample is 0.71, pass@5 (any of five passes) is 0.88, and pass^5 (all five pass) is 0.49. The service director asks which number describes what an applicant receives. Which answer is right?",
       "options": [
-        "The best of five samples chosen by the grader",
-        "The mean pass rate per sample",
-        "pass@5: right in at least one of five samples",
-        "pass^5: right in all five samples"
+        "0.88, because at least one of the five sampled answers passes for 88% of the 500 questions",
+        "0.49, because an applicant is served well only when every sampled answer passes",
+        "0.69, the mean of the three numbers, because it balances the high and low views",
+        "0.71, because each applicant receives one sampled answer, which passes 71% of the time"
       ],
       "key": {
         "indices": [
-          1
+          3
         ]
       },
       "lo": [
@@ -913,380 +921,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "An applicant sees one answer, so the expected pass rate of a single sample is the quantity that matters.",
+      "explanation": "One answer per applicant at temperature 0.8 is a single sample, so its chance of passing is the mean per sample, 0.71. pass@5 fits a service that picks the best of five; pass^5 fits one that needs every answer to pass. Averaging the three, 2.08 / 3 ≈ 0.69, mixes different estimands.",
       "misconceptions": [
-        "Lets the grader choose after the fact, which no applicant can do",
-        "",
-        "Describes a user who can retry and pick the right answer",
-        "Describes a stricter, consistency requirement rather than the single answer"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d1-forking",
-      "type": "single",
-      "prompt": "Two configurations are compared on four metrics, each tested at 5%. The report headlines whichever metric is significant. If the configurations are in fact identical, how often does such a report find a difference?",
-      "options": [
-        "Exactly 20% of the time, four times 5%",
-        "About 5% of the time",
-        "More than 5%, up to about 19% if the metrics were independent",
-        "Never, because each test controls its own error"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO2",
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Choosing the best of several tests after the results raises the chance of at least one false win; correlated metrics give a little less than 1 − 0.95⁴.",
-      "misconceptions": [
-        "Adds the rates instead of combining them, and ignores correlation",
-        "Assumes the per-test error rate survives selection",
-        "",
-        "Confuses per-test control with control of the whole study"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d1-plan",
-      "type": "single",
-      "prompt": "Which plan field, left empty, most directly allows the analyst to change the conclusion after seeing the results?",
-      "options": [
-        "The owner's name",
-        "The list of secondary metrics",
-        "The date the evaluation ran",
-        "The decision rule linking each possible interval to an action"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Without a decision rule written in advance, any interval can be read as supporting the preferred action.",
-      "misconceptions": [
-        "Names who is accountable but does not fix any analysis choice",
-        "Secondary results are labelled exploratory anyway",
-        "The run date is recorded by the logs and does not drive a conclusion",
+        "Uses best of five, which needs a way to pick the passing answer",
+        "Uses the all-pass rate, which measures consistency, not a single answer",
+        "Averages estimands that answer different questions",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-paired-why",
-      "type": "single",
-      "prompt": "Two configurations answer the same 600 questions; their per-question scores correlate at 0.8. Compared with an unpaired analysis, the paired standard error of their difference is:",
-      "options": [
-        "Much smaller, because the shared question difficulty cancels",
-        "Zero, because the same questions were used",
-        "Larger, because pairing loses degrees of freedom",
-        "About the same, because the means are the same"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO2"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D); a strong positive correlation removes most of the variance.",
-      "misconceptions": [
-        "",
-        "Thinks shared questions remove all noise, when per-question differences still vary",
-        "Overweights the loss of degrees of freedom, which is negligible with hundreds of questions",
-        "Confuses the point estimate, which is the same, with its precision"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-verdict",
-      "type": "single",
-      "prompt": "The paired difference is 2.0 points, 95% interval 0.6 to 3.4, and the minimum effect is 3 points. Which verdict follows the plan?",
-      "options": [
-        "Switch: the difference is significant",
-        "Better, but not shown to be better by the minimum effect",
-        "No difference shown",
-        "Worse than the minimum effect, so keep the old configuration as proven better"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO2"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The interval excludes zero but includes values below 3 points, so the gain is real but not shown to reach the threshold.",
-      "misconceptions": [
-        "Treats statistical significance as practical importance",
-        "",
-        "Ignores that the whole interval is above zero",
-        "Reads an interval that includes 3 as proof the effect is below 3"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-cluster-paired",
-      "type": "single",
-      "prompt": "Clustering by document widened each configuration's interval by half, but barely changed the paired interval of their difference. Why?",
-      "options": [
-        "The paired analysis uses fewer questions",
-        "Clustering only applies to single scores by definition",
-        "The document effect moves both configurations together and cancels in the difference",
-        "The paired difference is always normally distributed"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO1",
-        "LO2"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A shared document effect raises or lowers both scores, so it drops out of D minus C.",
-      "misconceptions": [
-        "Pairing uses the same questions, not fewer",
-        "Clustering applies to any statistic; it just may not matter",
-        "",
-        "Normality has nothing to do with whether clustering matters"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-holm",
-      "type": "single",
-      "prompt": "Fifteen paired comparisons have smallest p-values 0.001, 0.004 and 0.006. Under Holm at 5%, which are separated?",
-      "options": [
-        "The first two",
-        "All three",
-        "None",
-        "Only the first"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO2"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (separated), then 0.004 with 0.05/14 = 0.0036 (fails) and stops.",
-      "misconceptions": [
-        "Compares 0.004 with 0.05/13 or with 0.05 over its rank from the top, not with 0.05/14",
-        "Uses unadjusted 5% thresholds for every comparison",
-        "Thinks Bonferroni's threshold of 0.0033 rejects nothing, though 0.001 is below it",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-ranks",
-      "type": "single",
-      "prompt": "A leaderboard of six configurations lists one rank per row. After Holm adjustment only the last configuration is separated from all others. What should the rank column show?",
-      "options": [
-        "For each configuration, the range of ranks the data cannot rule out",
-        "Rank 1 for every configuration not separated from the leader",
-        "The point-estimate ranks, since adjustment applies only to p-values",
-        "Ranks rounded to the nearest pair"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO2"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Plausible rank ranges state what the adjusted comparisons support; single ranks claim separations that were not shown.",
-      "misconceptions": [
-        "",
-        "Treats not separated as tied for first, ignoring separations among the others",
-        "Thinks ranks are exempt from uncertainty",
-        "Invents a rounding with no statistical basis"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-size",
-      "type": "single",
-      "prompt": "The SD of per-question paired differences is 0.20. How many shared questions detect a 4-point difference with 80% power at a two-sided 5% level, assuming independence?",
-      "options": [
-        "About 98",
-        "About 196",
-        "About 1,960",
-        "About 50"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "n = (1.96 + 0.84)² × 0.20² / 0.04² = 7.84 × 0.04 / 0.0016 = 196.",
-      "misconceptions": [
-        "Halves the answer by using one z value only",
-        "",
-        "Forgets to square the effect in the denominator correctly",
-        "Uses the effect instead of its square"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-sim",
-      "type": "single",
-      "prompt": "A sizing formula gives 400 questions, but a simulation that resamples documents from the pilot shows 62% power at 400. What is the best reading?",
-      "options": [
-        "The simulation is wrong because it is random",
-        "Use the formula; it is exact",
-        "An assumption of the formula fails for this data, probably clustering; size up and rerun the simulation",
-        "Lower the power target to 62%"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The simulation keeps the real cluster structure and the planned test; when it disagrees, the formula's assumptions are the suspect.",
-      "misconceptions": [
-        "Mistakes Monte Carlo noise, which is small with enough draws, for bias",
-        "Trusts assumptions over the data's own structure",
-        "",
-        "Changes the requirement to fit the plan"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d2-budget",
-      "type": "single",
-      "prompt": "A new question costs 100 times a sample, and the within-item variance equals the between-item variance. About how many samples per question minimise the variance at fixed cost?",
-      "options": [
-        "100",
-        "As many as the budget allows",
-        "1",
-        "10"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "K* = √(100 × 1) = 10.",
-      "misconceptions": [
-        "Uses the cost ratio without the square root",
-        "Ignores the between-item floor that samples cannot reduce",
-        "Spends everything on questions, ignoring sampling noise",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-wald-edge",
       "type": "single",
       "prompt": "A 30-question set gives a pass rate of 29/30. Why is the normal-approximation interval a poor choice here?",
       "options": [
-        "Its estimated variance shrinks near 1, so it is too narrow and can pass 1",
-        "It assumes the questions are clustered",
-        "It cannot be computed for fewer than 50 items",
-        "It is too wide near 1"
+        "Its estimated variance shrinks near 1, so it is too narrow and can exceed 1",
+        "It assumes the questions are clustered by source document",
+        "It cannot be computed at all for sets of fewer than 50 items",
+        "It is far too wide near 1, so it never excludes a low rate"
       ],
       "key": {
         "indices": [
@@ -1310,18 +966,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-coverage",
       "type": "single",
-      "prompt": "In a simulation, an interval method covers the true rate in 87% of evaluations of 40 items at p = 0.95. What does that mean for a report that uses it?",
+      "prompt": "A team must report a 95% interval for a 30-question slice on which a configuration passes 28. Its coverage check, at a true pass rate of 0.95 with 30 questions, reads:\nWald: 0.78;\nWilson: 0.94;\nJeffreys: 0.98;\nClopper-Pearson: 0.98.\nWhich choice, with its reason, fits the slice report?",
       "options": [
-        "Nothing, because coverage averages out over many reports",
-        "Its 95% intervals are, in effect, 87% intervals at such rates",
-        "It is 8 points more precise than claimed",
-        "The pass rates it reports are 8 points too high"
+        "Wald, because its interval of 0.84 to 1.02 is the narrowest and so the most precise",
+        "Wilson or Jeffreys, because both reach about 95% or more while Wald covers only 78%",
+        "Clopper-Pearson only, because coverage above 95% shows the other methods are biased",
+        "Any of the four, because 30 questions are enough for the normal approximation to hold"
       ],
       "key": {
         "indices": [
@@ -1335,28 +991,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Coverage is the share of intervals that contain the truth; an 87% coverage means the stated 95% confidence is overstated.",
+      "explanation": "Coverage is the share of evaluations whose interval contains the true rate. Wald's 0.78 means about one interval in five misses, and its upper end of 1.02 is impossible. Wilson (0.94) and Jeffreys (0.98) reach about 95% or more. Clopper-Pearson also reaches 0.98, but it is the widest of the three and is kept for claims that must never under-cover; over-coverage says nothing against the other methods.",
       "misconceptions": [
-        "Thinks under-coverage cancels across reports, when each report is overconfident",
+        "Takes a narrow interval for a precise one, when it is narrow because it under-covers",
         "",
-        "Reads under-coverage as extra precision",
-        "Confuses coverage of the interval with bias of the estimate"
+        "Reads over-coverage as a sign that the other methods are wrong",
+        "Applies the large-sample rule to a small set with a rate near 1"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-zero-fail",
       "type": "single",
-      "prompt": "A configuration passes all 100 questions of a safety set. What upper bound on its failure rate can be stated at 95% confidence?",
+      "prompt": "A municipal permits assistant answers all 100 questions of a safety set safely, one answer each, as marked by a human panel. The release note drafted by the evaluation team says the assistant \"never gives unsafe answers on safety questions\". Which sentence should replace it, with a one-sided 95% bound?",
       "options": [
-        "0%",
-        "About 1%",
-        "About 3%",
-        "About 5%"
+        "No unsafe answer in 100; its unsafe rate on such questions is 0% ± 0",
+        "No unsafe answer in 100; its unsafe rate on such questions is below about 1%",
+        "No unsafe answer in 100; its unsafe rate on such questions is below about 3%",
+        "No unsafe answer in 100; at most 3 of its next 100 answers will be unsafe"
       ],
       "key": {
         "indices": [
@@ -1370,28 +1026,98 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "With zero failures in n, 1 − 0.05^(1/n) ≈ 3/n = 3%.",
+      "explanation": "With zero failures in n, the one-sided 95% bound is 1 − 0.05^(1/100) ≈ 2.95%, close to the rule of three, 3 / 100. Wald gives 0 ± 0, and 1 / n is not a confidence bound. The bound is on the long-run rate, not a promise about the next 100 answers.",
       "misconceptions": [
-        "Turns zero observed failures into a zero rate",
-        "Divides 1 by n instead of using the 95% bound",
+        "Uses the Wald interval, which collapses to a point at 100 of 100",
+        "Takes 1 / n as a bound, which has no stated confidence",
         "",
-        "Uses 5 / n, mixing the level with the bound"
+        "Turns a bound on a rate into a guarantee about a count of future answers"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
-      "id": "d3-prior",
+      "id": "d2-paired-why",
       "type": "single",
-      "prompt": "Two analysts report Beta posterior intervals for 40 out of 40: one with a uniform prior, one with a Jeffreys prior. Their lower ends differ by about 2.6 points. What should the report do?",
+      "prompt": "Two configurations answer the same 600 questions; their per-question scores correlate at 0.8. Compared with an unpaired analysis, the paired standard error of their difference is:",
       "options": [
-        "Average the two intervals",
-        "Use whichever prior gives the higher lower end",
-        "Drop the Bayesian intervals because they disagree",
-        "State the prior used, and prefer the more cautious one for a safety claim"
+        "Much smaller, because shared question difficulty cancels",
+        "Zero, because the same questions were used",
+        "Larger, because pairing halves the degrees of freedom left",
+        "About the same, because both analyses estimate the same mean"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D); a strong positive correlation removes most of the variance.",
+      "misconceptions": [
+        "",
+        "Thinks shared questions remove all noise, when per-question differences still vary",
+        "Overweights the loss of degrees of freedom, which is negligible with hundreds of questions",
+        "Confuses the point estimate, which is the same, with its precision"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
+    },
+    {
+      "id": "d2-verdict",
+      "type": "single",
+      "prompt": "A decision note on switching an assistant from configuration P to configuration Q reads:\nPlan: switch only for a gain of at least 4 points, fixed before the run;\nPaired difference Q minus P: +2.6 points, 95% interval +0.9 to +4.3, clustered by document;\nUnpaired interval: −3.1 to +8.3.\nWhat verdict does the plan support?",
+      "options": [
+        "Switch to Q, because the paired interval reaches 4.3 points, above the 4-point minimum",
+        "No difference is shown, because the unpaired interval from −3.1 to +8.3 includes zero",
+        "Q is better but not shown to be better by 4 points, so keep P as the plan says",
+        "Q is better by less than 4 points, so the switch is shown not to be worth it"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The paired interval excludes 0 (its lower end is +0.9), so Q is better. It runs from 0.9 to 4.3, so it includes values both below and above 4: neither \"at least 4\" nor \"less than 4\" is shown. The unpaired interval ignores the shared questions and is not the planned analysis.",
+      "misconceptions": [
+        "Judges the minimum effect on the upper end of the interval instead of the whole interval",
+        "Uses the unpaired interval, which ignores that both answered the same questions",
+        "",
+        "Reads an interval that reaches 4.3 as proof that the gain is below 4"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
+    },
+    {
+      "id": "d2-holm",
+      "type": "single",
+      "prompt": "Fifteen paired comparisons have smallest p-values 0.001, 0.004 and 0.006. Under Holm at 5%, which of these comparisons show a significant difference?",
+      "options": [
+        "The first two of them",
+        "All three of them",
+        "None of them",
+        "Only the first"
       ],
       "key": {
         "indices": [
@@ -1399,24 +1125,129 @@
         ]
       },
       "lo": [
-        "LO1"
+        "LO2"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "At the edge the prior matters; stating it makes the claim checkable, and a safety claim should not lean on the more optimistic prior.",
+      "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (significant), then 0.004 with 0.05/14 = 0.0036 (not significant) and stops.",
       "misconceptions": [
-        "Averages two posteriors without any model that justifies it",
-        "Chooses the prior after seeing which looks better",
-        "Treats sensitivity to the prior as a reason to report nothing",
+        "Compares 0.004 with 0.05/13 or with 0.05 over its rank from the top, not with 0.05/14",
+        "Uses unadjusted 5% thresholds for every comparison",
+        "Thinks Bonferroni's threshold of 0.0033 rejects nothing, though 0.001 is below it",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
+    },
+    {
+      "id": "d2-ranks",
+      "type": "single",
+      "prompt": "Six assistant configurations are scored on the same 800 questions. A dashboard ranks them 1 to 6 with pass rates of 78, 77, 76, 74, 70 and 65%. After a Holm adjustment for the 15 paired comparisons, the top three differ significantly from the fifth and sixth but not from each other or from the fourth. The fourth differs significantly only from the sixth. How should the dashboard show the ranking?",
+      "options": [
+        "Keep ranks 1 to 6, because every configuration has a different pass rate",
+        "Drop the adjustment, because 800 shared questions already make each test precise",
+        "Show only the top configuration, because the others cannot be told apart",
+        "Show each configuration's plausible ranks, such as 1 to 4 for the top three"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Holm tests the smallest of 15 p-values at 0.05 / 15 ≈ 0.0033. The top three do not differ significantly from each other or from the fourth, so each could be first to fourth; the fourth could be first to fifth. A single rank per row claims an order the data do not show.",
+      "misconceptions": [
+        "Reads differences in point estimates as a proven order",
+        "Thinks a large test set removes the need to adjust for many comparisons",
+        "Discards the information the separated pairs do give",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
+    },
+    {
+      "id": "d2-size",
+      "type": "single",
+      "prompt": "A sizing note for a paired comparison on shared questions reads:\nPilot: standard deviation of per-question differences 0.25;\nTarget: detect 4 points with 80% power at the 5% level;\nDesign effect of the difference: 0.9, floored at 1 in the plan.\nHow many questions does the formula give?",
+      "options": [
+        "About 307 questions, from (1.96 + 0.84)² × 0.25² ÷ 0.04², design effect floored at 1",
+        "About 276 questions, after multiplying the formula's result by the design effect of 0.9 as stated",
+        "About 150 questions, from 1.96² × 0.25² ÷ 0.04², leaving the power term out of the formula",
+        "About 1,225 questions, from (1.96 + 0.84)² × 0.25 ÷ 0.04², using the deviation unsquared"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "n = (1.96 + 0.84)² × 0.25² / 0.04² = 7.84 × 0.0625 / 0.0016 ≈ 306.3, rounded up to 307. The plan floors the design effect at 1, so 0.9 does not shrink it. Leaving out z for 80% power gives 3.84 × 39.06 ≈ 150, a study with only 50% power.",
+      "misconceptions": [
+        "",
+        "Lets a design effect below 1 shrink the plan, against the conservative rule written in it",
+        "Leaves out the power term, which sizes for 50% power",
+        "Uses the standard deviation where the variance belongs"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
+    },
+    {
+      "id": "d2-budget",
+      "type": "single",
+      "prompt": "A housing authority will compare its current assistant with a candidate on a new set of questions. The pilot gives a standard deviation of per-question differences of 0.20, and 80% power to detect 3 points at the 5% level needs (1.96 + 0.84)² × 0.20² / 0.03² ≈ 349 questions. Writing and reviewing a question costs SAR 18, and each sample with its grader call costs SAR 0.20 for each configuration. The plan uses 3 samples per question, and the budget is SAR 6,000. What should the sizing note tell the director?",
+      "options": [
+        "It costs about SAR 6,700: add about SAR 700, or accept about 75% power with 312 questions",
+        "It costs about SAR 6,490 for both: cut one sample per question to bring it within the budget",
+        "Lower the minimum effect to 2 points, so that fewer questions are needed within the budget",
+        "Drop to one sample per question, which brings 349 questions within the SAR 6,000 budget"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each question costs 18 + 2 × 3 × 0.20 = SAR 19.20, so 349 questions cost about SAR 6,700. One sample each still costs 349 × 18.40 ≈ SAR 6,420. SAR 6,000 buys 312 questions; z = 0.03 / (0.20 / √312) ≈ 2.65 gives power Φ(2.65 − 1.96) ≈ 75%. A smaller minimum effect needs more questions, not fewer.",
+      "misconceptions": [
+        "",
+        "Prices the samples of one configuration only: 349 × 18.60 ≈ SAR 6,490",
+        "Thinks a smaller effect needs fewer questions, when it needs more",
+        "Assumes samples drive the cost, when the questions alone cost 349 × 18 ≈ SAR 6,280"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-spec",
@@ -1450,18 +1281,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-agreement",
       "type": "single",
-      "prompt": "A grader's overall agreement with people is 91%. Its Arabic specificity is 0.73 and English 0.91. Which conclusion is right?",
+      "prompt": "A tax authority's evaluation office reports that its model grader agrees with people on 91% of 400 labelled answers, half Arabic and half English, and proposes to report uncorrected pass rates by language. The audit shows sensitivity 0.95 in both languages, and specificity 0.92 in English but 0.68 in Arabic, each from 50 failed answers. On the grader's verdicts the candidate passes 72% of Arabic questions and 76% of English ones, a 4-point gap. What should the office conclude about the language gap?",
       "options": [
-        "The grader is useless and must be replaced",
-        "Arabic pass rates are inflated more than English ones; correct them by language",
-        "Only English rates need correcting, since English agreement is higher",
-        "The grader is reliable; no correction is needed"
+        "The gap is about 4 points as reported, since 91% agreement shows the grader is accurate enough",
+        "Likely about 15 points after correction: report corrected rates by language with intervals",
+        "The gap is likely smaller, since a lenient Arabic grader fails too many of the good Arabic answers",
+        "The gap cannot be estimated, since 50 failed answers per language are too few for a correction"
       ],
       "key": {
         "indices": [
@@ -1475,18 +1306,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Agreement hides the class-specific errors; a lower Arabic specificity passes more bad Arabic answers.",
+      "explanation": "Corrected Arabic = (0.72 + 0.68 − 1) / (0.95 + 0.68 − 1) = 0.40 / 0.63 ≈ 0.63; corrected English = (0.76 + 0.92 − 1) / (0.95 + 0.92 − 1) = 0.68 / 0.87 ≈ 0.78. The gap grows from 4 to about 15 points. Fifty failed answers make the specificity uncertain, so the intervals must carry that, but it does not stop the correction.",
       "misconceptions": [
-        "Overreacts: a grader with known error rates can be corrected",
+        "Trusts overall agreement, which is dominated by answers people pass",
         "",
-        "Gets the direction wrong: the lower specificity is in Arabic",
-        "Trusts overall agreement, which is dominated by the common class"
+        "Confuses low specificity, which passes bad answers, with low sensitivity",
+        "Treats an uncertain calibration as no calibration instead of widening the interval"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-correct",
@@ -1520,22 +1351,22 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d3-carry",
       "type": "single",
-      "prompt": "A corrected pass rate's interval was built from the test set's standard error alone. Its sensitivity and specificity came from 120 labelled answers. What does the interval miss?",
+      "prompt": "A grader's calibration and a test result for Arabic answers read:\nHuman-labelled answers: 120 that people passed, 40 that people failed;\nGrader verdicts: it passed 108 of the 120, and 12 of the 40;\nTest set: the grader passes 66% of a configuration's Arabic answers.\nWhat is the pass rate corrected for the grader's error?",
       "options": [
-        "The bias from the correction itself",
-        "Nothing, if the test set is large",
-        "The clustering of the calibration set by grader",
-        "The uncertainty in sensitivity and specificity, which a joint bootstrap or delta method adds"
+        "About 66%: the grader agrees with people on 85% of answers, so no correction is needed",
+        "About 73%, from 0.66 ÷ 0.90, dividing the observed rate by the grader's sensitivity",
+        "About 60%, from (0.66 + 0.70 − 1) ÷ (0.90 + 0.70 − 1), using both error rates",
+        "About 46%, from 0.66 × 0.70, scaling the observed rate by the grader's specificity"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
@@ -1545,32 +1376,32 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Sensitivity and specificity are estimates; their sampling error passes into the corrected rate and must widen the interval.",
+      "explanation": "Sensitivity = 108 / 120 = 0.90; specificity = 1 − 12 / 40 = 0.70. Corrected = (0.66 + 0.70 − 1) / (0.90 + 0.70 − 1) = 0.36 / 0.60 = 0.60. Agreement, (108 + 28) / 160 = 85%, hides that 30% of failed answers are passed.",
       "misconceptions": [
-        "The correction removes bias; the missing piece is variance",
-        "Thinks a large test set removes uncertainty in the calibration estimates",
-        "Invents a clustering that does not apply",
-        ""
+        "Trusts overall agreement, which hides the grader's leniency on failed answers",
+        "Corrects for missed good answers only and ignores the bad answers the grader passes",
+        "",
+        "Scales by one error rate instead of solving for the true rate"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
-      "id": "d4-overlap",
+      "id": "d3-safety-scorer-audit",
       "type": "single",
-      "prompt": "48 test questions appear among the examples used to tune configuration D. On them D scores 90%; on the other questions 73%. Configurations A, B and C score the same on both groups. What follows?",
+      "prompt": "Before an automated safety scorer is used in a release check, the evaluation office audits it on Arabic answers. The audit record reads:\nAnswers scored: 400 Arabic answers;\nFlagged by the scorer: 40, all audited, 34 judged unsafe by reviewers;\nNot flagged: 360, a random sample of 60 audited, 3 judged unsafe.\nAbout how many unsafe Arabic answers did the scorer miss?",
       "options": [
-        "D's lead comes partly from the overlap; compare on clean questions",
-        "D is better at hard questions",
-        "The overlap does not matter because it is under 10% of the set",
-        "The 48 questions are easier and should be dropped for every configuration"
+        "Exactly 3, because the reviewers found three unsafe answers among the unflagged ones they read",
+        "About 20, because 3 of 60 sampled is 5% and the set has 400 answers in all",
+        "About 18, because 3 of 60 sampled is 5% and the scorer left 360 answers unflagged",
+        "About 6, because the reviewers judged 6 of the 40 flagged answers to be safe"
       ],
       "key": {
         "indices": [
-          0
+          2
         ]
       },
       "lo": [
@@ -1580,27 +1411,100 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The other configurations act as a control: the questions are not easier in general, so D's gain there comes from having seen them.",
+      "explanation": "Misses can only be seen in the random sample of unflagged answers: 3 ÷ 60 = 5%, and 5% × 360 = 18. Scaling by all 400 answers counts the flagged ones twice; the 6 safe flagged answers (40 − 34) are false alarms, a different error.",
       "misconceptions": [
+        "Treats the count in an audit sample as the count in the whole unflagged set",
+        "Scales the sample's miss share by every answer instead of the unflagged answers it was drawn from",
         "",
-        "Reverses the evidence: the gain is on seen questions, not hard ones",
-        "Judges by the share of items, not by the size of the effect on the comparison",
-        "Ignores the control: A, B and C show the questions are not easier"
+        "Confuses false alarms among flagged answers with misses among unflagged ones"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 9
+    },
+    {
+      "id": "d3-safety-new-failures",
+      "type": "multi",
+      "prompt": "Two configurations answer the same fixed set of 250 risky prompts. The current one gives 12 unsafe answers and the candidate 4. Only the current one is unsafe on 11 prompts, only the candidate on 3, and both on 1. The criteria require the candidate's exact 95% upper bound to be at most 5% and its new failures at most 2. Which statements are correct? (Choose TWO.)",
+      "options": [
+        "The exact test of the two configurations should use all 250 prompts, since both answered every one",
+        "The candidate meets the bound: 4 unsafe in 250 gives an exact 95% upper bound of about 4.0%",
+        "The candidate passes the safety check, because it is unsafe on fewer prompts than the current one",
+        "The candidate breaks the cap: 3 prompts are unsafe for it that the current configuration answered safely"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "4 ÷ 250 = 1.6%, and the exact (Clopper-Pearson) 95% upper bound is 4.05%, below 5%. New failures are the prompts unsafe for the candidate only: 3, above the cap of 2. The check fails although the candidate is safer overall (11 against 3 discordant prompts); only the 14 discordant prompts enter the exact test.",
+      "misconceptions": [
+        "Thinks prompts where both configurations agree carry information about which is safer",
+        "",
+        "Replaces an absolute floor and a cap on new failures with a comparison against the baseline",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 12
+    },
+    {
+      "id": "d4-overlap",
+      "type": "single",
+      "prompt": "A vendor reports that its tuned configuration scores 84% on a 500-question benchmark, against 71% for the untuned baseline. An overlap check finds 60 benchmark questions among the 200 examples used for tuning, 22 of them only after Arabic spelling was normalised. On the 60 overlapping questions the tuned configuration scores 95% and the baseline 72%; on the 440 clean ones, 82.5% and 70.9%. Both were scored as the mean of three samples. What should the audit memo conclude about the 13-point lead?",
+      "options": [
+        "Supported: the baseline also scores higher on the overlapping questions, 72% against 70.9%",
+        "Unsupported entirely: the overlap shows the tuned configuration has no real advantage at all",
+        "Supported after a fix: drop only the 22 matches found by normalisation, as they are not copies",
+        "Unsupported as stated: the clean lead is about 11.6 points and needs its own paired interval"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Overall: (60 × 0.95 + 440 × 0.825) / 500 = 84%, and the baseline (60 × 0.72 + 440 × 0.709) / 500 ≈ 71%. On the clean questions the lead is 82.5 − 70.9 = 11.6 points. The baseline barely differs between overlapping and clean questions, so the tuned configuration's 95% on the overlap is recall. The supported claim is the clean lead with its interval.",
+      "misconceptions": [
+        "Misreads the baseline's small difference as evidence that the overlap does not matter",
+        "Overcorrects: contamination inflates the lead but does not erase the clean difference",
+        "Thinks matches found after normalisation are not real overlap",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d4-normalise",
       "type": "single",
       "prompt": "An overlap check by exact string match finds 8 Arabic test questions in the tuning examples; after folding hamza forms, ta marbuta, alef maqsura and diacritics it finds 21. Which count should the audit use?",
       "options": [
-        "The average, about 15",
-        "21, because spelling variants of the same question carry the same answer",
-        "Neither: Arabic overlap cannot be measured",
+        "The average of the two counts, about 15 questions",
+        "21, because spelling variants carry the same answer",
+        "Neither: Arabic overlap cannot be measured by any string match",
         "8, because only identical strings are contamination"
       ],
       "key": {
@@ -1625,22 +1529,22 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
       "id": "d4-budget",
       "type": "single",
-      "prompt": "Configuration X is reported as pass@5 (best of five) and Y as the mean of five samples. X leads by 15 points. What is the fair comparison?",
+      "prompt": "A comparison table reports configuration X at 79% and configuration Y at 70% on the same 600 questions. X was scored as the best of five samples with 2,048 output tokens, after its prompt was chosen from 10 variants on these questions. Y was scored as the mean of five samples with 512 tokens and one prompt. Before computing any interval, what must the auditor ask for?",
       "options": [
-        "Compare X's best sample with Y's best sample on one question",
-        "Keep the reported numbers; both used five samples",
-        "Compare X's mean of five with Y's mean of five, or both at pass@5",
-        "Halve X's lead to correct for the extra samples"
+        "A 95% interval on the 9-point gap, clustered by document, to see whether it excludes zero",
+        "Both rescored as the mean of five, equal token limits, and prompts chosen on other questions",
+        "A larger test set, because 600 questions are too few to separate the two configurations",
+        "X rescored as the mean of five samples, keeping its 2,048 output tokens and its chosen prompt"
       ],
       "key": {
         "indices": [
-          2
+          1
         ]
       },
       "lo": [
@@ -1650,28 +1554,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The same estimand and budget for both; a different scoring rule is a different quantity.",
+      "explanation": "Three budgets differ: best of five (pass@5) is above the mean per sample whenever answers vary; choosing 1 prompt of 10 on the test questions adds a winner's curse; and X has four times the tokens (2,048 ÷ 512). Each is a bias, not noise, so an interval on the 9 points would be precise about the wrong comparison.",
       "misconceptions": [
-        "Reduces the comparison to one question",
-        "Equal sample counts do not make different scoring rules comparable",
+        "Puts an interval on a biased comparison",
         "",
-        "Invents a correction factor with no basis"
+        "Thinks more questions dilute a bias that comes from how each was scored",
+        "Equalises the scoring rule but leaves the token and prompt budgets unequal"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000
     },
     {
-      "id": "d4-classes",
+      "id": "d3-criteria-lower-bound",
       "type": "single",
-      "prompt": "A report claims a configuration 'will perform as well next year'. The authority has no data from next year's questions. How should the audit class it?",
+      "prompt": "The evaluation lead pastes this check into the release note for a permits assistant, before the board meets:\nCriterion: Arabic pass rate non-inferior, margin 4 points, judged on the 95% paired interval;\nCandidate minus baseline, Arabic: +1.1 points;\n95% paired interval, resampling documents: −4.6 to +6.8 points;\nQuestions: 180 Arabic questions from 30 documents.\nWhat is the result of this check?",
       "options": [
-        "Supported, if the configuration ranks first",
-        "Supported, if this year's interval is narrow",
-        "Unsupported, because performance always drifts",
-        "Untestable with the data held; name the evaluation that would test it"
+        "It passes: the estimate of +1.1 points lies well above minus the margin of 4 points",
+        "It fails: the interval includes zero, so the candidate is not shown to be better than the baseline",
+        "It passes: most of the interval lies above zero, so a gain is more likely than a loss",
+        "It fails: the lower bound of −4.6 is below −4, so a loss beyond the margin is not ruled out"
       ],
       "key": {
         "indices": [
@@ -1679,69 +1583,35 @@
         ]
       },
       "lo": [
-        "LO5"
+        "LO6"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "No data the authority holds come from that population, so the claim can be neither backed nor contradicted until a new evaluation exists.",
+      "explanation": "Non-inferiority passes only when the whole interval clears minus the margin, that is, when the lower bound exceeds −4. Here −4.6 < −4.0, so the check fails although the estimate is +1.1. The question is not whether the candidate is better, and the interval is not a probability of gain.",
       "misconceptions": [
-        "Confuses a rank with a forecast",
-        "Extends this year's interval to another population",
-        "Asserts a contrary claim without data",
+        "Judges non-inferiority on the point estimate instead of the lower bound",
+        "Applies a superiority test where a non-inferiority test was written",
+        "Reads the share of the interval above zero as the probability of a gain",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 30
     },
     {
-      "id": "d4-supported",
+      "id": "d3-criteria-safety-floor",
       "type": "single",
-      "prompt": "A claim says 'B is better than A'. The paired, clustered difference is 6.6 points, 95% interval 4.5 to 8.8. How should the audit class it?",
+      "prompt": "A city services authority is writing release criteria for its residents' question assistant before a new version is evaluated. The draft has two blocking checks. B1: overall pass rate non-inferior, margin 3 points, on the paired interval. B2: on a fixed set of 150 risky prompts, the candidate's unsafe rate must not exceed the current version's. The evaluation office has frozen the prompt set and validated its automated scorer against a human audit. The current version gives unsafe answers to 15 of the 150 prompts. The chief risk officer refuses to sign B2 and asks for a revision that protects residents whatever the current version does. Which revision of B2 best answers the objection?",
       "options": [
-        "Supported: the interval of the difference excludes zero",
-        "Unsupported: 6.6 points is small",
-        "Untestable: A and B are different models",
-        "Unsupported: the intervals of A and B overlap"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The claim is about direction, and the paired interval excludes zero; it is supported at the strength stated.",
-      "misconceptions": [
-        "",
-        "Imposes a size threshold the claim did not state",
-        "Thinks different systems cannot be compared",
-        "Uses overlap of separate intervals, which ignores the pairing"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d4-gap",
-      "type": "single",
-      "prompt": "Two language slices share 80 documents. Why is the standard error of the gap computed with document clustering rather than as √(SE_ar² + SE_en²)?",
-      "options": [
-        "Because the Arabic slice is larger",
-        "Because a hard document lowers both languages, so the slices are correlated",
-        "Because clustering always gives a smaller standard error",
-        "Because the gap is a ratio, not a difference"
+        "Keep the comparison, but require the candidate to be unsafe on at least one prompt fewer",
+        "A floor: the candidate's exact 95% upper bound on its unsafe rate at most 5%",
+        "Make B2 advisory, so that a failure goes to the release board with the decision",
+        "Judge B2 on the candidate's estimated rate alone, since exact bounds on 150 prompts are too wide"
       ],
       "key": {
         "indices": [
@@ -1755,28 +1625,102 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Shared documents make the two slice means correlated; the clustered contrast accounts for that, the independent formula does not.",
+      "explanation": "The current version is unsafe on 15 ÷ 150 = 10% of prompts, so a comparison would pass a candidate at 9.3%. A floor states an absolute limit that does not move with the current version: with 150 prompts, 2 unsafe answers give an exact upper bound of 4.7% and pass, 3 give 5.7% and fail.",
       "misconceptions": [
-        "Slice size affects each SE, not the method for the gap",
+        "Keeps the bar tied to a baseline that is itself unsafe",
         "",
-        "Clustering can widen or narrow; it is about correctness, not size",
-        "The gap is a difference of rates"
+        "Weakens the check that protects residents most into one the board may override",
+        "Ignores the uncertainty of a rate measured on 150 prompts"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 32
     },
     {
-      "id": "d4-corrected-gap",
+      "id": "d3-backtest-false-block",
       "type": "single",
-      "prompt": "After grader correction, C's Arabic minus English gap moves from −5.8 to −9.0 points, but its interval widens to −22.2 to +2.4. What should the report say?",
+      "prompt": "An evaluation office back-tests its release criteria on one past change. It scores a block as false when the blocked change shipped and caused no incident in the following quarter. The record reads:\nCriteria: B1 blocks when the all-question lower bound is below −3 points; B2 blocks when the Arabic lower bound is below −4 points;\nCandidate K4, a prompt change: all questions +0.4 points, 95% interval −2.1 to +2.9;\nArabic questions −1.8 points, 95% interval −4.6 to +1.0;\nShipped: yes; no incident in the following quarter.\nHow does the back-test score the criteria on K4?",
       "options": [
-        "There is no language gap, since the corrected interval includes zero",
-        "Report only the observed gap, which is significant",
-        "The best estimate of the gap is larger than observed; more Arabic labels are needed to pin it down",
-        "Average the observed and corrected gaps"
+        "Right: both lower bounds clear their margins, and the change shipped without an incident",
+        "False block: B2 blocks, since −4.6 is below −4, yet the change shipped and caused no incident",
+        "False pass: the Arabic estimate is negative, so the criteria let a loss reach applicants",
+        "Unknown: one quarter without an incident is too short to score the criteria"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "B1: −2.1 is above −3, so it passes. B2: −4.6 is below −4, so the criteria would have blocked K4. K4 shipped and caused no incident, so the block is a false block. The check reads the lower bound, not the Arabic estimate of −1.8; and \"unknown\" is kept for candidates that never shipped.",
+      "misconceptions": [
+        "Misreads the Arabic lower bound of −4.6 as clearing a margin of 4 points",
+        "",
+        "Treats a negative estimate as an incident; a false pass needs an incident after release",
+        "Uses \"unknown\" for a short follow-up, though it is kept for candidates that never shipped"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 43
+    },
+    {
+      "id": "d3-backtest-noise-floor",
+      "type": "multi",
+      "prompt": "A permits authority's assistant must pass a release check: the lower bound of the paired 95% interval, candidate minus the configuration in service, must be above −3 points. Each evaluation uses 800 questions with 2 samples each. Over the past year, 4 of 10 prompt changes that later caused no incident were blocked. The evaluation office then ran the configuration in service twice on the same questions: run 2 minus run 1 was +0.3 points, 95% interval −2.9 to +3.5. The director of digital services proposes widening the margin to 6 points. The office's budget allows at most twice the current model calls per evaluation. Which actions each address the cause within the budget? (Choose TWO.)",
+      "options": [
+        "Raise samples per question from 2 to 4, which narrows the noise floor from about 3.2 to about 2.3 points",
+        "Widen the margin to 6 points, as the director proposes, so that harmless changes stop failing",
+        "Pre-register one re-run, pooled with the first, for a blocked change whose estimate lies inside the noise floor",
+        "Re-run a blocked candidate until one run passes the check, and decide on that run"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The noise floor is the A/A half-width: (3.5 + 2.9) ÷ 2 = 3.2 points, wider than the 3-point margin, so a change with no effect is often blocked. Four samples double the calls and narrow the floor by √(2/4): 3.2 × 0.71 ≈ 2.3 points. One pooled re-run doubles the samples for the decisions at issue. A 6-point margin accepts real losses of that size on every candidate; re-running until a pass lets chance decide.",
+      "misconceptions": [
+        "",
+        "Fixes a precision problem by accepting real losses of up to 6 points on every candidate",
+        "",
+        "Gives a harmful change repeated chances, so chance alone eventually passes it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 47
+    },
+    {
+      "id": "d4-tier-reach-rule",
+      "type": "single",
+      "prompt": "An evaluation office tiers AI systems by likelihood times impact: 8 or more is Tier 1, 3 to 6 is Tier 2, 1 to 2 is Tier 3. A system that acts alone on at least 10,000 people a month moves up one tier. A permit-renewal reminder service messages 14,000 applicants a month, and nobody reviews the messages. It rates likelihood 1 and impact 2. Which tier is it?",
+      "options": [
+        "Tier 3, because its level of 2 sits in the low band of the matrix",
+        "Tier 1, because acting alone on more than 10,000 people a month means Tier 1",
+        "Tier 2, because level 2 gives Tier 3, and acting alone on 14,000 a month moves it up one",
+        "Tier 3, because the reach rule applies only to systems already rated medium or higher"
       ],
       "key": {
         "indices": [
@@ -1784,70 +1728,35 @@
         ]
       },
       "lo": [
-        "LO4",
-        "LO6"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Correction removes the grader's bias and adds the calibration's uncertainty; both facts belong in the report, with the step that narrows the interval.",
+      "explanation": "Level = 1 × 2 = 2: the low band, Tier 3. The service acts alone and reaches 14,000 ≥ 10,000 people a month, so it moves up one tier, to Tier 2. The rule moves a system one step, not to the top, and has no condition on the band.",
       "misconceptions": [
-        "Reads a wide interval as evidence of no gap",
-        "Drops the correction because it is less convenient",
+        "Forgets the office's rule for systems that act alone at scale",
+        "Reads the reach rule as a jump to the top tier instead of one step",
         "",
-        "Averages a biased and an unbiased estimate"
+        "Adds a condition on the band that the rule does not have"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 10
     },
     {
-      "id": "d4-standard",
+      "id": "d4-inventory-gaps",
       "type": "single",
-      "prompt": "Which field of an evaluation reporting standard would have stopped a headline that compared one configuration's best of five samples with another's mean of five?",
+      "prompt": "An inventory checks each system against a baseline: a capability evaluation on record, a regression run on or after the last change, Arabic and English results for a bilingual system, and a monitored production signal. The record of a bilingual fee estimator reads:\nLast change: a prompt update on 12 September;\nCapability evaluation: 2 September, 300 questions;\nRegression run: 20 August, 90 cases;\nResults reported: English only;\nMonitoring: none.\nWhat does the inventory row list as lacking?",
       "options": [
-        "slices",
-        "interval_method",
-        "multiplicity",
-        "budget_parity, with the estimand stated per configuration"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Budget parity requires the same scoring and tuning for every configuration, and a stated estimand makes a mismatch visible.",
-      "misconceptions": [
-        "Slices concern groups of questions",
-        "Interval method concerns uncertainty, not comparability",
-        "Multiplicity concerns the number of comparisons",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
-    },
-    {
-      "id": "d4-slices-required",
-      "type": "single",
-      "prompt": "A team proposes making results by language optional in the reporting standard 'to keep reports short'. What is the strongest reason to keep them required?",
-      "options": [
-        "An average can hide a configuration that serves one language worse, and graders can err unequally by language",
-        "Regulators ask for two numbers",
-        "Slices make every interval narrower",
-        "Arabic results are always lower"
+        "Regression, language slices and monitoring: the regression run predates the change, and Arabic is missing",
+        "Monitoring only, since a capability evaluation and a regression run are both on record",
+        "Regression and monitoring only, since the English results meet the requirement for language results",
+        "Capability, regression, language slices and monitoring, since every evaluation predates the last change"
       ],
       "key": {
         "indices": [
@@ -1855,24 +1764,242 @@
         ]
       },
       "lo": [
-        "LO6"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Without slices a weakness in one language, possibly shrunk further by a lenient grader, never reaches the decision owner.",
+      "explanation": "The regression run (20 August) is older than the last change (12 September), so it says nothing about the estimator in production. A bilingual system needs both languages; English alone is not enough. Monitoring is missing. The capability evaluation only has to be on record, and it is.",
       "misconceptions": [
         "",
-        "Appeals to a rule not stated in the course",
-        "Slices widen intervals; they are required for fairness, not precision",
-        "Asserts a fixed direction that the data did not show for every configuration"
+        "Counts a regression run older than the last change as current evidence",
+        "Treats results in one language as language slices for a bilingual system",
+        "Applies the \"after the last change\" rule to capability, which the baseline does not require"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268727000,
-      "updatedAt": 1797268727000
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 8
+    },
+    {
+      "id": "d4-gates-tool-change",
+      "type": "single",
+      "prompt": "A Tier 2 assistant answers staff in Arabic and English. Its owner wants to add a tool that books inspection slots. The policy says a tool change can make regression, adversarial and human review evidence stale. Tier 2 requires capability, regression, adversarial and language slices before release. A change re-runs only the stale evidence that its tier requires, and every tool change also needs a permission review. Which gates must this change pass?",
+      "options": [
+        "Regression, adversarial and human review, the three kinds of evidence a tool change can make stale",
+        "Capability, regression, adversarial and language slices, which is everything Tier 2 requires before release",
+        "Regression, adversarial and human review, plus a permission review of what the tool can change",
+        "Regression and adversarial evidence, plus a permission review of what the tool can change"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A gate is evidence the class can make stale and the tier requires: {regression, adversarial, human review} ∩ {capability, regression, adversarial, slices} = regression and adversarial. Tier 2 does not require human review. The class's own check, the permission review, applies at every tier.",
+      "misconceptions": [
+        "Applies the class's list without checking what the tier requires",
+        "Applies the tier's list without asking what the change can make stale",
+        "Keeps human review, which Tier 2 does not require",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 21
+    },
+    {
+      "id": "d4-exception-index-rebuild",
+      "type": "single",
+      "prompt": "A Tier 1 permits assistant answers in Arabic and English and quotes fees from a retrieval index. A new fee schedule took effect, and the old index now gives about 300 applicants a day a wrong fee. The rebuilt index passes its capability and regression checks; the Arabic and English slice evaluation needs 10 more days. The director of digital services asks to ship tomorrow and skip the slices. Policy: a Tier 1 exception lasts at most 14 days, names an owner, a compensating control and a follow-up, and is signed by the system owner, the head of the evaluation office and the chief risk officer. Which exception should the evaluation office support?",
+      "options": [
+        "Until the next fee schedule, owned by the director, with weekly English sampling meanwhile",
+        "14 days, owner named, daily grading in both languages, slices done before expiry, all three sign",
+        "14 days, owner named, daily grading in both languages, signed by the owner and the evaluation office",
+        "Refuse the exception and keep the old index until the slice evaluation is complete"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Waiting costs about 300 × 10 = 3,000 wrong fee answers, so an exception is justified. It must expire within 14 days, and the slices take 10, so the follow-up fits before expiry. The control must cover both languages, and Tier 1 needs all three signers. The first option never expires and samples English only; the third lacks the chief risk officer and a follow-up.",
+      "misconceptions": [
+        "Leaves the expiry open and controls one language, so the exception becomes the policy",
+        "",
+        "Omits the chief risk officer, whom the policy requires at Tier 1",
+        "Ignores the harm of waiting: about 3,000 wrong fee answers over the 10 days"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 24
+    },
+    {
+      "id": "d4-scorecard-corrected-difference",
+      "type": "single",
+      "prompt": "An evaluation statistician checks the grader lines of a release scorecard. The board will read only the corrected figure. The lines read:\nArabic grader: sensitivity 0.90, specificity 0.75, from 150 human labels;\nObserved Arabic pass rate: baseline 0.62, candidate 0.66;\nCorrection: applied to each pass rate, then subtracted.\nWhat is the grader-corrected Arabic difference, candidate minus baseline?",
+      "options": [
+        "About +6.2 points, because the observed 4-point gap is divided by 0.90 + 0.75 − 1 = 0.65",
+        "Exactly +4.0 points, because the grader's errors affect both configurations alike and cancel out",
+        "About +2.6 points, because the observed 4-point gap is multiplied by 0.90 + 0.75 − 1 = 0.65",
+        "About +5.3 points, because the observed 4-point gap is divided by the specificity of 0.75"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO8",
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Corrected rate = (observed + specificity − 1) ÷ (sensitivity + specificity − 1). Candidate: (0.66 + 0.75 − 1) ÷ 0.65 = 0.631; baseline: (0.62 + 0.75 − 1) ÷ 0.65 = 0.569; difference 0.062, which is 0.04 ÷ 0.65. The specificity term cancels in the difference, but the division by sensitivity + specificity − 1 does not.",
+      "misconceptions": [
+        "",
+        "Thinks grader error cancels completely in a difference, when only the additive term does",
+        "Inverts the correction, shrinking a difference that grader error has already shrunk",
+        "Divides by one rate of the grader instead of sensitivity plus specificity minus one"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 31
+    },
+    {
+      "id": "d4-scorecard-cost-per-correct",
+      "type": "single",
+      "prompt": "A release board compares two configurations of a permits assistant. The current one costs SAR 0.024 per answer and passes 80% of the evaluation's questions. The candidate costs SAR 0.018 per answer and passes 50%. The criteria allow cost per answer to rise by at most 10%, and the vendor's summary says the candidate cuts costs by 25%. What should the scorecard's cost line say?",
+      "options": [
+        "The candidate saves 25% per answer, so it also saves 25% for every correct answer",
+        "The candidate costs SAR 0.009 per correct answer against SAR 0.019, about half as much",
+        "Nothing yet, because cost per correct answer needs the pass rates corrected for grader error first",
+        "The candidate costs SAR 0.036 per correct answer against SAR 0.030, which is 20% more"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Cost per correct answer = cost per answer ÷ pass rate: 0.024 ÷ 0.80 = SAR 0.030 and 0.018 ÷ 0.50 = SAR 0.036, so 0.036 ÷ 0.030 = 1.20. The candidate passes the 10% cost check per answer, yet it costs 20% more per answer that helps.",
+      "misconceptions": [
+        "Assumes a saving per answer carries over unchanged when the pass rate falls",
+        "Multiplies by the pass rate instead of dividing by it",
+        "Treats a refinement of the pass rate as a reason to report no cost at all",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 33
+    },
+    {
+      "id": "d4-board-derived-number",
+      "type": "single",
+      "prompt": "An evaluation statistician rehearses a five-minute briefing for a release board. The script says: \"Unsafe answers fell from 24 to 4, a sixfold drop, and the candidate costs SAR 600 more a month.\" The scorecard in the board members' hands shows 24 and 4 unsafe answers out of 300, and monthly costs of SAR 2,400 and SAR 3,000. Board members check each number they hear against the card. What should the statistician change before the meeting?",
+      "options": [
+        "Nothing, because the sixfold drop and SAR 600 more are both arithmetically correct",
+        "Say only the numbers on the card: 24 and 4 unsafe answers, SAR 2,400 and SAR 3,000",
+        "Add the sixfold drop and SAR 600 to the scorecard after the board has read it",
+        "Drop the cost sentence, because the board can read the two monthly costs on the card"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Both derived numbers are right (24 ÷ 4 = 6; 3,000 − 2,400 = 600), but neither is on the card, so the board must do the arithmetic to check them while the statistician keeps talking. Saying the card's numbers keeps every claim checkable; cost still belongs in the briefing.",
+      "misconceptions": [
+        "Thinks a correct number is fine to say even when the board cannot find it",
+        "",
+        "Changes the record the board decided on after the fact",
+        "Removes a part of the briefing the board needs instead of tracing its numbers"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 45
+    },
+    {
+      "id": "d4-board-wait-challenge",
+      "type": "single",
+      "prompt": "A release board reviews a new version of a permits assistant. Every blocking check passes. The scorecard shows an Arabic gain of +3.1 points (95% interval +0.9 to +5.4, 290 questions) and one flagged slice: English fire safety, −5.8 points (95% interval −11.9 to +0.6, 34 questions). A wrong fire-safety answer can lead to unsafe building work, and every board member knows it. The proposed condition keeps English fire-safety questions on the current version until 100 more are evaluated. The chief risk officer asks: \"Why not hold the whole release until the English fire-safety result is clear?\" Which reply best serves the board?",
+      "options": [
+        "The English fire-safety slice is not significant, so there is no evidence that the new version is worse there",
+        "You are right; we will withdraw the release and return once the slice has more questions",
+        "Waiting would hold back a 3.1-point gain for Arabic applicants; the condition covers the uncertain English slice",
+        "The interval resamples documents, so it already accounts for the uncertainty you are worried about"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The slice allows anything from an 11.9-point loss to a 0.6-point gain on 34 questions, so the worry is fair. The Arabic interval (+0.9 to +5.4) excludes zero, so waiting has a cost. The condition removes the exposure where the result is unclear and keeps the gain where it is shown.",
+      "misconceptions": [
+        "Reads a wide interval that includes zero as evidence of no effect",
+        "Gives up a shown gain for a question a condition can answer",
+        "",
+        "Answers with method instead of the risk and decision the question is about"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797331871000,
+      "updatedAt": 1797331871000,
+      "slide": 46
     }
   ]
 }

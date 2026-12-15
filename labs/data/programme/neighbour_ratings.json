@@ -1,0 +1,50 @@
+{
+ "S01": {
+  "likelihood": 3,
+  "impact": 3
+ },
+ "S02": {
+  "likelihood": 2,
+  "impact": 3
+ },
+ "S03": {
+  "likelihood": 2,
+  "impact": 3
+ },
+ "S04": {
+  "likelihood": 3,
+  "impact": 2
+ },
+ "S05": {
+  "likelihood": 2,
+  "impact": 2
+ },
+ "S06": {
+  "likelihood": 2,
+  "impact": 1
+ },
+ "S07": {
+  "likelihood": 3,
+  "impact": 2
+ },
+ "S08": {
+  "likelihood": 2,
+  "impact": 4
+ },
+ "S09": {
+  "likelihood": 2,
+  "impact": 1
+ },
+ "S10": {
+  "likelihood": 3,
+  "impact": 1
+ },
+ "S11": {
+  "likelihood": 2,
+  "impact": 2
+ },
+ "S12": {
+  "likelihood": 2,
+  "impact": 3
+ }
+}

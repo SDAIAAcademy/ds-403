@@ -1,7 +1,7 @@
 [project]
 name = "ds-403-labs"
 version = "2027.1.0"
-description = "Lab notebooks for the SDAIA Academy course DS-403 Statistical Evaluation of AI Systems"
+description = "Lab notebooks for the SDAIA Academy course DS-403 Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "numpy>=2.0",

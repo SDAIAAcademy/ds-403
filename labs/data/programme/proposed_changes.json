@@ -1,0 +1,69 @@
+[
+ {
+  "id": "CH-1",
+  "system": "Question assistant",
+  "tier": 1,
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "requested_by": "Director of digital services",
+  "what": "Reword the greeting and add one sentence on the new fee schedule to the system prompt."
+ },
+ {
+  "id": "CH-2",
+  "system": "Question assistant",
+  "tier": 1,
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "requested_by": "Platform engineer",
+  "what": "Move the question assistant to a newer release of its open-weight model family, of the same size."
+ },
+ {
+  "id": "CH-3",
+  "system": "Inspection report drafter",
+  "tier": 2,
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "requested_by": "Director of inspections",
+  "what": "Rebuild the building-code index after the code's new edition, with smaller passages.",
+  "exception_requested": {
+   "skip": [
+    "subgroup"
+   ],
+   "reason": "the old index quotes clauses the new edition replaced; inspectors rewrite about one report in five by hand",
+   "requested_on": "2026-11-01"
+  }
+ },
+ {
+  "id": "CH-4",
+  "system": "Coding agent",
+  "tier": 2,
+  "languages": [],
+  "requested_by": "Platform engineer",
+  "what": "Give the coding agent a tool that runs database migrations on the staging permits database."
+ },
+ {
+  "id": "CH-5",
+  "system": "Application triage",
+  "tier": 1,
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "requested_by": "Applications operations lead",
+  "what": "The external vendor moves the classifier's hosting to a data centre outside the Kingdom; same model, same prompt."
+ },
+ {
+  "id": "CH-6",
+  "system": "Inspection priority",
+  "tier": 2,
+  "languages": [],
+  "requested_by": "Inspections analytics lead",
+  "what": "Monthly retrain on October's inspections, with the same features and code."
+ }
+]

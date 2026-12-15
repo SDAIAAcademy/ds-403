@@ -1,6 +1,6 @@
-# Watad configuration leaderboard, October 2026
+# Question assistant: configuration leaderboard, October 2026
 
-Prepared by the evaluation lead, Bunyan Building Permits Authority. Synthetic document for the DS-403 course.
+Prepared by the authority's evaluation lead. Synthetic document for the DS-403 course.
 
 All four configurations answered the 600 questions of the regulation task set at temperature 0.2, five samples per question, graded by the model grader.
 

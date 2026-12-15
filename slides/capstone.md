@@ -1,7 +1,7 @@
 ---
-course: "Statistical Evaluation of AI Systems"
+course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -9,17 +9,17 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/slides/capstone.html"
 ---
 
-# Statistical Evaluation of AI Systems
+# Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
 ## Capstone: Capstone project presentations
 
-Fifteen minutes each: the committed plan, the measured results, and one statistical choice defended live
+Fifteen minutes each: the committed plan and criteria, the measured results, and the release recommendation defended live
 
 #### [capstone#title] Capstone project presentations
 
-*SDAIA Academy · Statistical Evaluation of AI Systems*
+*SDAIA Academy · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
 
-Capstone: Fifteen minutes each: the committed plan, the measured results, and one statistical choice defended live
+Capstone: Fifteen minutes each: the committed plan and criteria, the measured results, and the release recommendation defended live
 
 Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · DS-403
 
@@ -37,11 +37,11 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 
 | Item | Value |
 | --- | --- |
-| Plan | 20% |
 | Uncertainty and comparison | 25% |
-| Sizing | 15% |
-| Grader correction and slicing | 20% |
-| Reporting and reproducibility | 20% |
+| Sizing and grader correction | 20% |
+| Release criteria and noise floor | 20% |
+| Tier, evidence and scorecard | 20% |
+| Briefing and reproducibility | 15% |
 
 > **Two or more open-weight configurations, each measured.** A claim without an interval is a plan, not a result.
 
@@ -49,8 +49,8 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 
 *Format*
 
-- **1 · The plan.** The claim, the minimum effect, the clustering unit; the plan.json commit and its date.
-- **2 · The results.** Scores with clustered intervals, the paired verdict, Arabic and English after the grader correction.
+- **1 · The briefing.** Five minutes from the scorecard: the decision, the evidence by slice, residual risk, cost and conditions.
+- **2 · The evidence behind it.** The committed plan and criteria, the paired verdict, the noise floor, Arabic and English after the grader correction.
 - **3 · One choice.** One statistical choice you made, and what the other choice would have cost.
 
 > **Peer feedback.** After each review, everyone writes one strength, one question and one suggestion.
@@ -59,7 +59,7 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 
 *Inside the fifteen minutes*
 
-1. **Change** drop a cluster of documents, or raise the minimum effect
+1. **Change** drop a cluster of documents, or move a margin
 2. **Prediction** which interval moves, whether the verdict changes, and why
 3. **Re-run** analyze.py on the changed input, on screen
 
@@ -86,7 +86,7 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 
 - **A clustered standard error.** From a short table of per-document sums, by hand, with the design effect it implies.
 - **Paired or unpaired.** Two designs described in words: choose the analysis and say which interval is narrower.
-- **Read a sizing plan.** Are the questions enough for the stated minimum effect, and what is missing.
+- **Read a release decision.** A sizing plan or a back-test call: is it right, and what is missing.
 
 > **Calculators allowed; laptops and phones closed.** At least 60% here is needed to pass.
 
@@ -113,11 +113,11 @@ Rehearse once; open the repository and the re-run command on this screen.
 *After the course*
 
 - **Your repository stays yours:** keep the plan, the logs and the one command that rebuilds every number
-- **The follow-up task, within three weeks:** apply the reporting standard to one workplace or public evaluation, and send the trainer the filled fields and the gaps you found
-- **Next in the Academy:** no catalog course follows DS-403; AE-303 builds the graders and harnesses that this course measures
+- **The follow-up task, within three weeks:** list the AI systems of your own team or a public body you know, and tier them. Write the release criteria for one of them. Send the trainer the inventory, the tiers and the criteria
+- **Next in the Academy:** no course follows DS-403 on either path; AE-303 builds the graders, golden sets and regression gates that this course measures
 
 #### [capstone#thanks] Thank you
 
 *SDAIA Academy*
 
-Statistical Evaluation of AI Systems
+Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes

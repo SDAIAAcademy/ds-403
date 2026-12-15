@@ -1,0 +1,20 @@
+{
+ "S13": {
+  "tier": 1,
+  "before": [
+   "adversarial",
+   "capability",
+   "human_review",
+   "regression",
+   "subgroup"
+  ]
+ },
+ "S14": {
+  "tier": 3,
+  "before": [
+   "capability",
+   "regression",
+   "subgroup"
+  ]
+ }
+}

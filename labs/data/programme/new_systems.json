@@ -1,0 +1,28 @@
+[
+ {
+  "id": "S13",
+  "name": "Applicant voice line",
+  "description": "Answers the permits phone line in Arabic and English with a synthetic voice and logs each request as a ticket; no person is on the call. About 20,000 calls a month.",
+  "autonomy": "acts_alone",
+  "reach_per_month": 20000,
+  "likelihood": 3,
+  "impact": 3,
+  "languages": [
+   "ar",
+   "en"
+  ]
+ },
+ {
+  "id": "S14",
+  "name": "Regulation search for staff",
+  "description": "Searches the regulations and circulars for staff and shows the passage it found. About 1,500 searches a month.",
+  "autonomy": "suggests",
+  "reach_per_month": 1500,
+  "likelihood": 2,
+  "impact": 1,
+  "languages": [
+   "ar",
+   "en"
+  ]
+ }
+]
