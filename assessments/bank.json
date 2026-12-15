@@ -354,7 +354,7 @@
     {
       "id": "d2-ranks",
       "type": "single",
-      "prompt": "Six assistant configurations are scored on the same 800 questions. A dashboard ranks them 1 to 6 with pass rates of 78, 77, 76, 74, 70 and 65%. After a Holm adjustment for the 15 paired comparisons, the top three are not separated from each other or from the fourth, and the fourth is separated only from the sixth. How should the dashboard show the ranking?",
+      "prompt": "Six assistant configurations are scored on the same 800 questions. A dashboard ranks them 1 to 6 with pass rates of 78, 77, 76, 74, 70 and 65%. After a Holm adjustment for the 15 paired comparisons, the top three are separated from the fifth and sixth but not from each other or from the fourth. The fourth is separated only from the sixth. How should the dashboard show the ranking?",
       "options": [
         "Keep ranks 1 to 6, because every configuration has a different pass rate",
         "Drop the adjustment, because 800 shared questions already make each test precise",
@@ -470,9 +470,9 @@
     {
       "id": "d3-agreement",
       "type": "single",
-      "prompt": "A tax authority's evaluation office reports that its model grader agrees with people on 90% of 400 labelled answers, half Arabic and half English, and proposes to report uncorrected pass rates by language. The audit shows sensitivity 0.95 in both languages, and specificity 0.92 in English but 0.68 in Arabic, each from 50 failed answers. On the grader's verdicts the candidate passes 72% of Arabic questions and 76% of English ones, a 4-point gap. What should the office conclude about the language gap?",
+      "prompt": "A tax authority's evaluation office reports that its model grader agrees with people on 91% of 400 labelled answers, half Arabic and half English, and proposes to report uncorrected pass rates by language. The audit shows sensitivity 0.95 in both languages, and specificity 0.92 in English but 0.68 in Arabic, each from 50 failed answers. On the grader's verdicts the candidate passes 72% of Arabic questions and 76% of English ones, a 4-point gap. What should the office conclude about the language gap?",
       "options": [
-        "The gap is about 4 points as reported, since 90% agreement shows the grader is accurate enough",
+        "The gap is about 4 points as reported, since 91% agreement shows the grader is accurate enough",
         "Likely about 15 points after correction: report corrected rates by language with intervals",
         "The gap is likely smaller, since a lenient Arabic grader fails too many of the good Arabic answers",
         "The gap cannot be estimated, since 50 failed answers per language are too few for a correction"
