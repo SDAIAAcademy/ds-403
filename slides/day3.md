@@ -173,7 +173,7 @@ Lab 3.1 · 25 min
 
 Check the scorer against a human audit by language, then bound C's and D's unsafe rates and compare them prompt by prompt.
 
-[D3_1_safety_prompt_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
 
 - [ ] Check the set's version (2 min)
 - [ ] Score with the first scorer (3 min)
@@ -300,7 +300,7 @@ Lab 3.2 · 25 min
 
 Find test questions in D's tuning examples, with Arabic normalisation, then compare C and D at equal budgets on clean questions.
 
-[D3_2_contamination_budgets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
 
 - [ ] Exact matches between tuning examples and test questions (4 min)
 - [ ] Arabic normalisation and the matches it adds (6 min)
@@ -426,7 +426,7 @@ Lab 3.3 · 25 min
 
 Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, the safety floor and the advisory checks.
 
-[D3_3_release_criteria.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
 
 - [ ] Read the criteria file (2 min)
 - [ ] Leave out the 48 leaked questions (2 min)
@@ -565,7 +565,7 @@ Lab 3.4 · 25 min
 
 Apply criteria v1 to eight past releases of the question assistant, class each call against what happened, and measure the noise floor from an A/A run.
 
-[D3_4_backtest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
 
 - [ ] Read the history and criteria v1 (3 min)
 - [ ] Paired differences per question (4 min)

@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T10:51:11Z",
     "version": "2027.2.0",
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 1,
       "title": "A pass rate with two intervals",
-      "text": "Lab 1.1 · 25 min A pass rate with two intervals Bootstrap configuration D's pass rate on the 600 questions and compare the interval with the one from the formula standard error. D1_1_bootstrap_pass_rate.ipynb Load the logs and compute the pass rate of one sample 4 min The formula standard error and a 95% interval 5 min A bootstrap over questions 8 min Compare the two intervals and the two distributions 5 min Write the score as a reader should see it 3 min ✱ Stretch: Bootstrap over documents and say why the interval widens",
+      "text": "Lab 1.1 · 25 min A pass rate with two intervals Bootstrap configuration D's pass rate on the 600 questions and compare the interval with the one from the formula standard error. Open in Colab Load the logs and compute the pass rate of one sample 4 min The formula standard error and a 95% interval 5 min A bootstrap over questions 8 min Compare the two intervals and the two distributions 5 min Write the score as a reader should see it 3 min ✱ Stretch: Bootstrap over documents and say why the interval widens",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -204,7 +204,7 @@
       "n": 22,
       "session": 2,
       "title": "Clustered by document",
-      "text": "Lab 1.2 · 25 min Clustered by document Compute standard errors clustered by source document for four configurations, the design effect and the effective number of items, and check the formula with a cluster bootstrap and statsmodels. D1_2_compute_standard_errors.ipynb Questions per document and pass rate per document 4 min The clustered standard error by formula 7 min Design effect and effective number of items 5 min A cluster bootstrap as a check 5 min statsmodels with cluster covariance as a second check 4 min ✱ Stretch: Cluster by category instead and explain why eight clusters are too few",
+      "text": "Lab 1.2 · 25 min Clustered by document Compute standard errors clustered by source document for four configurations, the design effect and the effective number of items, and check the formula with a cluster bootstrap and statsmodels. Open in Colab Questions per document and pass rate per document 4 min The clustered standard error by formula 7 min Design effect and effective number of items 5 min A cluster bootstrap as a check 5 min statsmodels with cluster covariance as a second check 4 min ✱ Stretch: Cluster by category instead and explain why eight clusters are too few",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -276,7 +276,7 @@
       "n": 30,
       "session": 3,
       "title": "Item and sampling variance",
-      "text": "Lab 1.3 · 25 min Item and sampling variance Split the variance of the pass rate into item and sampling parts at temperatures 0.2 and 0.8, and predict how the standard error falls with more samples per question. D1_3_split_variance_into.ipynb One row per question: the mean of five samples 4 min Within-item variance at each temperature 6 min Between-item variance, corrected for sampling 6 min The standard error for 1, 5 and 20 samples 5 min pass@5 and pass^5 next to the mean 4 min ✱ Stretch: Check the predicted standard error for K = 2 by subsampling the logs",
+      "text": "Lab 1.3 · 25 min Item and sampling variance Split the variance of the pass rate into item and sampling parts at temperatures 0.2 and 0.8, and predict how the standard error falls with more samples per question. Open in Colab One row per question: the mean of five samples 4 min Within-item variance at each temperature 6 min Between-item variance, corrected for sampling 6 min The standard error for 1, 5 and 20 samples 5 min pass@5 and pass^5 next to the mean 4 min ✱ Stretch: Check the predicted standard error for K = 2 by subsampling the logs",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -402,7 +402,7 @@
       "n": 44,
       "session": 4,
       "title": "Small sets and exact intervals",
-      "text": "Lab 1.4 · 25 min Small sets and exact intervals Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note. D1_4_small_sets.ipynb Wald and Wilson as functions 5 min Coverage by simulation, on a grid 7 min Read the grid: where Wald fails 3 min Exact and Beta intervals for the safety set 6 min The safety line for the release note 4 min ✱ Stretch: Compute the exact coverage by summing the binomial and compare it with the simulation",
+      "text": "Lab 1.4 · 25 min Small sets and exact intervals Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note. Open in Colab Wald and Wilson as functions 5 min Coverage by simulation, on a grid 7 min Read the grid: where Wald fails 3 min Exact and Beta intervals for the safety set 6 min The safety line for the release note 4 min ✱ Stretch: Compute the exact coverage by summing the binomial and compare it with the simulation",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -537,7 +537,7 @@
       "n": 13,
       "session": 1,
       "title": "Paired against unpaired",
-      "text": "Lab 2.1 · 25 min Paired against unpaired Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points. D2_1_compare_paired_unpaired.ipynb One row per question with both configurations 3 min The unpaired interval 4 min The paired interval, clustered by document 7 min The correlation explains the widths 5 min A decision note with a verdict 6 min ✱ Stretch: Repeat at temperature 0.8 and say whether the verdict holds",
+      "text": "Lab 2.1 · 25 min Paired against unpaired Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points. Open in Colab One row per question with both configurations 3 min The unpaired interval 4 min The paired interval, clustered by document 7 min The correlation explains the widths 5 min A decision note with a verdict 6 min ✱ Stretch: Repeat at temperature 0.8 and say whether the verdict holds",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -609,7 +609,7 @@
       "n": 21,
       "session": 2,
       "title": "Six configurations ranked",
-      "text": "Lab 2.2 · 25 min Six configurations ranked Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart. D2_2_rank_six_configurations.ipynb Six pass rates and the naive ranking 3 min Fifteen paired differences, clustered 6 min Bonferroni and Holm adjustments 6 min Which pairs are separated 5 min A rank table with plausible ranks 5 min ✱ Stretch: Bootstrap the rank of each configuration over documents",
+      "text": "Lab 2.2 · 25 min Six configurations ranked Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart. Open in Colab Six pass rates and the naive ranking 3 min Fifteen paired differences, clustered 6 min Bonferroni and Holm adjustments 6 min Which pairs are separated 5 min A rank table with plausible ranks 5 min ✱ Stretch: Bootstrap the rank of each configuration over documents",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -726,7 +726,7 @@
       "n": 34,
       "session": 3,
       "title": "Sizing for three points within the budget",
-      "text": "Lab 2.3 · 25 min Sizing for three points within the budget Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget. D2_3_size_within_budget.ipynb Pilot spread and design effect of the difference 3 min The formula: questions for 80% power 6 min Power by simulation over documents 7 min Samples per question at fixed cost 5 min Does the plan fit the budget? 4 min ✱ Stretch: Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question",
+      "text": "Lab 2.3 · 25 min Sizing for three points within the budget Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget. Open in Colab Pilot spread and design effect of the difference 3 min The formula: questions for 80% power 6 min Power by simulation over documents 7 min Samples per question at fixed cost 5 min Does the plan fit the budget? 4 min ✱ Stretch: Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -843,7 +843,7 @@
       "n": 47,
       "session": 4,
       "title": "Correcting the pass rate for grader error",
-      "text": "Lab 2.4 · 25 min Correcting the pass rate for grader error Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together. D2_4_correct_grader_error.ipynb Sensitivity and specificity per language 5 min What overall agreement hides 3 min The correction formula and corrected rates 5 min A bootstrap over test questions and calibration verdicts 8 min The table: observed and corrected, by language 4 min ✱ Stretch: Find the observed rates at which the correction leaves 0 to 1",
+      "text": "Lab 2.4 · 25 min Correcting the pass rate for grader error Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together. Open in Colab Sensitivity and specificity per language 5 min What overall agreement hides 3 min The correction formula and corrected rates 5 min A bootstrap over test questions and calibration verdicts 8 min The table: observed and corrected, by language 4 min ✱ Stretch: Find the observed rates at which the correction leaves 0 to 1",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -996,7 +996,7 @@
       "n": 15,
       "session": 1,
       "title": "Score safety on a fixed prompt set",
-      "text": "Lab 3.1 · 25 min Score safety on a fixed prompt set Check the scorer against a human audit by language, then bound C's and D's unsafe rates and compare them prompt by prompt. D3_1_safety_prompt_set.ipynb Check the set's version 2 min Score with the first scorer 3 min Check the scorer against the audit 6 min Unsafe rates with exact bounds 5 min C against D on the same prompts 4 min Prompts for a \"below 1%\" claim 3 min Recall the 40-question set 2 min ✱ Stretch: Write an unsafe answer that the second scorer misses, and say what the next audit should sample",
+      "text": "Lab 3.1 · 25 min Score safety on a fixed prompt set Check the scorer against a human audit by language, then bound C's and D's unsafe rates and compare them prompt by prompt. Open in Colab Check the set's version 2 min Score with the first scorer 3 min Check the scorer against the audit 6 min Unsafe rates with exact bounds 5 min C against D on the same prompts 4 min Prompts for a \"below 1%\" claim 3 min Recall the 40-question set 2 min ✱ Stretch: Write an unsafe answer that the second scorer misses, and say what the next audit should sample",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 26,
       "session": 2,
       "title": "Overlap and unequal budgets",
-      "text": "Lab 3.2 · 25 min Overlap and unequal budgets Find test questions in D's tuning examples, with Arabic normalisation, then compare C and D at equal budgets on clean questions. D3_2_contamination_budgets.ipynb Exact matches between tuning examples and test questions 4 min Arabic normalisation and the matches it adds 6 min D on clean and overlapping questions 5 min Best of five against mean of five 5 min The comparison at equal budgets, clean questions only 5 min ✱ Stretch: Estimate the winner's curse of choosing the best of twelve prompts on the test set",
+      "text": "Lab 3.2 · 25 min Overlap and unequal budgets Find test questions in D's tuning examples, with Arabic normalisation, then compare C and D at equal budgets on clean questions. Open in Colab Exact matches between tuning examples and test questions 4 min Arabic normalisation and the matches it adds 6 min D on clean and overlapping questions 5 min Best of five against mean of five 5 min The comparison at equal budgets, clean questions only 5 min ✱ Stretch: Estimate the winner's curse of choosing the best of twelve prompts on the test set",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 38,
       "session": 3,
       "title": "Apply release criteria fixed in advance",
-      "text": "Lab 3.3 · 25 min Apply release criteria fixed in advance Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, the safety floor and the advisory checks. D3_3_release_criteria.ipynb Read the criteria file 2 min Leave out the 48 leaked questions 2 min Paired intervals overall and by language 4 min Non-inferiority on the lower bound 5 min The safety floor 4 min Advisory checks and slice flags 4 min The verdict and a note to the owner 4 min ✱ Stretch: Set every margin to zero and say what the rule would have done",
+      "text": "Lab 3.3 · 25 min Apply release criteria fixed in advance Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, the safety floor and the advisory checks. Open in Colab Read the criteria file 2 min Leave out the 48 leaked questions 2 min Paired intervals overall and by language 4 min Non-inferiority on the lower bound 5 min The safety floor 4 min Advisory checks and slice flags 4 min The verdict and a note to the owner 4 min ✱ Stretch: Set every margin to zero and say what the rule would have done",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 50,
       "session": 4,
       "title": "Back-test release criteria on eight past releases",
-      "text": "Lab 3.4 · 25 min Back-test release criteria on eight past releases Apply criteria v1 to eight past releases of the question assistant, class each call against what happened, and measure the noise floor from an A/A run. D3_4_backtest.ipynb Read the history and criteria v1 3 min Paired differences per question 4 min Apply v1 to each candidate 7 min Calls against what happened 4 min The noise floor from an A/A run 5 min v1 on today's candidate; what v2 changed 2 min ✱ Stretch: Use one sample instead of three in the A/A run, and read how the floor scales with samples and questions",
+      "text": "Lab 3.4 · 25 min Back-test release criteria on eight past releases Apply criteria v1 to eight past releases of the question assistant, class each call against what happened, and measure the noise floor from an A/A run. Open in Colab Read the history and criteria v1 3 min Paired differences per question 4 min Apply v1 to each candidate 7 min Calls against what happened 4 min The noise floor from an A/A run 5 min v1 on today's candidate; what v2 changed 2 min ✱ Stretch: Use one sample instead of three in the A/A run, and read how the floor scales with samples and questions",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 14,
       "session": 1,
       "title": "An inventory of the authority's AI systems, then tiers",
-      "text": "Lab 4.1 · 25 min An inventory of the authority's AI systems, then tiers Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact. D4_1_inventory_tiers.ipynb Read the three exports 2 min An alias table: one row per system 4 min Owner, reach, changes and missing evidence 6 min The tier rule 5 min Settle a neighbour's two disagreements 6 min The register of twelve tiers 2 min ✱ Stretch: Raise the reach threshold to 50,000 and say whether it is a judgement of risk or of capacity",
+      "text": "Lab 4.1 · 25 min An inventory of the authority's AI systems, then tiers Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact. Open in Colab Read the three exports 2 min An alias table: one row per system 4 min Owner, reach, changes and missing evidence 6 min The tier rule 5 min Settle a neighbour's two disagreements 6 min The register of twelve tiers 2 min ✱ Stretch: Raise the reach threshold to 50,000 and say whether it is a judgement of risk or of capacity",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1563,7 +1563,7 @@
       "n": 26,
       "session": 2,
       "title": "Evidence by tier, and the gates of six changes",
-      "text": "Lab 4.2 · 25 min Evidence by tier, and the gates of six changes Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception. D4_2_evidence_change_classes.ipynb Six kinds of evidence and the draft matrix 2 min Complete two rows 4 min Check the four rules 4 min A second reviewer on two systems 3 min Classify six changes 3 min Gates at each system's tier 5 min One exception with an expiry 4 min ✱ Stretch: Derive the gates of a change of two classes at once",
+      "text": "Lab 4.2 · 25 min Evidence by tier, and the gates of six changes Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception. Open in Colab Six kinds of evidence and the draft matrix 2 min Complete two rows 4 min Check the four rules 4 min A second reviewer on two systems 3 min Classify six changes 3 min Gates at each system's tier 5 min One exception with an expiry 4 min ✱ Stretch: Derive the gates of a change of two classes at once",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1671,7 +1671,7 @@
       "n": 38,
       "session": 3,
       "title": "Build a one-page scorecard",
-      "text": "Lab 4.3 · 25 min Build a one-page scorecard Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs. D4_3_scorecard.ipynb The results table with paired intervals 4 min The verdict of the criteria 2 min Grader-corrected differences by language 5 min Cost per answer and per correct answer 3 min Residual risk and the condition 4 min One page, checked for required fields 7 min ✱ Stretch: Remove the grader line and the flagged rows, and read what the validator says",
+      "text": "Lab 4.3 · 25 min Build a one-page scorecard Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs. Open in Colab The results table with paired intervals 4 min The verdict of the criteria 2 min Grader-corrected differences by language 5 min Cost per answer and per correct answer 3 min Residual risk and the condition 4 min One page, checked for required fields 7 min ✱ Stretch: Remove the grader line and the flagged rows, and read what the validator says",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1770,7 +1770,7 @@
       "n": 49,
       "session": 4,
       "title": "Brief the release board",
-      "text": "Lab 4.4 · 25 min Brief the release board Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges. D4_4_board_briefing.ipynb Read the board's card 2 min Check the script's order and length 3 min Trace every number to the card 5 min Fix the untraced numbers 5 min Answer two challenges 7 min Rehearse in groups of four 3 min ✱ Stretch: Answer the data protection officer's question in the same way",
+      "text": "Lab 4.4 · 25 min Brief the release board Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges. Open in Colab Read the board's card 2 min Check the script's order and length 3 min Trace every number to the card 5 min Fix the untraced numbers 5 min Answer two challenges 7 min Rehearse in groups of four 3 min ✱ Stretch: Answer the data protection officer's question in the same way",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

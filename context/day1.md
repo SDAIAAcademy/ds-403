@@ -150,7 +150,7 @@ Lab 1.1 · 25 min
 
 Bootstrap configuration D's pass rate on the 600 questions and compare the interval with the one from the formula standard error.
 
-[D1_1_bootstrap_pass_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
 
 - [ ] Load the logs and compute the pass rate of one sample (4 min)
 - [ ] The formula standard error and a 95% interval (5 min)
@@ -247,7 +247,7 @@ Lab 1.2 · 25 min
 
 Compute standard errors clustered by source document for four configurations, the design effect and the effective number of items, and check the formula with a cluster bootstrap and statsmodels.
 
-[D1_2_compute_standard_errors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
 
 - [ ] Questions per document and pass rate per document (4 min)
 - [ ] The clustered standard error by formula (7 min)
@@ -333,7 +333,7 @@ Lab 1.3 · 25 min
 
 Split the variance of the pass rate into item and sampling parts at temperatures 0.2 and 0.8, and predict how the standard error falls with more samples per question.
 
-[D1_3_split_variance_into.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
 
 - [ ] One row per question: the mean of five samples (4 min)
 - [ ] Within-item variance at each temperature (6 min)
@@ -489,7 +489,7 @@ Lab 1.4 · 25 min
 
 Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note.
 
-[D1_4_small_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
 
 - [ ] Wald and Wilson as functions (5 min)
 - [ ] Coverage by simulation, on a grid (7 min)

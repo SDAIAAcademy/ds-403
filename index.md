@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day1.md
   - Explain what population an evaluation score estimates
   - Compute the formula standard error of a pass rate
   - Bootstrap a pass rate and compare the two intervals
-  - [Lab 1.1: A pass rate with two intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
+  - [Lab 1.1: A pass rate with two intervals](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
 - **Session 2: Clustered items**
   - Explain why items from one source document are not independent
   - Compute a standard error clustered by document
   - Report the design effect and the effective number of items
-  - [Lab 1.2: Clustered by document (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
+  - [Lab 1.2: Clustered by document](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
 - **Session 3: Repeated samples**
   - Split the variance of a score into item and sampling parts
   - Predict the standard error for K samples per item
   - Distinguish the mean pass rate, pass@k and pass^k
-  - [Lab 1.3: Item and sampling variance (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
+  - [Lab 1.3: Item and sampling variance](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
 - **Session 4: Small sets and exact intervals**
   - Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1
   - Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior
   - Write a safety line that states an upper bound instead of a claim of zero failures
-  - [Lab 1.4: Small sets and exact intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
+  - [Lab 1.4: Small sets and exact intervals](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
 
 ### Day 2: Comparing systems
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day2.md
   - Compute a paired difference with a clustered standard error
   - Explain the width of paired and unpaired intervals from the correlation
   - Write a verdict against a minimum effect
-  - [Lab 2.1: Paired against unpaired (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
+  - [Lab 2.1: Paired against unpaired](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 - **Session 2: Many configurations**
   - Explain why fifteen comparisons need adjustment
   - Compute Bonferroni and Holm adjusted paired intervals
   - Report a ranking with the set of plausible ranks
-  - [Lab 2.2: Six configurations ranked (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
+  - [Lab 2.2: Six configurations ranked](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 - **Session 3: Sizing an evaluation within a budget**
   - Compute the questions needed to detect a minimum effect with stated power, including the design effect
   - Check the formula by simulating the planned test over resampled documents
   - Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit
-  - [Lab 2.3: Sizing for three points within the budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
+  - [Lab 2.3: Sizing for three points within the budget](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
 - **Session 4: Correcting for grader error**
   - Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts
   - Correct a pass rate for grader error and state when the correction is valid
   - Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts
-  - [Lab 2.4: Correcting the pass rate for grader error (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
+  - [Lab 2.4: Correcting the pass rate for grader error](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
 
 ### Day 3: Safety, contamination and release criteria
 
@@ -85,23 +85,23 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day3.md
   - Check an automated safety scorer's false alarms and misses by language against a stratified human audit
   - Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts
   - Size a safety claim with the rule of three and say what a bound cannot show
-  - [Lab 3.1: Score safety on a fixed prompt set (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
+  - [Lab 3.1: Score safety on a fixed prompt set](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
 - **Session 2: Contamination and unequal budgets**
   - Detect overlap between test items and tuning examples, including Arabic spelling variants
   - Measure how overlap changes a score
   - Recompute a comparison at equal budgets
   - Judge a public benchmark score for wrong answer keys, exposure and saturation
-  - [Lab 3.2: Overlap and unequal budgets (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
+  - [Lab 3.2: Overlap and unequal budgets](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
 - **Session 3: Release criteria**
   - Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results
   - Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse
   - State a verdict from the criteria and the condition a failed advisory check requires
-  - [Lab 3.3: Apply release criteria fixed in advance (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
+  - [Lab 3.3: Apply release criteria fixed in advance](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
 - **Session 4: Back-testing release criteria**
   - Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown
   - Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin
   - Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate
-  - [Lab 3.4: Back-test release criteria on eight past releases (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
+  - [Lab 3.4: Back-test release criteria on eight past releases](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
 
 ### Day 4: Evaluation programmes and the release board
 
@@ -111,22 +111,22 @@ Slides: https://sdaiaacademy.github.io/ds-403/slides/day4.md
   - Reconcile procurement, IT and team records into an inventory with each system's current owner, reach, change rate and missing evidence
   - Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach
   - Settle a disagreement between two raters with a fact quoted from the system's description
-  - [Lab 4.1: An inventory of the authority's AI systems, then tiers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
+  - [Lab 4.1: An inventory of the authority's AI systems, then tiers](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
 - **Session 2: Evidence by tier and change classes**
   - Specify the evidence each tier requires before and after release and check the matrix against four consistency rules
   - Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks
   - Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up
-  - [Lab 4.2: Evidence by tier, and the gates of six changes (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
+  - [Lab 4.2: Evidence by tier, and the gates of six changes](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
 - **Session 3: Scorecards with uncertainty**
   - Build a one-page scorecard that leads with the criteria's decision and shows every slice with its paired interval
   - Report grader-corrected differences by language and cost per correct answer
   - Check a scorecard for the required fields and write residual risk and a condition in plain words
-  - [Lab 4.3: Build a one-page scorecard (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
+  - [Lab 4.3: Build a one-page scorecard](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
 - **Session 4: Briefing a release board**
   - Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions
   - Trace every number in a briefing to the scorecard and replace derived numbers
   - Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition
-  - [Lab 4.4: Brief the release board (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
+  - [Lab 4.4: Brief the release board](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -233,4 +233,4 @@ An evaluation report and release recommendation on two or more open-weight confi
 
 SDAIA Academy · Data Science Track · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 40d9e80
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 40d9e80

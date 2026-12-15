@@ -158,7 +158,7 @@ Lab 4.1 · 25 min
 
 Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact.
 
-[D4_1_inventory_tiers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
 
 - [ ] Read the three exports (2 min)
 - [ ] An alias table: one row per system (4 min)
@@ -295,7 +295,7 @@ Lab 4.2 · 25 min
 
 Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception.
 
-[D4_2_evidence_change_classes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
 
 - [ ] Six kinds of evidence and the draft matrix (2 min)
 - [ ] Complete two rows (4 min)
@@ -427,7 +427,7 @@ Lab 4.3 · 25 min
 
 Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs.
 
-[D4_3_scorecard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
 
 - [ ] The results table with paired intervals (4 min)
 - [ ] The verdict of the criteria (2 min)
@@ -536,7 +536,7 @@ Lab 4.4 · 25 min
 
 Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges.
 
-[D4_4_board_briefing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
 
 - [ ] Read the board's card (2 min)
 - [ ] Check the script's order and length (3 min)

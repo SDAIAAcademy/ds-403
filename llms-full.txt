@@ -168,7 +168,7 @@ Lab 1.1 · 25 min
 
 Bootstrap configuration D's pass rate on the 600 questions and compare the interval with the one from the formula standard error.
 
-[D1_1_bootstrap_pass_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_1_bootstrap_pass_rate.ipynb)
 
 - [ ] Load the logs and compute the pass rate of one sample (4 min)
 - [ ] The formula standard error and a 95% interval (5 min)
@@ -265,7 +265,7 @@ Lab 1.2 · 25 min
 
 Compute standard errors clustered by source document for four configurations, the design effect and the effective number of items, and check the formula with a cluster bootstrap and statsmodels.
 
-[D1_2_compute_standard_errors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_2_compute_standard_errors.ipynb)
 
 - [ ] Questions per document and pass rate per document (4 min)
 - [ ] The clustered standard error by formula (7 min)
@@ -351,7 +351,7 @@ Lab 1.3 · 25 min
 
 Split the variance of the pass rate into item and sampling parts at temperatures 0.2 and 0.8, and predict how the standard error falls with more samples per question.
 
-[D1_3_split_variance_into.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_3_split_variance_into.ipynb)
 
 - [ ] One row per question: the mean of five samples (4 min)
 - [ ] Within-item variance at each temperature (6 min)
@@ -507,7 +507,7 @@ Lab 1.4 · 25 min
 
 Simulate the coverage of four interval methods on a grid of sizes and rates, put exact and Bayesian intervals on the 40-question safety set, and write the safety line for the release note.
 
-[D1_4_small_sets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D1_4_small_sets.ipynb)
 
 - [ ] Wald and Wilson as functions (5 min)
 - [ ] Coverage by simulation, on a grid (7 min)
@@ -660,7 +660,7 @@ Lab 2.1 · 25 min
 
 Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points.
 
-[D2_1_compare_paired_unpaired.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 
 - [ ] One row per question with both configurations (3 min)
 - [ ] The unpaired interval (4 min)
@@ -760,7 +760,7 @@ Lab 2.2 · 25 min
 
 Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart.
 
-[D2_2_rank_six_configurations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 
 - [ ] Six pass rates and the naive ranking (3 min)
 - [ ] Fifteen paired differences, clustered (6 min)
@@ -898,7 +898,7 @@ Lab 2.3 · 25 min
 
 Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.
 
-[D2_3_size_within_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
 
 - [ ] Pilot spread and design effect of the difference (3 min)
 - [ ] The formula: questions for 80% power (6 min)
@@ -1042,7 +1042,7 @@ Lab 2.4 · 25 min
 
 Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together.
 
-[D2_4_correct_grader_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
 
 - [ ] Sensitivity and specificity per language (5 min)
 - [ ] What overall agreement hides (3 min)
@@ -1227,7 +1227,7 @@ Lab 3.1 · 25 min
 
 Check the scorer against a human audit by language, then bound C's and D's unsafe rates and compare them prompt by prompt.
 
-[D3_1_safety_prompt_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_1_safety_prompt_set.ipynb)
 
 - [ ] Check the set's version (2 min)
 - [ ] Score with the first scorer (3 min)
@@ -1354,7 +1354,7 @@ Lab 3.2 · 25 min
 
 Find test questions in D's tuning examples, with Arabic normalisation, then compare C and D at equal budgets on clean questions.
 
-[D3_2_contamination_budgets.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_2_contamination_budgets.ipynb)
 
 - [ ] Exact matches between tuning examples and test questions (4 min)
 - [ ] Arabic normalisation and the matches it adds (6 min)
@@ -1480,7 +1480,7 @@ Lab 3.3 · 25 min
 
 Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, the safety floor and the advisory checks.
 
-[D3_3_release_criteria.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_3_release_criteria.ipynb)
 
 - [ ] Read the criteria file (2 min)
 - [ ] Leave out the 48 leaked questions (2 min)
@@ -1619,7 +1619,7 @@ Lab 3.4 · 25 min
 
 Apply criteria v1 to eight past releases of the question assistant, class each call against what happened, and measure the noise floor from an A/A run.
 
-[D3_4_backtest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D3_4_backtest.ipynb)
 
 - [ ] Read the history and criteria v1 (3 min)
 - [ ] Paired differences per question (4 min)
@@ -1790,7 +1790,7 @@ Lab 4.1 · 25 min
 
 Reconcile three exports into an inventory of the authority's AI systems, then tier all twelve and settle two disagreements with a fact.
 
-[D4_1_inventory_tiers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_1_inventory_tiers.ipynb)
 
 - [ ] Read the three exports (2 min)
 - [ ] An alias table: one row per system (4 min)
@@ -1927,7 +1927,7 @@ Lab 4.2 · 25 min
 
 Complete and check the evidence matrix, classify six proposed changes, derive their gates, and write one bounded exception.
 
-[D4_2_evidence_change_classes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_2_evidence_change_classes.ipynb)
 
 - [ ] Six kinds of evidence and the draft matrix (2 min)
 - [ ] Complete two rows (4 min)
@@ -2059,7 +2059,7 @@ Lab 4.3 · 25 min
 
 Build the question assistant's one-page scorecard from the results and the criteria, then check it for every field the board needs.
 
-[D4_3_scorecard.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_3_scorecard.ipynb)
 
 - [ ] The results table with paired intervals (4 min)
 - [ ] The verdict of the criteria (2 min)
@@ -2168,7 +2168,7 @@ Lab 4.4 · 25 min
 
 Check a draft briefing's order and length, trace its numbers to the scorecard, fix the rest and answer two challenges.
 
-[D4_4_board_briefing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D4_4_board_briefing.ipynb)
 
 - [ ] Read the board's card (2 min)
 - [ ] Check the script's order and length (3 min)

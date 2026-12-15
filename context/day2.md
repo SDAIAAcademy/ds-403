@@ -141,7 +141,7 @@ Lab 2.1 · 25 min
 
 Compare configurations C and D with paired and unpaired analyses, explain the two widths from the correlation between them, and write a decision note against a minimum effect of three points.
 
-[D2_1_compare_paired_unpaired.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_1_compare_paired_unpaired.ipynb)
 
 - [ ] One row per question with both configurations (3 min)
 - [ ] The unpaired interval (4 min)
@@ -241,7 +241,7 @@ Lab 2.2 · 25 min
 
 Rank six configurations on the same 600 questions with paired intervals adjusted for fifteen comparisons, and report which configurations cannot be told apart.
 
-[D2_2_rank_six_configurations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_2_rank_six_configurations.ipynb)
 
 - [ ] Six pass rates and the naive ranking (3 min)
 - [ ] Fifteen paired differences, clustered (6 min)
@@ -379,7 +379,7 @@ Lab 2.3 · 25 min
 
 Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.
 
-[D2_3_size_within_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
 
 - [ ] Pilot spread and design effect of the difference (3 min)
 - [ ] The formula: questions for 80% power (6 min)
@@ -523,7 +523,7 @@ Lab 2.4 · 25 min
 
 Measure the grader against 300 human labels in each language, correct C's and D's pass rates, and bootstrap the test documents and the calibration verdicts together.
 
-[D2_4_correct_grader_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_4_correct_grader_error.ipynb)
 
 - [ ] Sensitivity and specificity per language (5 min)
 - [ ] What overall agreement hides (3 min)
