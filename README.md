@@ -98,7 +98,7 @@ The starter is in `labs/capstone/`. The rubric: uncertainty and comparison 25, s
 - AE-303 Evaluation-Driven Development for Language Model Applications (AI Engineering path)
 - Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation
 - Computes bootstrap intervals and paired tests in code
-- Has logged a language model's outputs through an API
+- Reads item-level logs of a language model's answers: question, sample and grader verdict
 
 <!-- academy:tools -->
 ## Tools
