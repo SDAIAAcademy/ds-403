@@ -4,18 +4,18 @@
 # ///
 
 # %% [markdown]
-# # Lab 3.4 · Correcting the pass rate
+# # Lab 2.4 · Correcting the pass rate for grader error
 #
-# Day 3 · Session 4 (Correcting for grader error) · 25 min.
+# Day 2 · Session 4 (Correcting for grader error) · 25 min.
 #
-# The grader passes a quarter of bad Arabic answers. You correct configurations C's and D's pass rates for the grader's error in each language, and build intervals that resample both the 600 test questions (by document) and the 300 human-labelled verdicts, so the uncertainty of the calibration is carried into the interval.
+# Every pass rate so far came from a model grader. The bilingual human-labelling panel labelled 300 of the answers by hand (150 Arabic, 150 English). You measure the grader as an instrument in each language, correct configurations C's and D's pass rates for its error, and build intervals that resample both the test questions (by document) and the 300 human-labelled verdicts, so the uncertainty of the calibration reaches the interval.
 #
 # **Tasks**
-# - [ ] The correction formula as a function · 5 min
-# - [ ] Corrected rates by language · 5 min
-# - [ ] An interval from the test set only · 4 min
-# - [ ] A bootstrap over test questions and calibration verdicts · 7 min
-# - [ ] The table: uncorrected and corrected, by language · 4 min
+# - [ ] Sensitivity and specificity per language · 5 min
+# - [ ] What overall agreement hides · 3 min
+# - [ ] The correction formula and corrected rates · 5 min
+# - [ ] A bootstrap over test questions and calibration verdicts · 8 min
+# - [ ] The table: observed and corrected, by language · 4 min
 # - [ ] ✱ Stretch · Find the observed rates at which the correction leaves 0 to 1
 
 # %%
@@ -38,16 +38,58 @@ import numpy as np
 import pandas as pd
 import bunyan as U
 
-REF = U.reference("d3_4")
+REF = U.reference("d2_4")
 
 # %% [markdown]
-# ## 1 · The correction formula
+# ## 1 · Sensitivity and specificity per language
+#
+# Sensitivity = P(grader passes | people pass); specificity = P(grader fails | people fail). Each is a proportion in its own column of the confusion table, so each gets a Wilson interval on its own count (Lab 1.4).
+#
+# ✏️ **Exercise** · Return a dict with `sens`, `sens_lo`, `sens_hi`, `spec`, `spec_lo`, `spec_hi`, `n_pos`, `n_neg` for one language.
+
+# %%
+calib = U.load("grader_calibration")
+
+
+def grader_rates(g: pd.DataFrame) -> dict:
+    # BEGIN SOLUTION
+    pos, neg = g[g.human_pass == 1], g[g.human_pass == 0]
+    tp, tn = int(pos.grader_pass.sum()), int((neg.grader_pass == 0).sum())
+    s_lo, s_hi = U.wilson(tp, len(pos))
+    c_lo, c_hi = U.wilson(tn, len(neg))
+    return {"sens": tp / len(pos), "sens_lo": s_lo, "sens_hi": s_hi,
+            "spec": tn / len(neg), "spec_lo": c_lo, "spec_hi": c_hi, "n_pos": len(pos), "n_neg": len(neg)}
+    # END SOLUTION
+
+
+# %%
+rates = {}
+for lang, g in calib.groupby("language"):
+    try:
+        rates[lang] = grader_rates(g)
+    except NotImplementedError:
+        rates[lang] = REF["grader"][lang]
+    U.check(f"specificity in {lang}", rates[lang]["spec"], REF["grader"][lang]["spec"], 1e-9)
+print(pd.DataFrame(rates).T.round(3).to_string())
+
+# %% [markdown]
+# ## 2 · What overall agreement hides
+#
+# The evaluation lead's report says the grader "agrees with the human panel on most verdicts". Agreement is dominated by the larger class (answers people pass), so it can be high while the grader passes a quarter of the bad Arabic answers.
+
+# %%
+agree = (calib.human_pass == calib.grader_pass)
+print(f"overall agreement {agree.mean():.3f}; Arabic {agree[calib.language == 'ar'].mean():.3f}; English {agree[calib.language == 'en'].mean():.3f}")
+print(f"share of bad Arabic answers the grader passes: {1 - rates['ar']['spec']:.1%}; English: {1 - rates['en']['spec']:.1%}")
+
+# %% [markdown]
+# ## 3 · The correction formula and corrected rates
 #
 # If the true pass rate is $\theta$, the grader passes a share $p = \theta\cdot sens + (1-\theta)(1-spec)$ of answers. Solve for $\theta$:
 #
 # $$\hat\theta = \frac{p + spec - 1}{sens + spec - 1}$$
 #
-# (Rogan and Gladen's estimator; AE-303 used it for a point estimate.) It needs $sens + spec > 1$: a grader no better than chance cannot be corrected.
+# (Rogan and Gladen's estimator.) It needs $sens + spec > 1$: a grader no better than chance cannot be corrected.
 #
 # ✏️ **Exercise** · Write it.
 
@@ -64,13 +106,6 @@ try:
     correct = corrected
 except NotImplementedError:
     correct = U.corrected_rate
-
-# %% [markdown]
-# ## 2 · Corrected rates by language
-
-# %%
-calib = U.load("grader_calibration")
-rates = {lang: U.rates(g) for lang, g in calib.groupby("language")}
 scores = {c: U.item_means(c, 0.2) for c in ("C", "D")}
 rows = []
 for c, t in scores.items():
@@ -85,24 +120,9 @@ print(point.round(4).to_string(index=False))
 # %% [markdown]
 # **Look at** the Arabic rows: the correction lowers them more, because the grader is more lenient in Arabic.
 #
-# ## 3 · An interval from the test set only
-#
-# Treat sens and spec as known: the corrected rate is a linear function of $p$, so its SE is the clustered SE of $p$ divided by $(sens + spec - 1)$. This interval is too narrow: the 49 Arabic failures behind the specificity are themselves a small sample.
-
-# %%
-def test_only_se(t: pd.DataFrame, lang: str) -> float:
-    g = t[t.language == lang]
-    r = rates[lang]
-    return U.clustered_se(g.score, g.doc_id) / (r["sens"] + r["spec"] - 1)
-
-
-for c, t in scores.items():
-    print(c, {lang: round(test_only_se(t, lang), 4) for lang in ("ar", "en")})
-
-# %% [markdown]
 # ## 4 · A bootstrap over test questions and calibration verdicts
 #
-# Each replicate resamples **documents** of the test set and, independently, the **calibration verdicts** within each language; recomputes sens, spec and the observed rate; and corrects. The spread carries both sources of uncertainty.
+# Treating sens and spec as exact gives an interval that is too narrow: the Arabic specificity rests on fewer than 50 failed answers. Each replicate below resamples **documents** of the test set and, independently, the **calibration verdicts** of that language; recomputes sens, spec and the observed rate; and corrects. The spread carries both sources of uncertainty.
 #
 # ✏️ **Exercise** · Return an array of `B` corrected rates for one configuration and language.
 
@@ -140,14 +160,13 @@ for c, t in scores.items():
             lo, hi = REF["boot"][f"{c}_{lang}"]
         rows.append({"config": c, "language": lang, "boot_lo": lo, "boot_hi": hi})
 boot = pd.DataFrame(rows)
-print(boot.round(4).to_string(index=False))
 w_ar = boot.query("config == 'C' and language == 'ar'")
 assert abs(w_ar.boot_lo.iloc[0] - REF["boot"]["C_ar"][0]) < 0.03, w_ar
 
 # %% [markdown]
-# ## 5 · The table: uncorrected and corrected, by language
+# ## 5 · The table: observed and corrected, by language
 #
-# For each configuration and language: the observed rate with its clustered interval, the corrected rate with the bootstrap interval. This is the evidence for LO4.
+# For each configuration and language: the observed rate with its clustered interval, the corrected rate with the bootstrap interval.
 
 # %%
 table = point.merge(boot, on=["config", "language"])
@@ -159,15 +178,15 @@ for _, r in table.iterrows():
 table["observed (95% CI)"] = obs_ci
 table["corrected (95% CI)"] = [f"{100 * r.corrected:.1f} ({100 * r.boot_lo:.1f} to {100 * r.boot_hi:.1f})" for _, r in table.iterrows()]
 print(table[["config", "language", "observed (95% CI)", "corrected (95% CI)"]].to_string(index=False))
-out = Path("artifacts/D3_4"); out.mkdir(parents=True, exist_ok=True)
+out = Path("artifacts/D2_4"); out.mkdir(parents=True, exist_ok=True)
 table.to_csv(out / "corrected_rates.csv", index=False)
 
 # %% [markdown]
-# **Look at** the widths: the corrected intervals are wider than the observed ones, mostly because of the calibration set, and widest in Arabic, where only 49 failed answers inform the specificity.
+# **Look at** the widths: the corrected intervals are wider than the observed ones, mostly because of the calibration set, and widest in Arabic, where few failed answers inform the specificity. To narrow them, label more answers the grader **passed**: that is where its false passes hide.
 #
 # ## ✱ Stretch · When the correction leaves 0 to 1
 #
-# The corrected rate is below 0 when $p < 1 - spec$ and above 1 when $p > sens$. Find those bounds per language, and say what to report when it happens (clip to the bound and say so, or report the interval only).
+# The corrected rate is below 0 when $p < 1 - spec$ and above 1 when $p > sens$. Find those bounds per language, and say what to report when it happens.
 
 # %%
 for lang, r in rates.items():
@@ -176,15 +195,15 @@ for lang, r in rates.items():
 # %% [markdown]
 # ## Check yourself
 #
-# 1. Why is the test-only interval too narrow?
-# <details><summary>Answer</summary>It treats sensitivity and specificity as exact, but they come from 300 labels, and the Arabic specificity from only 49 failed answers.</details>
+# 1. Agreement is about 91% overall. Why is that not enough to trust the grader's pass rates?
+# <details><summary>Answer</summary>Agreement mixes the two error rates and is dominated by the common class; the Arabic specificity of about 0.73 means a quarter of bad Arabic answers are passed, which inflates Arabic pass rates.</details>
 #
-# 2. The corrected Arabic rate of C fell more than the English one. What does that do to the language gap?
-# <details><summary>Answer</summary>It widens it: the lenient Arabic grader was hiding part of C's Arabic weakness. Lab 4.3 measures the gap.</details>
+# 2. Why is an interval that treats sens and spec as known too narrow?
+# <details><summary>Answer</summary>They come from 300 labels, and the Arabic specificity from fewer than 50 failed answers; their own sampling error belongs in the interval.</details>
 #
 # 3. What assumption makes the correction valid?
 # <details><summary>Answer</summary>That the grader's sensitivity and specificity on the calibration answers equal those on the test answers, in each language: the calibration sample must come from the same kind of answers.</details>
 #
 # ## Carry forward
 #
-# `artifacts/D3_4/corrected_rates.csv`; Lab 4.3 recomputes what it needs and has the reference in `data/reference/d3_4.json`.
+# `artifacts/D2_4/corrected_rates.csv`. The scorecard of Day 4 reports corrected rates by language next to the observed ones.

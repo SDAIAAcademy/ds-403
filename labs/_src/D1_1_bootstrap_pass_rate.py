@@ -129,7 +129,7 @@ print(f"bootstrap SE {boot_se:.4f}; percentile interval {b_lo:.3f} to {b_hi:.3f}
 # %% [markdown]
 # ## 4 · Compare the two intervals and the two distributions
 #
-# **Look at** the histogram: the bootstrap rates and the normal curve the formula assumes. With 600 questions and a rate far from 0 or 1 they agree. Day 3 shows where they stop agreeing.
+# **Look at** the histogram: the bootstrap rates and the normal curve the formula assumes. With 600 questions and a rate far from 0 or 1 they agree. Session 4 shows where they stop agreeing.
 
 # %%
 fig, ax = plt.subplots(figsize=(7, 3.2))

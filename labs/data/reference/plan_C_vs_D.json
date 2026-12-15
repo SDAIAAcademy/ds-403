@@ -19,7 +19,7 @@
  "minimum_effect": 0.03,
  "alpha": 0.05,
  "power": 0.8,
- "decision_rule": "Release D if the lower end of the 95% interval of D minus C is above 0; call it worth the switch only if the interval also includes or exceeds the minimum effect of 0.03; otherwise keep C",
+ "decision_rule": "Switch to D if the whole 95% interval of D minus C is above the minimum effect of 0.03; if it is above 0 but includes values below 0.03, D is better but not shown to be better by enough: keep C or run a larger evaluation; if it includes 0, no difference is shown: keep C",
  "slices": [
   "language",
   "category"

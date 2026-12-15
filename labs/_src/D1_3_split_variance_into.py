@@ -158,4 +158,4 @@ print(f"observed SE with K=2 at 0.8: {U.se_formula(k2):.4f}; predicted {predicte
 #
 # ## Carry forward
 #
-# The variance parts return in Lab 2.4, which reads them from `data/reference/d1_3.json` if this lab was not finished.
+# The variance parts return in Lab 2.3, which reads them from `data/reference/d1_3.json` if this lab was not finished.

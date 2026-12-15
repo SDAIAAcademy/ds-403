@@ -4,9 +4,9 @@
 # ///
 
 # %% [markdown]
-# # Lab 4.1 · Overlap and unequal budgets
+# # Lab 3.2 · Overlap and unequal budgets
 #
-# Day 4 · Session 1 (Contamination and unequal budgets) · 25 min.
+# Day 3 · Session 2 (Contamination and unequal budgets) · 25 min.
 #
 # The evaluation lead's leaderboard puts configuration D far ahead of C. Before reading its claims, check how the comparison was made: whether test questions appear among the 120 examples used to tune D's prompt (some only after Arabic spelling is normalised), what D scores on the clean questions, and what the comparison looks like when both configurations are scored the same way.
 #
@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 import bunyan as U
 
-REF = U.reference("d4_1")
+REF = U.reference("d3_2")
 
 # %% [markdown]
 # ## 1 · Exact matches
@@ -180,4 +180,4 @@ print(f"best of 12 equally good prompts scores {100 * np.mean(gains):.1f} points
 #
 # ## Carry forward
 #
-# Lab 4.2 classes the leaderboard's claims; it recomputes what it needs, with these results in `data/reference/d4_1.json`.
+# Lab 3.3 judges D against C on the 552 clean questions only; `data/release/excluded_items.csv` lists the 48 overlapping ones, and these results are in `data/reference/d3_2.json`.

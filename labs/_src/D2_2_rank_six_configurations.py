@@ -187,4 +187,4 @@ print(first.round(3).to_string())
 #
 # ## Carry forward
 #
-# Nothing to save. Day 4's audit uses the same reasoning on the leaderboard's ranking.
+# Nothing to save. Day 3's audit uses the same reasoning on the leaderboard's ranking.

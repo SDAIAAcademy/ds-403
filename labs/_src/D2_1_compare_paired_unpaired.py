@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 1 (Paired designs) · 25 min.
 #
-# The director of digital services will switch Watad from configuration C to D only if D is at least three points better. Both answered the same 600 questions. You compare them twice, as if the questions were different (unpaired) and as they are (paired), explain the two widths from the correlation, and write the decision note the plan of Lab 1.4 calls for.
+# The director of digital services will switch Watad from configuration C to D only if D is at least three points better. Both answered the same 600 questions. You compare them twice, as if the questions were different (unpaired) and as they are (paired), explain the two widths from the correlation, and write the decision note the agreed plan calls for.
 #
 # **Tasks**
 # - [ ] One row per question with both configurations · 3 min
@@ -141,7 +141,7 @@ try:
 except NotImplementedError:
     v = REF["verdict"]
 assert v == REF["verdict"], v
-note = f"""Decision note: D against C (plan of Lab 1.4)
+note = f"""Decision note: D against C (plan committed before the results)
 Paired difference D minus C: {100 * d:.1f} points, 95% CI {100 * lo:.1f} to {100 * hi:.1f}, clustered by document, 600 questions, 5 samples, temperature 0.2.
 Minimum effect: {100 * MIN_EFFECT:.0f} points. Verdict: {v}.
 The unpaired analysis would have given +/- {100 * 1.96 * se_u:.1f} points and no conclusion."""
@@ -169,7 +169,7 @@ print(f"at 0.8: {100 * d8:.1f} points, 95% CI {100 * (d8 - 1.96 * s8):.1f} to {1
 # <details><summary>Answer</summary>The document effect moves both configurations together, so it inflates each score's variance but cancels in their difference.</details>
 #
 # 3. The verdict is "better, not shown to matter". What can the director do?
-# <details><summary>Answer</summary>Keep C (the cheaper switch), or commission a larger evaluation sized in Lab 2.3 to tell whether the gain reaches three points. Day 4 adds another reason for caution about D.</details>
+# <details><summary>Answer</summary>Keep C (the cheaper switch), or commission a larger evaluation sized in Lab 2.3 to tell whether the gain reaches three points. Day 3 adds another reason for caution about D.</details>
 #
 # ## Carry forward
 #
