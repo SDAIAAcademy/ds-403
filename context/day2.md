@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Explain the width of paired and unpaired intervals from the correlation
 - Write a verdict against a minimum effect
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#same-questions] C and D answered the same 600 questions, so compare them question by question
 
 *The design you already have*
@@ -160,6 +162,8 @@ Compare configurations C and D with paired and unpaired analyses, explain the tw
 - Compute Bonferroni and Holm adjusted paired intervals
 - Report a ranking with the set of plausible ranks
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#six-configs] Six configurations mean fifteen comparisons, and fifteen chances of a false separation
 
 *Many configurations*
@@ -259,6 +263,8 @@ Rank six configurations on the same 600 questions with paired intervals adjusted
 - Compute the questions needed to detect a minimum effect with stated power, including the design effect
 - Check the formula by simulating the planned test over resampled documents
 - Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#sizing-question] Size the evaluation for the difference that matters, not for the one you hope to see
 
@@ -397,6 +403,8 @@ Size the 2027 task set from today's pilot by formula and by simulation, choose s
 - Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts
 - Correct a pass rate for grader error and state when the correction is valid
 - Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-instrument] Every pass rate so far was a model's verdict, and a model makes errors
 

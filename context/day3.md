@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts
 - Size a safety claim with the rule of three and say what a bound cannot show
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#safety-forty-recall] Zero unsafe answers in 40 supports only "below 7.2%"
 
 *Where Day 1 left the claim*
@@ -195,6 +197,8 @@ Check the scorer against a human audit by language, then bound C's and D's unsaf
 - Recompute a comparison at equal budgets
 - Judge a public benchmark score for wrong answer keys, exposure and saturation
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#the-leaderboard] D at 86.7%, fifteen points ahead of C
 
 *The evaluation lead's leaderboard*
@@ -318,6 +322,8 @@ Find test questions in D's tuning examples, with Arabic normalisation, then comp
 - Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results
 - Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse
 - State a verdict from the criteria and the condition a failed advisory check requires
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#criteria-blocking-advisory] Blocking checks stop a release; advisory checks must be answered
 
@@ -446,6 +452,8 @@ Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, th
 - Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown
 - Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin
 - Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#backtest-history-test-set] History is a test set for release criteria
 

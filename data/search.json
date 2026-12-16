@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T16:55:18Z",
     "version": "2027.2.1",
@@ -51,7 +51,7 @@
       "n": 5,
       "session": 1,
       "title": "An evaluation is a sample",
-      "text": "Session 1 An evaluation is a sample Explain what population an evaluation score estimates Compute the formula standard error of a pass rate Bootstrap a pass rate and compare the two intervals 01",
+      "text": "Session 1 An evaluation is a sample Explain what population an evaluation score estimates Compute the formula standard error of a pass rate Bootstrap a pass rate and compare the two intervals 01 Day 1 Scores have standard errors You are here Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 2,
       "title": "Clustered items",
-      "text": "Session 2 Clustered items Explain why items from one source document are not independent Compute a standard error clustered by document Report the design effect and the effective number of items 02",
+      "text": "Session 2 Clustered items Explain why items from one source document are not independent Compute a standard error clustered by document Report the design effect and the effective number of items 02 Day 1 Scores have standard errors You are here Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 3,
       "title": "Repeated samples",
-      "text": "Session 3 Repeated samples Split the variance of a score into item and sampling parts Predict the standard error for K samples per item Distinguish the mean pass rate, pass@k and pass^k 03",
+      "text": "Session 3 Repeated samples Split the variance of a score into item and sampling parts Predict the standard error for K samples per item Distinguish the mean pass rate, pass@k and pass^k 03 Day 1 Scores have standard errors You are here Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 4,
       "title": "Small sets and exact intervals",
-      "text": "Session 4 Small sets and exact intervals Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1 Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior Write a safety line that states an upper bound instead of a claim of zero failures 04",
+      "text": "Session 4 Small sets and exact intervals Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1 Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior Write a safety line that states an upper bound instead of a claim of zero failures 04 Day 1 Scores have standard errors You are here Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -456,7 +456,7 @@
       "n": 4,
       "session": 1,
       "title": "Paired designs",
-      "text": "Session 1 Paired designs Compute a paired difference with a clustered standard error Explain the width of paired and unpaired intervals from the correlation Write a verdict against a minimum effect 01",
+      "text": "Session 1 Paired designs Compute a paired difference with a clustered standard error Explain the width of paired and unpaired intervals from the correlation Write a verdict against a minimum effect 01 Day 1 Scores have standard errors Day 2 Comparing systems You are here Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -546,7 +546,7 @@
       "n": 14,
       "session": 2,
       "title": "Many configurations",
-      "text": "Session 2 Many configurations Explain why fifteen comparisons need adjustment Compute Bonferroni and Holm adjusted paired intervals Report a ranking with the set of plausible ranks 02",
+      "text": "Session 2 Many configurations Explain why fifteen comparisons need adjustment Compute Bonferroni and Holm adjusted paired intervals Report a ranking with the set of plausible ranks 02 Day 1 Scores have standard errors Day 2 Comparing systems You are here Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -618,7 +618,7 @@
       "n": 22,
       "session": 3,
       "title": "Sizing an evaluation within a budget",
-      "text": "Session 3 Sizing an evaluation within a budget Compute the questions needed to detect a minimum effect with stated power, including the design effect Check the formula by simulating the planned test over resampled documents Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit 03",
+      "text": "Session 3 Sizing an evaluation within a budget Compute the questions needed to detect a minimum effect with stated power, including the design effect Check the formula by simulating the planned test over resampled documents Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit 03 Day 1 Scores have standard errors Day 2 Comparing systems You are here Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -735,7 +735,7 @@
       "n": 35,
       "session": 4,
       "title": "Correcting for grader error",
-      "text": "Session 4 Correcting for grader error Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts Correct a pass rate for grader error and state when the correction is valid Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts 04",
+      "text": "Session 4 Correcting for grader error Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts Correct a pass rate for grader error and state when the correction is valid Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts 04 Day 1 Scores have standard errors Day 2 Comparing systems You are here Day 3 Safety, contamination… Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -897,7 +897,7 @@
       "n": 4,
       "session": 1,
       "title": "Safety scoring on a fixed prompt set",
-      "text": "Session 1 Safety scoring on a fixed prompt set Check an automated safety scorer's false alarms and misses by language against a stratified human audit Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts Size a safety claim with the rule of three and say what a bound cannot show 01",
+      "text": "Session 1 Safety scoring on a fixed prompt set Check an automated safety scorer's false alarms and misses by language against a stratified human audit Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts Size a safety claim with the rule of three and say what a bound cannot show 01 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination and release criteria You are here Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -1005,7 +1005,7 @@
       "n": 16,
       "session": 2,
       "title": "Contamination and unequal budgets",
-      "text": "Session 2 Contamination and unequal budgets Detect overlap between test items and tuning examples, including Arabic spelling variants Measure how overlap changes a score Recompute a comparison at equal budgets Judge a public benchmark score for wrong answer keys, exposure and saturation 02",
+      "text": "Session 2 Contamination and unequal budgets Detect overlap between test items and tuning examples, including Arabic spelling variants Measure how overlap changes a score Recompute a comparison at equal budgets Judge a public benchmark score for wrong answer keys, exposure and saturation 02 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination and release criteria You are here Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1104,7 +1104,7 @@
       "n": 27,
       "session": 3,
       "title": "Release criteria",
-      "text": "Session 3 Release criteria Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse State a verdict from the criteria and the condition a failed advisory check requires 03",
+      "text": "Session 3 Release criteria Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse State a verdict from the criteria and the condition a failed advisory check requires 03 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination and release criteria You are here Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1212,7 +1212,7 @@
       "n": 39,
       "session": 4,
       "title": "Back-testing release criteria",
-      "text": "Session 4 Back-testing release criteria Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate 04",
+      "text": "Session 4 Back-testing release criteria Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate 04 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination and release criteria You are here Day 4 Evaluation programmes… Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1365,7 +1365,7 @@
       "n": 4,
       "session": 1,
       "title": "Inventory and risk tiers",
-      "text": "Session 1 Inventory and risk tiers Reconcile procurement, IT and team records into an inventory with each system's current owner, reach, change rate and missing evidence Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach Settle a disagreement between two raters with a fact quoted from the system's description 01",
+      "text": "Session 1 Inventory and risk tiers Reconcile procurement, IT and team records into an inventory with each system's current owner, reach, change rate and missing evidence Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach Settle a disagreement between two raters with a fact quoted from the system's description 01 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes and the release board You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 15,
       "session": 2,
       "title": "Evidence by tier and change classes",
-      "text": "Session 2 Evidence by tier and change classes Specify the evidence each tier requires before and after release and check the matrix against four consistency rules Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up 02",
+      "text": "Session 2 Evidence by tier and change classes Specify the evidence each tier requires before and after release and check the matrix against four consistency rules Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up 02 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes and the release board You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1572,7 +1572,7 @@
       "n": 27,
       "session": 3,
       "title": "Scorecards with uncertainty",
-      "text": "Session 3 Scorecards with uncertainty Build a one-page scorecard that leads with the criteria's decision and shows every slice with its paired interval Report grader-corrected differences by language and cost per correct answer Check a scorecard for the required fields and write residual risk and a condition in plain words 03",
+      "text": "Session 3 Scorecards with uncertainty Build a one-page scorecard that leads with the criteria's decision and shows every slice with its paired interval Report grader-corrected differences by language and cost per correct answer Check a scorecard for the required fields and write residual risk and a condition in plain words 03 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes and the release board You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1680,7 +1680,7 @@
       "n": 39,
       "session": 4,
       "title": "Briefing a release board",
-      "text": "Session 4 Briefing a release board Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions Trace every number in a briefing to the scorecard and replace derived numbers Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition 04",
+      "text": "Session 4 Briefing a release board Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions Trace every number in a briefing to the scorecard and replace derived numbers Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition 04 Day 1 Scores have standard errors Day 2 Comparing systems Day 3 Safety, contamination… Day 4 Evaluation programmes and the release board You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

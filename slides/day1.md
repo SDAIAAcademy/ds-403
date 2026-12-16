@@ -68,6 +68,8 @@ The question assistant answers applicants' questions on building regulations, in
 - Compute the formula standard error of a pass rate
 - Bootstrap a pass rate and compare the two intervals
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#score-is-estimate] An evaluation is an experiment, and its questions are a sample
 
 *The frame*
@@ -169,6 +171,8 @@ Bootstrap configuration D's pass rate on the 600 questions and compare the inter
 - Compute a standard error clustered by document
 - Report the design effect and the effective number of items
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#questions-share-documents] Questions written from one document succeed and fail together
 
 *How the items were written*
@@ -266,6 +270,8 @@ Compute standard errors clustered by source document for four configurations, th
 - Predict the standard error for K samples per item
 - Distinguish the mean pass rate, pass@k and pass^k
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#two-sources] A score varies because of which questions were written and because the model samples
 
 *Two sources of noise*
@@ -351,6 +357,8 @@ Split the variance of the pass rate into item and sampling parts at temperatures
 - Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1
 - Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior
 - Write a safety line that states an upper bound instead of a claim of zero failures
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#small-sets-common] Many evaluations that matter have tens of items, not thousands
 

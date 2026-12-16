@@ -86,6 +86,8 @@ The question assistant answers applicants' questions on building regulations, in
 - Compute the formula standard error of a pass rate
 - Bootstrap a pass rate and compare the two intervals
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#score-is-estimate] An evaluation is an experiment, and its questions are a sample
 
 *The frame*
@@ -187,6 +189,8 @@ Bootstrap configuration D's pass rate on the 600 questions and compare the inter
 - Compute a standard error clustered by document
 - Report the design effect and the effective number of items
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#questions-share-documents] Questions written from one document succeed and fail together
 
 *How the items were written*
@@ -284,6 +288,8 @@ Compute standard errors clustered by source document for four configurations, th
 - Predict the standard error for K samples per item
 - Distinguish the mean pass rate, pass@k and pass^k
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#two-sources] A score varies because of which questions were written and because the model samples
 
 *Two sources of noise*
@@ -369,6 +375,8 @@ Split the variance of the pass rate into item and sampling parts at temperatures
 - Measure the coverage of an interval method by simulation and explain why Wald fails near 0 and 1
 - Compute Clopper-Pearson and Beta-posterior intervals for a small set, stating the prior
 - Write a safety line that states an upper bound instead of a claim of zero failures
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#small-sets-common] Many evaluations that matter have tens of items, not thousands
 
@@ -572,6 +580,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Explain the width of paired and unpaired intervals from the correlation
 - Write a verdict against a minimum effect
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#same-questions] C and D answered the same 600 questions, so compare them question by question
 
 *The design you already have*
@@ -679,6 +689,8 @@ Compare configurations C and D with paired and unpaired analyses, explain the tw
 - Compute Bonferroni and Holm adjusted paired intervals
 - Report a ranking with the set of plausible ranks
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#six-configs] Six configurations mean fifteen comparisons, and fifteen chances of a false separation
 
 *Many configurations*
@@ -778,6 +790,8 @@ Rank six configurations on the same 600 questions with paired intervals adjusted
 - Compute the questions needed to detect a minimum effect with stated power, including the design effect
 - Check the formula by simulating the planned test over resampled documents
 - Choose samples per question at a fixed budget and state what the budget buys when the plan does not fit
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#sizing-question] Size the evaluation for the difference that matters, not for the one you hope to see
 
@@ -916,6 +930,8 @@ Size the 2027 task set from today's pilot by formula and by simulation, choose s
 - Estimate a grader's sensitivity and specificity by language, with intervals, from human-labelled verdicts
 - Correct a pass rate for grader error and state when the correction is valid
 - Build an interval for a corrected rate that resamples both the test documents and the calibration verdicts
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-instrument] Every pass rate so far was a model's verdict, and a model makes errors
 
@@ -1107,6 +1123,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Report unsafe rates on a fixed, versioned prompt set with exact bounds and compare two configurations on the same prompts
 - Size a safety claim with the rule of three and say what a bound cannot show
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#safety-forty-recall] Zero unsafe answers in 40 supports only "below 7.2%"
 
 *Where Day 1 left the claim*
@@ -1249,6 +1267,8 @@ Check the scorer against a human audit by language, then bound C's and D's unsaf
 - Recompute a comparison at equal budgets
 - Judge a public benchmark score for wrong answer keys, exposure and saturation
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#the-leaderboard] D at 86.7%, fifteen points ahead of C
 
 *The evaluation lead's leaderboard*
@@ -1372,6 +1392,8 @@ Find test questions in D's tuning examples, with Arabic normalisation, then comp
 - Write release criteria with blocking and advisory checks, non-inferiority margins and a safety floor, fixed before the results
 - Apply non-inferiority on the lower bound of a paired interval and explain why a passing language can still be worse
 - State a verdict from the criteria and the condition a failed advisory check requires
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#criteria-blocking-advisory] Blocking checks stop a release; advisory checks must be answered
 
@@ -1500,6 +1522,8 @@ Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, th
 - Apply release criteria to past candidates and class each call as right, a false pass, a false block or unknown
 - Estimate an evaluation's noise floor from an A/A run of the baseline against itself and compare it with a margin
 - Propose a change to an evaluation that removes blocks inside the noise floor without loosening the gate
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#backtest-history-test-set] History is a test set for release criteria
 
@@ -1685,6 +1709,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach
 - Settle a disagreement between two raters with a fact quoted from the system's description
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#programme-not-suite] Criteria decide one release; a programme decides which systems need criteria
 
 *From one system to all of them*
@@ -1809,6 +1835,8 @@ Reconcile three exports into an inventory of the authority's AI systems, then ti
 - Specify the evidence each tier requires before and after release and check the matrix against four consistency rules
 - Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks
 - Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#evidence-six-kinds] Six kinds of evidence, each answering a different question
 
@@ -1948,6 +1976,8 @@ Complete and check the evidence matrix, classify six proposed changes, derive th
 - Report grader-corrected differences by language and cost per correct answer
 - Check a scorecard for the required fields and write residual risk and a condition in plain words
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#scorecard-one-page] A scorecard fits on one page and leads with the decision
 
 *What the board reads*
@@ -2078,6 +2108,8 @@ Build the question assistant's one-page scorecard from the results and the crite
 - Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions
 - Trace every number in a briefing to the scorecard and replace derived numbers
 - Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#board-five-minutes] Five minutes, in the order a board decides
 

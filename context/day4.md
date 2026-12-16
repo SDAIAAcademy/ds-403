@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Assign evaluation tiers from likelihood and impact on the national scales, adding the office's rule for autonomy and reach
 - Settle a disagreement between two raters with a fact quoted from the system's description
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#programme-not-suite] Criteria decide one release; a programme decides which systems need criteria
 
 *From one system to all of them*
@@ -177,6 +179,8 @@ Reconcile three exports into an inventory of the authority's AI systems, then ti
 - Specify the evidence each tier requires before and after release and check the matrix against four consistency rules
 - Classify a proposed change and derive its gates from its class, its system's tier and the class's own checks
 - Write an exception with an owner, a compensating control, an expiry within the tier's limit and a follow-up
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#evidence-six-kinds] Six kinds of evidence, each answering a different question
 
@@ -316,6 +320,8 @@ Complete and check the evidence matrix, classify six proposed changes, derive th
 - Report grader-corrected differences by language and cost per correct answer
 - Check a scorecard for the required fields and write residual risk and a condition in plain words
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#scorecard-one-page] A scorecard fits on one page and leads with the decision
 
 *What the board reads*
@@ -446,6 +452,8 @@ Build the question assistant's one-page scorecard from the results and the crite
 - Brief a release board in five minutes in the order decision, evidence, uncertainty, residual risk, cost, conditions
 - Trace every number in a briefing to the scorecard and replace derived numbers
 - Answer a board member's challenge by agreeing with what is true, giving the number and ending on the condition
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#board-five-minutes] Five minutes, in the order a board decides
 
