@@ -341,7 +341,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
       <li class="frag" data-frag="b">A candidate is <dfn data-term="non-inferior|non-inferiority">non-inferior</dfn> when the <b>lower bound</b> of the paired interval rules out a larger loss</li>
     </ul>
     <pre class="code frag" data-frag="b" data-file="Lab 3.3"><code class="language-python">est, lo, hi = R.paired_cluster_ci(t["diff"], t.doc_id)
-passes = lo > -margin     # the lower bound, never est</code></pre>
+passes = lo > -margin  # lower bound, not est</code></pre>
   </div>
   <aside class="notes"><p>Press 1: the margin. Ask: "Margin 3 points. The estimate is +2, the interval −6 to +10. Does it pass?" Take a vote. Press 2: no. The lower bound decides, so a noisy evaluation cannot pass a real loss. Judging on the estimate would pass any candidate with a positive estimate, however wide its interval.</p><p>The interval is the one of Day 2: candidate minus baseline, paired by question, resampling documents. Data Science learners may know the margin from experiments in DS-205; here it is a release rule for models, and the slide stands alone. Sources: Piaggio et al. (2012), CONSORT extension for non-inferiority trials; US Food and Drug Administration (2016), guidance on non-inferiority trials.</p></aside>
 </section>

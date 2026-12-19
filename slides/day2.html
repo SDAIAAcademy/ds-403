@@ -454,7 +454,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
       <p><code>observed = θ × sens + (1 − θ) × (1 − spec)</code></p>
       <p class="frag" data-frag="a"><code>θ = (observed + spec − 1) / (sens + spec − 1)</code></p>
     </div>
-    <div class="card c-navy tint"><h4>Example</h4><p class="small mb0">C in Arabic: observed 0.692, sens 0.921, spec 0.735<span class="frag" data-frag="b">, corrected 0.652</span>.</p></div>
+    <div class="card c-navy tint"><h4>Example</h4><p class="small mb0">C in Arabic: observed 0.692, sens 0.921, spec 0.735. <span class="frag" data-frag="b">Corrected: 0.652.</span></p></div>
   </div>
   <div class="callout warn small mt frag" data-frag="c"><b>It needs sens + spec above 1,</b> and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.</div>
   <aside class="notes"><p>Read the first line: good answers the grader passes, plus bad ones it lets through. Press 1: solved for the true rate. Give the room one minute with C's numbers. Ask: "What is C's true Arabic pass rate?" Press 2: 0.652. Press 3: when it breaks.</p><p>Rogan and Gladen's estimator from epidemiology (1978), described for model judges in the plug-in correction paper. In Arabic the valid range of observed rates is 0.265 to 0.921. Sources: arXiv 2511.21140.</p></aside>
@@ -478,7 +478,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <div class="kicker">The interval of a corrected rate</div>
   <h2>C in Arabic, corrected: is ±8.3 points the whole uncertainty?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>A quick interval</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. <span class="frag" data-frag="a">Too narrow: sens and spec are estimates too.</span></p></div>
+    <div class="card c-navy flat"><h4>A quick interval</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. <span class="frag" data-frag="a">Too narrow: sens and spec are estimates too.</span></p></div>
     <div class="card c-teal flat frag" data-frag="b"><h4>The full interval</h4><p class="small mb0">Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.</p></div>
   </div>
   <aside class="notes"><p>Ask: "Which numbers in this formula does it treat as exact?" Press 1: the grader's two rates. They come from 101 and 49 labelled Arabic answers. Press 2: the remedy.</p><p>Prediction-powered inference is an alternative framework for combining a few human labels with many model labels; mention it for those who know it, but the bootstrap is enough for the capstone. Sources: arXiv 2511.21140; arXiv 2301.09633.</p></aside>
