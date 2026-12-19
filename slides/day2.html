@@ -55,11 +55,11 @@
   <h2>Hard questions are hard for both, and the difference removes what they share</h2>
   <div class="callout recap small"><b>Recap.</b> <dfn data-term="correlation|correlations|correlate|correlated">Correlation</dfn> says how closely two columns move together, from −1 to 1. <dfn data-term="covariance">Covariance</dfn> (Cov) is the same in the units of the variance.</div>
   <div class="cols cols-2 mid mt">
+    <div class="stat center frag" data-frag="a"><div class="big">0.83</div><div class="lbl">correlation of C's and D's per-question scores</div></div>
     <div>
       <p><code>Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D)</code></p>
       <p class="small frag" data-frag="b">Unpaired analysis drops the last term. With a strong positive correlation it overstates the variance of the difference several times over.</p>
     </div>
-    <div class="stat center frag" data-frag="a"><div class="big">0.83</div><div class="lbl">correlation of C's and D's per-question scores</div></div>
   </div>
   <aside class="notes"><p>Ask for a number: "C and D share the questions and the model. How strongly do their per-question scores move together: 0.3, 0.6, 0.8?" Press 1 shows the measured value, 0.83. Press 2: what an unpaired analysis loses.</p><p>Then ask what the correlation would be for two unrelated systems: near zero, and pairing would buy nothing. Models evaluated on the same items are almost never unrelated: the question's difficulty dominates. From Lab 2.1.</p></aside>
 </section>
@@ -478,8 +478,8 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <div class="kicker">The interval of a corrected rate</div>
   <h2>C in Arabic, corrected: is ±8.3 points the whole uncertainty?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Test set only</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. <span class="frag" data-frag="a">Too narrow: sens and spec are estimates too.</span></p></div>
-    <div class="card c-teal flat frag" data-frag="b"><h4>Both sets</h4><p class="small mb0">Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.</p></div>
+    <div class="card c-coral flat"><h4>A quick interval</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. <span class="frag" data-frag="a">Too narrow: sens and spec are estimates too.</span></p></div>
+    <div class="card c-teal flat frag" data-frag="b"><h4>The full interval</h4><p class="small mb0">Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.</p></div>
   </div>
   <aside class="notes"><p>Ask: "Which numbers in this formula does it treat as exact?" Press 1: the grader's two rates. They come from 101 and 49 labelled Arabic answers. Press 2: the remedy.</p><p>Prediction-powered inference is an alternative framework for combining a few human labels with many model labels; mention it for those who know it, but the bootstrap is enough for the capstone. Sources: arXiv 2511.21140; arXiv 2301.09633.</p></aside>
 </section>

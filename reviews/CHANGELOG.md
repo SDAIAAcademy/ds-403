@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+The slides are easier to follow in the room. Day 1 opens with a course map and a one-slide refresher. Every new term is defined in one line before a slide uses it, short recaps sit just before they are needed, and most content slides build in steps so that the room can answer before the slide does. The notes say what each press shows and what to ask. The numbers, the checkpoints, the practice bank and the lab code are unchanged; four text passages in Labs 3.3, 3.4 and 4.4 no longer assume another course.
+
 ## 2027.2.0 (2026-12-15)
 
 DS-403 becomes one shared course on the AI Engineering and Data Science paths. It keeps the statistics of evaluations and adds what a release decision needs: automated safety scoring, release criteria and their back-test, evaluation programmes, scorecards and the briefing of a release board.

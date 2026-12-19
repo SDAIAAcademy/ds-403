@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-403",
   "code": "DS-403",
-  "version": "2027.2.1",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
@@ -1104,5 +1104,6 @@
         }
       ]
     }
-  ]
+  ],
+  "terms": ["open-weight model|open-weight models", "retrieval|retrieved", "temperature|temperatures", "model grader|grader|graders", "population|populations", "standard error|standard errors|SE|SEs", "95% interval|95% intervals|95% confidence interval|95% CI", "bootstrap|bootstraps", "cluster|clusters", "clustered standard error|clustered standard errors|clustered SE|clustered SEs", "design effect|design effects|DEFF", "variance|variances", "between-item variance|between-item", "within-item variance|within-item", "pass@5|pass@k", "pass^5|pass^k", "slice|slices", "coverage", "Wald", "Wilson|Wilson interval|Wilson intervals", "Clopper-Pearson", "Jeffreys", "one-sided", "rule of three", "prior|priors", "posterior|posteriors", "paired|pairing|paired difference", "minimum effect", "correlation|correlations|correlate|correlated", "covariance", "separated|separation", "p-value|p-values", "Bonferroni", "Holm", "family-wise error rate|family-wise error|family-wise", "plausible ranks|plausible rank", "power", "pilot|pilots", "standard deviation|standard deviations|SD", "sensitivity|sens", "specificity|spec", "calibration set|calibration", "hash|hashes", "false alarm|false alarms", "miss|misses|missed", "new failure|new failures", "contamination|contaminated", "normalise|normalising|normalised|normalisation", "winner's curse", "saturation|saturated", "blocking|blocking check|blocking checks", "advisory|advisory check|advisory checks", "release criteria|release criterion", "margin|margins", "non-inferior|non-inferiority", "safety floor", "back-test|back-tests|back-tested|back-testing", "false pass|false passes", "false block|false blocks", "A/A|A/A run|A/A runs", "noise floor", "evaluation programme|programme", "inventory", "tier|tiers|tiered", "gate|gates|gated", "capability|capability evidence", "regression|regression evidence|regression run", "adversarial|adversarial evidence", "subgroup|subgroups", "monotone", "exception|exceptions", "compensating control|compensating controls", "scorecard|scorecards", "residual risk"]
 }

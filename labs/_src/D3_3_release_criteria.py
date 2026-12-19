@@ -50,7 +50,7 @@ TOL = U.pick(1e-6, 0.01)  # the reference is rounded; quick mode draws fewer boo
 # %% [markdown]
 # ## 1 · Read the criteria file
 #
-# The file was fixed on 1 October 2026, before anyone saw D's results: the pre-registration of DS-205 and AE-303's regression gate, applied to a release. A **blocking** check stops the release; an **advisory** check that fails must be answered, here with a signed condition.
+# The file was fixed on 1 October 2026, before anyone saw D's results: a plan fixed in advance, applied to a release. A **blocking** check stops the release; an **advisory** check that fails must be answered, here with a signed condition.
 
 # %%
 crit = R.criteria()
@@ -227,7 +227,7 @@ print("decision with zero margins:", R.decision(v0))
 # <details><summary>Answer</summary>No. The owners accepted up to 5 points per language before the results; the data say the loss is between 0.2 and 4.4. Passing does not hide the loss: the scorecard shows it, and A2 looks inside English for slices where it is concentrated.</details>
 #
 # 3. Why must the criteria be fixed before the results, and who may change them?
-# <details><summary>Answer</summary>Criteria written after the results can be fitted to them (DS-205's pre-registration, AE-303's gate). The signatories may change them for the next release, as criteria v3 with a new date; never for the release they have already seen.</details>
+# <details><summary>Answer</summary>Criteria written after the results can be fitted to them. The signatories may change them for the next release, as criteria v3 with a new date; never for the release they have already seen.</details>
 #
 # ## Carry forward
 #

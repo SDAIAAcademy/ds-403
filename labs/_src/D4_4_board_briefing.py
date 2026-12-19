@@ -196,4 +196,4 @@ print(len(q3.split()), "words; not on the card:", R.untraced(q3, card))
 #
 # ## Carry forward
 #
-# `artifacts/D4_4/briefing.md` holds the fixed script and the two answers. The recommendation page of DS-302 and this briefing share one rule: the decision first, every number traceable.
+# `artifacts/D4_4/briefing.md` holds the fixed script and the two answers. The briefing keeps one rule: the decision first, every number traceable.
