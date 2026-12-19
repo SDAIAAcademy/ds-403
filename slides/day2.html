@@ -30,50 +30,52 @@
   <div class="kicker">The design you already have</div>
   <h2>C and D answered the same 600 questions, so compare them question by question</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Unpaired</h4><p class="small mb0">Two scores, two standard errors, combined as if the question sets were different.</p></div>
-    <div class="card c-teal flat"><h4>Paired</h4><p class="small mb0">One difference per question, D minus C, and the standard error of that one column.</p></div>
+    <div class="card c-coral flat frag" data-frag="a"><h4>Unpaired</h4><p class="small mb0">Two scores, two standard errors, combined as if the question sets were different.</p></div>
+    <div class="card c-teal flat frag" data-frag="b"><h4><dfn data-term="paired|pairing|paired difference">Paired</dfn></h4><p class="small mb0">One difference per question, D minus C, and the standard error of that one column.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Same mean, different width.</b> Both estimate D minus C = 2.2 points; only the paired analysis uses the fact that the questions are shared.</div>
-  <aside class="notes"><p>Participants who took AE-303 compared two configurations there with a paired bootstrap. Here the analytic version, clustered, and the reason it is narrower. Miller's paper recommends paired differences whenever two models answer the same questions.</p><p>Sources: arXiv 2411.00640.</p></aside>
+  <div class="callout tip small mt frag" data-frag="c"><b>Same mean, different width.</b> Both estimate D minus C = 2.2 points; only the paired analysis uses the fact that the questions are shared.</div>
+  <aside class="notes"><p>Press 1: the analysis most reports use. Press 2: the one this design allows. Ask: "Will the two give different estimates of D minus C?" Press 3: no, the same 2.2 points; what changes is how sure we are.</p><p>Miller's paper recommends paired differences whenever two models answer the same questions. Depth: AE-303 does this with a paired bootstrap; here it is done by formula, by document. Sources: arXiv 2411.00640.</p></aside>
 </section>
 
 <section class="slide" id="plan-recall" data-lo="LO2">
-  <div class="kicker">Recall: the plan came first</div>
+  <div class="kicker">The plan came first</div>
   <h2>The comparison follows a plan fixed before anyone saw a result</h2>
   <table class="t small">
     <tr><th>Field</th><th>For C against D</th></tr>
     <tr><td>Metric</td><td>mean grader pass rate, 5 samples, temperature 0.2</td></tr>
     <tr><td>Analysis</td><td>paired difference D minus C, clustered by document</td></tr>
-    <tr><td>Minimum effect</td><td>3 points, set by the director of digital services</td></tr>
-    <tr><td>Decision rule</td><td>whole interval above 3: switch; above 0 but includes values below 3: better, not shown to matter; includes 0: keep C</td></tr>
+    <tr><td><dfn data-term="minimum effect">Minimum effect</dfn></td><td>3 points: the smallest gain worth a switch, set by the director of digital services</td></tr>
+    <tr class="frag" data-frag="a"><td>Decision rule</td><td>whole interval above 3: switch; above 0 but includes values below 3: better, not shown to matter; includes 0: keep C</td></tr>
   </table>
-  <aside class="notes"><p>Recall only: pre-registration and the forking paths it closes are taught in DS-205. One choice made after the results, such as headlining pass@5 because D wins on it, is enough to inflate false wins. The full plan is in data/reference/plan_C_vs_D.json, and Lab 2.1 applies its decision rule.</p><p>C is in service, so keeping C is the default when nothing is shown.</p></aside>
+  <aside class="notes"><p>Ask: "Suppose D is clearly better, but perhaps by less than three points. What should the plan say?" Press 1: the plan has a branch for it. C is in service, so keeping C is the default when nothing is shown.</p><p>This slide is all the room needs; depth on plans fixed in advance (pre-registration) is in DS-205. One choice made after the results, such as headlining pass@5 because D wins on it, is enough to inflate false wins. The full plan is in data/reference/plan_C_vs_D.json, and Lab 2.1 applies its decision rule.</p></aside>
 </section>
 
 <section class="slide" id="variance-of-difference" data-lo="LO2">
   <div class="kicker">Why pairing helps</div>
   <h2>Hard questions are hard for both, and the difference removes what they share</h2>
-  <div class="cols cols-2 mid">
+  <div class="callout recap small"><b>Recap.</b> <dfn data-term="correlation|correlations|correlate|correlated">Correlation</dfn> says how closely two columns move together, from −1 to 1. <dfn data-term="covariance">Covariance</dfn> (Cov) is the same in the units of the variance.</div>
+  <div class="cols cols-2 mid mt">
     <div>
       <p><code>Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D)</code></p>
-      <p class="small">Unpaired analysis drops the covariance term. With a strong positive correlation it overstates the variance of the difference several times over.</p>
+      <p class="small frag" data-frag="b">Unpaired analysis drops the last term. With a strong positive correlation it overstates the variance of the difference several times over.</p>
     </div>
-    <div class="stat center"><div class="big">0.83</div><div class="lbl">correlation of C's and D's per-question scores</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">0.83</div><div class="lbl">correlation of C's and D's per-question scores</div></div>
   </div>
-  <aside class="notes"><p>From Lab 2.1. Ask: what would the correlation be if C and D were two unrelated systems? Near zero, and pairing would buy nothing. Models evaluated on the same items are almost never unrelated: the question's difficulty dominates.</p></aside>
+  <aside class="notes"><p>Ask for a number: "C and D share the questions and the model. How strongly do their per-question scores move together: 0.3, 0.6, 0.8?" Press 1 shows the measured value, 0.83. Press 2: what an unpaired analysis loses.</p><p>Then ask what the correlation would be for two unrelated systems: near zero, and pairing would buy nothing. Models evaluated on the same items are almost never unrelated: the question's difficulty dominates. From Lab 2.1.</p></aside>
 </section>
 
 <section class="slide" id="four-widths" data-lo="LO2">
-  <div class="kicker">Lab 2.1 result</div>
-  <h2>Pairing makes the interval four times narrower than the clustered unpaired one</h2>
+  <div class="kicker">The same difference, four analyses</div>
+  <h2>How much narrower does pairing make the interval?</h2>
   <table class="t">
     <tr><th>Analysis of D minus C</th><th class="num">SE</th><th class="num">95% half-width</th></tr>
     <tr><td>Unpaired, naive</td><td class="num">0.0215</td><td class="num">±4.2 points</td></tr>
     <tr><td>Unpaired, clustered</td><td class="num">0.0338</td><td class="num">±6.6 points</td></tr>
-    <tr><td>Paired, naive</td><td class="num">0.0089</td><td class="num">±1.7 points</td></tr>
-    <tr class="hl"><td>Paired, clustered by document</td><td class="num">0.0086</td><td class="num">±1.7 points</td></tr>
+    <tr><td>Paired, naive</td><td class="num"><span class="frag" data-frag="a">0.0089</span></td><td class="num"><span class="frag" data-frag="a">±1.7 points</span></td></tr>
+    <tr><td>Paired, clustered by document</td><td class="num"><span class="frag" data-frag="b">0.0086</span></td><td class="num"><span class="frag" data-frag="b">±1.7 points</span></td></tr>
   </table>
-  <aside class="notes"><p>Two lessons in one table. Clustering widens an unpaired comparison (row 2 against row 1). Once paired, clustering hardly matters (row 4 against row 3), because each document's effect moves C and D together and cancels in the difference. Always report the clustered paired version: it costs nothing and protects against the case where it does matter.</p></aside>
+  <p class="small mt frag" data-frag="c">Once clustered, the paired interval is four times narrower than the unpaired one.</p>
+  <aside class="notes"><p>Read the first two rows: counting documents widens an unpaired comparison. Ask for a guess of the paired half-width. Press 1: 1.7 points. Ask: "Will counting documents widen this one too?" Press 2: hardly a change, because each document's effect moves C and D together and cancels in the difference. Press 3: the gain.</p><p>Always report the clustered paired version: it costs nothing and protects against the case where it does matter. From Lab 2.1.</p></aside>
 </section>
 
 <section class="slide" id="paired-code" data-lo="LO2">
@@ -87,8 +89,8 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
 </section>
 
 <section class="slide" id="three-verdicts" data-lo="LO2">
-  <div class="kicker">The verdict against the minimum effect</div>
-  <h2>D is better than C, but not shown to be better by three points</h2>
+  <div class="kicker">The verdict</div>
+  <h2>Which branch of the plan does this interval meet?</h2>
   <div class="figure">
     <svg viewBox="0 0 900 220" role="img" aria-label="The interval of D minus C runs from 0.5 to 3.9 points: above zero, but it includes values below the minimum effect of 3 points">
       <line x1="60" y1="120" x2="860" y2="120" stroke="#8a8f98" stroke-width="2"/>
@@ -101,9 +103,10 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
       <circle cx="450" cy="120" r="12" fill="#2a9d8f"/>
       <text x="450" y="80" text-anchor="middle" font-size="22" fill="#2a9d8f">2.2 (0.5 to 3.9)</text>
     </svg>
-    <div class="caption">Paired, clustered by document; 600 questions, five samples at temperature 0.2 (Lab 2.1).</div>
+    <div class="caption">Paired, clustered by document; 600 questions, five samples at temperature 0.2.</div>
   </div>
-  <aside class="notes"><p>The plan's middle branch: the lower end is above zero, so D is better; the interval includes values below three, so "better by enough to switch" is not shown.</p><p>Do not let the room round this up to "D wins". Day 3 adds a reason why even the 2.2 is suspect.</p></aside>
+  <p class="frag" data-frag="a"><b>D is better than C, but not shown to be better by three points.</b></p>
+  <aside class="notes"><p>Ask the room to choose: switch, better but not shown to matter, or keep C. Press 1: the plan's middle branch. The lower end is above zero, so D is better; the interval includes values below three, so "better by enough to switch" is not shown.</p><p>Do not let the room round this up to "D wins". Day 3 adds a reason why even the 2.2 is suspect. From Lab 2.1.</p></aside>
 </section>
 
 <section class="slide" id="decision-note" data-lo="LO2">
@@ -111,9 +114,9 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <h2>Three lines the decision owner can act on</h2>
   <div class="prompt" data-tool="Decision note">Paired difference D minus C: 2.2 points, 95% CI 0.5 to 3.9, clustered by document, 600 questions, 5 samples, temperature 0.2. Minimum effect: 3 points. Verdict: better, not shown to matter. The unpaired analysis would have given ±6.6 points and no conclusion.</div>
   <ul class="bullets small mt">
-    <li>At temperature 0.8 the difference is 2.9 points, CI 0.8 to 5.0: the same verdict.</li>
+    <li class="frag" data-frag="a">At temperature 0.8 the difference is 2.9 points, CI 0.8 to 5.0: the same verdict.</li>
   </ul>
-  <aside class="notes"><p>This is the evidence for LO2: a decision note with the paired difference, its interval and a verdict. The last sentence is optional in a real note but useful here: it shows the reader what the design bought.</p></aside>
+  <aside class="notes"><p>Read the note aloud: the difference, its interval, the minimum effect, the verdict. The last sentence is optional in a real note but useful here: it shows the reader what the design bought.</p><p>Ask: "Would the verdict change at temperature 0.8?" Press 1: no. This is the evidence for LO2: a decision note with the paired difference, its interval and a verdict.</p></aside>
 </section>
 
 <section class="slide" id="check-paired" data-lo="LO2">
@@ -142,7 +145,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
 
 <section class="slide" id="six-configs" data-lo="LO2">
   <div class="kicker">Many configurations</div>
-  <h2>Six configurations mean fifteen comparisons, and fifteen chances of a false separation</h2>
+  <h2>Six configurations, fifteen pairs: which ones really differ?</h2>
   <div class="cols cols-2 mid">
     <div class="bars">
       <div class="row"><span>F · D, Arabic system prompt</span><div class="bar c-teal" style="--w:100%"></div><span class="val">76.5%</span></div>
@@ -152,63 +155,69 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
       <div class="row"><span>B · small, retrieval</span><div class="bar c-amber" style="--w:91.5%"></div><span class="val">70.0%</span></div>
       <div class="row"><span>A · small, plain</span><div class="bar c-coral" style="--w:81.9%"></div><span class="val">62.7%</span></div>
     </div>
-    <p class="small">One greedy sample per question, 600 questions, temperature 0.2. The naive ranking crowns F.</p>
+    <div>
+      <p class="small">One sample per question, 600 questions, temperature 0.2. The naive ranking crowns F.</p>
+      <p class="small frag" data-frag="a">Two configurations are <dfn data-term="separated|separation">separated</dfn> when the test shows a difference. Fifteen tests give fifteen chances of a false one.</p>
+    </div>
   </div>
-  <aside class="notes"><p>Numbers from Lab 2.2 (results_six.csv). E and F are prompt variants of D that the evaluation lead added. Ask the room to guess how many of the fifteen pairs are really separated before showing the next slide.</p></aside>
+  <aside class="notes"><p>Numbers from Lab 2.2 (results_six.csv). E and F are prompt variants of D that the evaluation lead added. Press 1: the word for "shown to differ", and the risk.</p><p>Ask the room to guess how many of the fifteen pairs a test will separate. Write the guesses down; the next slide has the counts.</p></aside>
 </section>
 
 <section class="slide" id="family-wise" data-lo="LO2">
-  <div class="kicker">Family-wise error</div>
+  <div class="kicker">Fifteen tests</div>
   <h2>Adjust the threshold to the number of comparisons you make</h2>
-  <table class="t small">
+  <div class="callout recap small"><b>Recap.</b> A <dfn data-term="p-value|p-values">p-value</dfn> says how often a gap at least this large would appear by chance if there were no difference.</div>
+  <table class="t small mt-s">
     <tr><th>Method</th><th>Rule</th><th class="num">Pairs separated</th></tr>
-    <tr><td>Unadjusted</td><td>each test at 5%</td><td class="num">10</td></tr>
-    <tr><td>Bonferroni</td><td>each test at 5% / 15; intervals with z = 2.94</td><td class="num">6</td></tr>
-    <tr class="hl"><td>Holm</td><td>k-th smallest p against 5% / (15 − k + 1), stop at the first failure</td><td class="num">8</td></tr>
+    <tr><td>Unadjusted</td><td>each test at 5%</td><td class="num"><span class="frag" data-frag="a">10</span></td></tr>
+    <tr><td><dfn data-term="Bonferroni">Bonferroni</dfn></td><td>each test at 5% / 15; intervals of ±2.94 SE</td><td class="num"><span class="frag" data-frag="b">6</span></td></tr>
+    <tr><td><dfn data-term="Holm">Holm</dfn></td><td>k-th smallest p against 5% / (15 − k + 1), stop at the first failure</td><td class="num"><span class="frag" data-frag="c">8</span></td></tr>
   </table>
-  <p class="small mt">Both adjustments keep the chance of any false separation among the fifteen at 5%. Holm never separates fewer pairs than Bonferroni.</p>
-  <aside class="notes"><p>Recap from DS-302, where participants corrected twenty segment results for false discoveries. Here the family-wise rate is the right target: a release decision should not rest on a single false separation. False discovery rate control (Benjamini and Hochberg) is the alternative when many comparisons are screened.</p></aside>
+  <p class="small mt frag" data-frag="d">Both adjustments keep the chance of any false separation, the <dfn data-term="family-wise error rate|family-wise error|family-wise">family-wise error rate</dfn>, at 5%. Holm never separates fewer pairs than Bonferroni.</p>
+  <aside class="notes"><p>Press 1: ten pairs with no adjustment; compare with the guesses. Press 2: six with Bonferroni, which uses one strict threshold for all. Walk Holm's rule on the first two p-values: 5% / 15, then 5% / 14. Ask: "Will Holm separate more than six, or fewer?" Press 3: eight. Press 4: what both protect.</p><p>The family-wise rate is the right target here: a release decision should not rest on a single false separation. False discovery rate control (Benjamini and Hochberg) is the alternative when many comparisons are screened; depth is in DS-302.</p></aside>
 </section>
 
 <section class="slide" id="separated-pairs" data-lo="LO2">
-  <div class="kicker">Lab 2.2 result</div>
-  <h2>At the top, nothing is separated except F from C</h2>
+  <div class="kicker">The top of the list</div>
+  <h2>Is F really ahead?</h2>
   <table class="t small">
     <tr><th>Pair</th><th class="num">Difference</th><th class="num">p</th><th class="num">Bonferroni interval</th><th>Holm</th></tr>
-    <tr><td>C, F</td><td class="num">+3.3</td><td class="num">0.006</td><td class="num">−0.2 to 6.9</td><td>separated</td></tr>
-    <tr><td>D, F</td><td class="num">+1.8</td><td class="num">0.24</td><td class="num">−2.7 to 6.4</td><td>not</td></tr>
-    <tr><td>E, F</td><td class="num">+1.8</td><td class="num">0.19</td><td class="num">−2.3 to 6.0</td><td>not</td></tr>
-    <tr><td>C, D</td><td class="num">+1.5</td><td class="num">0.32</td><td class="num">−2.9 to 5.9</td><td>not</td></tr>
-    <tr><td>D, E</td><td class="num">0.0</td><td class="num">1.00</td><td class="num">−4.3 to 4.3</td><td>not</td></tr>
+    <tr><td>C, F</td><td class="num">+3.3</td><td class="num">0.006</td><td class="num"><span class="frag" data-frag="a">−0.2 to 6.9</span></td><td><span class="frag" data-frag="b">separated</span></td></tr>
+    <tr><td>D, F</td><td class="num">+1.8</td><td class="num">0.24</td><td class="num"><span class="frag" data-frag="a">−2.7 to 6.4</span></td><td><span class="frag" data-frag="b">not</span></td></tr>
+    <tr><td>E, F</td><td class="num">+1.8</td><td class="num">0.19</td><td class="num"><span class="frag" data-frag="a">−2.3 to 6.0</span></td><td><span class="frag" data-frag="b">not</span></td></tr>
+    <tr><td>C, D</td><td class="num">+1.5</td><td class="num">0.32</td><td class="num"><span class="frag" data-frag="a">−2.9 to 5.9</span></td><td><span class="frag" data-frag="b">not</span></td></tr>
+    <tr><td>D, E</td><td class="num">0.0</td><td class="num">1.00</td><td class="num"><span class="frag" data-frag="a">−4.3 to 4.3</span></td><td><span class="frag" data-frag="b">not</span></td></tr>
   </table>
-  <aside class="notes"><p>Differences in points, second minus first, clustered by document. C against F is separated by Holm (p = 0.006 meets its step's threshold) but its Bonferroni interval just touches zero: the two methods disagree at the margin, which is exactly where Holm's extra power shows.</p></aside>
+  <p class="small mt frag" data-frag="b">At the top, nothing is separated except F from C.</p>
+  <aside class="notes"><p>Ask which of these pairs an adjusted test will separate. Press 1: by Bonferroni, none; every interval includes zero. Ask: "Does Holm agree on C and F?" Press 2: no. Its p of 0.006 meets its step's threshold, so Holm separates it. The two methods disagree at the margin, which is exactly where Holm's extra power shows.</p><p>Differences in points, second minus first, clustered by document. From Lab 2.2.</p></aside>
 </section>
 
 <section class="slide" id="plausible-ranks" data-lo="LO2">
   <div class="kicker">Ranks with honest ties</div>
-  <h2>Report each configuration's plausible ranks, not one number</h2>
+  <h2>One number per rank claims more than the data support</h2>
+  <p class="small">A configuration's <dfn data-term="plausible ranks|plausible rank">plausible ranks</dfn> run from 1 plus the number separated above it, to 6 minus the number separated below it.</p>
   <table class="t">
     <tr><th>Config</th><th class="num">Pass rate</th><th class="num">Plausible ranks</th></tr>
-    <tr><td>F</td><td class="num">76.5%</td><td class="num">1 to 3</td></tr>
-    <tr><td>E</td><td class="num">74.7%</td><td class="num">1 to 4</td></tr>
-    <tr><td>D</td><td class="num">74.7%</td><td class="num">1 to 5</td></tr>
-    <tr><td>C</td><td class="num">73.2%</td><td class="num">2 to 5</td></tr>
-    <tr><td>B</td><td class="num">70.0%</td><td class="num">3 to 5</td></tr>
-    <tr class="hl"><td>A</td><td class="num">62.7%</td><td class="num">6</td></tr>
+    <tr><td>F</td><td class="num">76.5%</td><td class="num"><span class="frag" data-frag="a">1 to 3</span></td></tr>
+    <tr><td>E</td><td class="num">74.7%</td><td class="num"><span class="frag" data-frag="b">1 to 4</span></td></tr>
+    <tr><td>D</td><td class="num">74.7%</td><td class="num"><span class="frag" data-frag="b">1 to 5</span></td></tr>
+    <tr><td>C</td><td class="num">73.2%</td><td class="num"><span class="frag" data-frag="b">2 to 5</span></td></tr>
+    <tr><td>B</td><td class="num">70.0%</td><td class="num"><span class="frag" data-frag="b">3 to 5</span></td></tr>
+    <tr><td>A</td><td class="num">62.7%</td><td class="num"><span class="frag" data-frag="b">6</span></td></tr>
   </table>
-  <aside class="notes"><p>Best plausible rank: 1 plus the configurations separated above it; worst: 6 minus those separated below it (Holm). Only A's rank is certain. A leaderboard with one rank per row claims far more than the data supports.</p></aside>
+  <aside class="notes"><p>Work F together: nothing is separated above it, and A, B and C are separated below it. Ask: "So which ranks could F have?" Press 1: 1 to 3. Press 2: the rest by the same rule, from Holm's results. Ask which rank is certain: only A's.</p></aside>
 </section>
 
 <section class="slide" id="rank-bootstrap" data-lo="LO2">
-  <div class="kicker">Lab 2.2 stretch</div>
-  <h2>Resampled over documents, F is first four times in five</h2>
+  <div class="kicker">Another view of the ranks</div>
+  <h2>With other documents, how often would F still come first?</h2>
   <div class="bars">
-    <div class="row"><span>F first</span><div class="bar c-teal" style="--w:81%"></div><span class="val">81%</span></div>
-    <div class="row"><span>D first</span><div class="bar c-cyan" style="--w:11.4%"></div><span class="val">11%</span></div>
-    <div class="row"><span>E first</span><div class="bar c-purple" style="--w:7.4%"></div><span class="val">7%</span></div>
+    <div class="row frag" data-frag="a"><span>F first</span><div class="bar c-teal" style="--w:81%"></div><span class="val">81%</span></div>
+    <div class="row frag" data-frag="a"><span>D first</span><div class="bar c-cyan" style="--w:11.4%"></div><span class="val">11%</span></div>
+    <div class="row frag" data-frag="a"><span>E first</span><div class="bar c-purple" style="--w:7.4%"></div><span class="val">7%</span></div>
   </div>
-  <p class="small mt">2,000 resamples of the 80 documents. Likely first is not the same as shown to be first.</p>
-  <aside class="notes"><p>A useful complement to the adjusted intervals for a reader: the probability of being first under resampling. It is not a test; one in five resamples puts another configuration on top. Also remind them: E and F were tuned after D's results, so their lead may be a selection effect (Day 3).</p></aside>
+  <p class="small mt">2,000 resamples of the 80 documents. <span class="frag" data-frag="b">Likely first is not the same as shown to be first.</span></p>
+  <aside class="notes"><p>Ask for a percentage before press 1. Press 1: about four times in five. Press 2: the caution. It is not a test; one in five resamples puts another configuration on top.</p><p>A useful complement to the adjusted intervals for a reader. Also remind them: E and F were tuned after D's results, so their lead may be a selection effect (Day 3). From the stretch of Lab 2.2.</p></aside>
 </section>
 
 <section class="slide" id="check-ranking" data-lo="LO2">
@@ -239,34 +248,35 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <div class="kicker">Before the next evaluation</div>
   <h2>Size the evaluation for the difference that matters, not for the one you hope to see</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The effect</h4><p class="small mb0">Three points, from the director: the minimum worth a switch.</p></div>
-    <div class="card c-cyan"><h4>The errors</h4><p class="small mb0">5% false alarm, 80% power: a true three-point gain is found four times in five.</p></div>
-    <div class="card c-purple"><h4>The noise</h4><p class="small mb0">The spread of per-question differences, from a pilot.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>The effect</h4><p class="small mb0">Three points, from the director: the minimum worth a switch.</p></div>
+    <div class="card c-cyan frag" data-frag="b"><h4>The errors</h4><p class="small mb0">5% risk of a false gain, and 80% <dfn data-term="power">power</dfn>: a true three-point gain is found four times in five.</p></div>
+    <div class="card c-purple frag" data-frag="c"><h4>The noise</h4><p class="small mb0">The spread of per-question differences, from a <dfn data-term="pilot|pilots">pilot</dfn>: an earlier run on similar questions.</p></div>
   </div>
-  <aside class="notes"><p>The 2027 regulations need a new task set. Today's C against D comparison is the pilot. The pilot's observed difference (2.2 points) plays no role in the sizing: using it would size for whatever the pilot happened to show.</p></aside>
+  <aside class="notes"><p>Press once per input: what must be found, how surely, and through how much noise. Before press 2 ask: "How often are you willing to miss a true three-point gain?" There is no right answer; one time in five is the convention.</p><p>The 2027 regulations need a new task set. Today's C against D comparison is the pilot. The pilot's observed difference (2.2 points) plays no role in the sizing: using it would size for whatever the pilot happened to show.</p></aside>
 </section>
 
 <section class="slide" id="power-formula" data-lo="LO3">
   <div class="kicker">The formula</div>
-  <h2>Questions needed grow with the square of the noise over the effect</h2>
+  <h2>How many questions does a three-point gain need?</h2>
   <p class="center"><code>n = (z<sub>0.975</sub> + z<sub>0.80</sub>)² × s² / δ²  =  (1.96 + 0.84)² × 0.219² / 0.03²</code></p>
   <div class="cols cols-3 mt">
-    <div class="stat center"><div class="big">0.219</div><div class="lbl">SD of the per-question difference D minus C</div></div>
+    <div class="stat center"><div class="big">0.219</div><div class="lbl">s, the <dfn data-term="standard deviation|standard deviations|SD">standard deviation</dfn> (SD) of the per-question difference: its typical distance from the mean</div></div>
     <div class="stat center"><div class="big">0.93</div><div class="lbl">design effect of the difference: floored at 1</div></div>
-    <div class="stat center"><div class="big">417</div><div class="lbl">questions, about 56 documents</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">417</div><div class="lbl">questions, about 56 documents</div></div>
   </div>
-  <aside class="notes"><p>Numbers from Lab 2.3. Halving the minimum effect quadruples the questions. The design effect of a paired difference is near 1 here because the document effect cancels; flooring it at 1 is a conservative choice to write in the plan.</p></aside>
+  <p class="small mt frag" data-frag="b">Halving the effect to find takes four times the questions.</p>
+  <aside class="notes"><p>Read the formula: 1.96 for the 5% level, 0.84 for 80% power, s for the noise, δ for the minimum effect. Give the room two minutes with a calculator. Press 1: 417.</p><p>Ask: "The director now wants to detect 1.5 points. How many questions?" Press 2: four times as many, because the effect is squared. The design effect of a paired difference is near 1 here because the document effect cancels; flooring it at 1 is a conservative choice to write in the plan. Numbers from Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="deff-in-sizing" data-lo="LO3">
   <div class="kicker">Where the design effect bites</div>
-  <h2>Sizing a single score with the naive formula falls far short</h2>
+  <h2>What would the same three points cost without pairing?</h2>
   <div class="cols cols-2">
     <div class="card c-teal flat"><h4>Paired difference</h4><p class="small mb0">DEFF about 1: the documents cancel. 417 questions.</p></div>
-    <div class="card c-coral flat"><h4>Unpaired, each score DEFF about 2.4</h4><p class="small mb0">5,826 questions per configuration for the same three points.</p></div>
+    <div class="card c-coral flat"><h4>Unpaired, each score DEFF about 2.4</h4><p class="small mb0"><span class="frag" data-frag="a">5,826 questions per configuration for the same three points.</span></p></div>
   </div>
-  <div class="callout warn small mt"><b>The same rule for a single score:</b> to estimate D's pass rate within ±2 points, multiply the naive n by its design effect of 2.4.</div>
-  <aside class="notes"><p>The unpaired figure is twice the per-question variance of a score, times its design effect, over the effect squared. It is fourteen times the paired figure: pairing is the cheapest design decision in evaluation.</p></aside>
+  <div class="callout warn small mt frag" data-frag="b"><b>The naive formula also falls short for a single score:</b> to estimate D's pass rate within ±2 points, multiply the naive n by its design effect of 2.4.</div>
+  <aside class="notes"><p>Ask for a guess: twice as many, five times, more? Press 1: fourteen times the paired figure. Pairing is the cheapest design decision in evaluation. Press 2: the same care for one score alone.</p><p>The unpaired figure is twice the per-question variance of a score, times its design effect, over the effect squared, times the 7.84 of the formula.</p></aside>
 </section>
 
 <section class="slide" id="power-by-simulation" data-lo="LO3">
@@ -274,87 +284,87 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <h2>Resample documents from the pilot, plant three points, run the planned test</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Draw</b>56 documents with replacement</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Plant</b>shift differences to a mean of 3 points</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Test</b>clustered paired interval above 0?</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Count</b>2,000 times</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>2 · Plant</b>shift differences to a mean of 3 points</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>3 · Test</b>clustered paired interval above 0?</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>4 · Count</b>how many of 2,000 runs find it: the power</div>
   </div>
-  <aside class="notes"><p>This keeps the real shape of the data: clusters of 4 to 9 questions, skewed differences, the planned clustered test. Participants met power by simulation in DS-302 for heavy-tailed revenue; here the clusters are the reason.</p></aside>
+  <aside class="notes"><p>Press once per step. Before press 1, stress that we know the truth here because we plant it: the gain is three points in every run. Press 3: the share of runs that find it is the power.</p><p>This keeps the real shape of the data: clusters of 4 to 9 questions, skewed differences, the planned clustered test. DS-302 uses the same method for heavy-tailed revenue.</p></aside>
 </section>
 
 <section class="slide" id="simulated-power" data-lo="LO3">
-  <div class="kicker">Lab 2.3 result</div>
-  <h2>At the formula's 417 questions the simulated power is 85%</h2>
+  <div class="kicker">Formula against simulation</div>
+  <h2>Does the formula's 417 really give 80% power?</h2>
   <div class="bars">
     <div class="row"><span>300 questions</span><div class="bar c-coral" style="--w:71%"></div><span class="val">71%</span></div>
-    <div class="row"><span>417 questions</span><div class="bar c-teal" style="--w:84.6%"></div><span class="val">85%</span></div>
-    <div class="row"><span>900 questions</span><div class="bar c-navy" style="--w:99.4%"></div><span class="val">99%</span></div>
+    <div class="row frag" data-frag="a"><span>417 questions</span><div class="bar c-teal" style="--w:84.6%"></div><span class="val">85%</span></div>
+    <div class="row frag" data-frag="b"><span>900 questions</span><div class="bar c-navy" style="--w:99.4%"></div><span class="val">99%</span></div>
   </div>
-  <p class="small mt">The formula is slightly conservative here, because the difference's design effect is below 1 and the formula floored it.</p>
-  <aside class="notes"><p>If the simulation had come out far below 80%, the formula's assumptions would have failed for this data, and the simulation would win. Report both in the plan: the formula's n and the simulated power at that n.</p></aside>
+  <p class="small mt frag" data-frag="c">The formula is slightly conservative here, because the difference's design effect is below 1 and the formula floored it.</p>
+  <aside class="notes"><p>With 300 questions the simulation finds the gain 71% of the time. Ask: "At 417, will it be below 80%, at 80% or above?" Press 1: 85%. Press 2: 99% at 900. Press 3: why the formula asked for a little too much.</p><p>If the simulation had come out far below 80%, the formula's assumptions would have failed for this data, and the simulation would win. Report both in the plan: the formula's n and the simulated power at that n. From Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="budget-question" data-lo="LO3">
   <div class="kicker">A fixed budget</div>
   <h2>Every riyal buys either new questions or more samples of the old ones</h2>
   <table class="t">
-    <tr><th>Unit (synthetic costs from the platform engineer)</th><th class="num">SAR</th></tr>
+    <tr><th>Unit (synthetic costs from the platform engineer)</th><th class="num">Saudi riyals (SAR)</th></tr>
     <tr><td>A new question, written and reviewed in both languages</td><td class="num">15.00</td></tr>
     <tr><td>One sample: a generation</td><td class="num">0.04</td></tr>
     <tr><td>One sample: a grader call</td><td class="num">0.06</td></tr>
     <tr><td>A human label of a grader verdict</td><td class="num">4.00</td></tr>
     <tr class="hl"><td>Budget of the next evaluation</td><td class="num">6,000</td></tr>
   </table>
-  <aside class="notes"><p>From data/costs.json. Ask: which line do teams most often forget? The grader call: it is more expensive than the generation here, because the grader is a larger hosted model.</p></aside>
+  <aside class="notes"><p>From data/costs.json. Ask: "Which of these lines do teams most often forget?" The grader call: it is more expensive than the generation here, because the grader is a larger hosted model.</p></aside>
 </section>
 
 <section class="slide" id="variance-and-cost" data-lo="LO3">
   <div class="kicker">The trade-off</div>
   <h2>The variance falls with questions and samples; the cost rises with both</h2>
   <div class="cols cols-2">
-    <div class="card c-navy"><h4>Variance</h4><p class="small mb0"><code>(between + within / K) / n</code></p></div>
-    <div class="card c-amber"><h4>Cost</h4><p class="small mb0"><code>n × (15 + 0.10 K) ≤ 6,000</code> for one configuration</p></div>
+    <div class="card c-navy frag" data-frag="a"><h4>Variance</h4><p class="small mb0"><code>(between + within / K) / n</code></p></div>
+    <div class="card c-amber frag" data-frag="b"><h4>Cost</h4><p class="small mb0"><code>n × (15 + 0.10 K) ≤ 6,000</code> for one configuration</p></div>
   </div>
-  <p class="small mt">Minimising the first under the second gives <code>K* = √((15 / 0.10) × within / between)</code>.</p>
-  <aside class="notes"><p>The variance parts come from Lab 1.3 (D: between 0.123 and within 0.068 at temperature 0.2; 0.087 and 0.124 at 0.8). This ignores clustering by document. With documents in the picture the between-item part is inflated by the design effect, which favours more questions and more documents over more samples.</p></aside>
+  <p class="small mt frag" data-frag="c">The smallest variance within the budget is at <code>K* = √((15 / 0.10) × within / between)</code> samples per question.</p>
+  <aside class="notes"><p>Press 1: Day 1's formula. Press 2: a question costs 15 and each sample 0.10. Press 3: the best number of samples. Read it in words: sample more when questions are dear and the model is random.</p><p>The variance parts come from Lab 1.3 (D: between 0.123 and within 0.068 at temperature 0.2; 0.087 and 0.124 at 0.8). This ignores clustering by document. With documents in the picture the between-item part is inflated by the design effect, which favours more questions and more documents over more samples.</p></aside>
 </section>
 
 <section class="slide" id="budget-result" data-lo="LO3">
-  <div class="kicker">Lab 2.3 result</div>
-  <h2>The optimum is flat: from five to ten samples changes the error by 1%</h2>
+  <div class="kicker">What SAR 6,000 buys</div>
+  <h2>How much does the best number of samples gain over five?</h2>
   <table class="t">
     <tr><th>Temperature</th><th class="num">K*</th><th class="num">Best design</th><th class="num">SE</th><th class="num">At K = 5</th></tr>
-    <tr><td>0.2</td><td class="num">9.1</td><td class="num">375 questions × 10</td><td class="num">0.0186</td><td class="num">387 × 5: 0.0188</td></tr>
-    <tr class="hl"><td>0.8</td><td class="num">14.7</td><td class="num">368 questions × 13</td><td class="num">0.0162</td><td class="num">387 × 5: 0.0170</td></tr>
+    <tr><td>0.2</td><td class="num"><span class="frag" data-frag="a">9.1</span></td><td class="num"><span class="frag" data-frag="a">375 questions × 10</span></td><td class="num"><span class="frag" data-frag="a">0.0186</span></td><td class="num">387 × 5: 0.0188</td></tr>
+    <tr><td>0.8</td><td class="num"><span class="frag" data-frag="b">14.7</span></td><td class="num"><span class="frag" data-frag="b">368 questions × 13</span></td><td class="num"><span class="frag" data-frag="b">0.0162</span></td><td class="num">387 × 5: 0.0170</td></tr>
   </table>
-  <p class="small mt">Questions cost 150 samples each, so several samples per question pay; more of them pay at 0.8, where sampling noise is larger.</p>
-  <aside class="notes"><p>The flat optimum is the practical message: any K from 5 to 15 is within a few percent. What matters more is not to spend everything on one end: K = 1 or K = 30 are both clearly worse.</p></aside>
+  <p class="small mt frag" data-frag="c">The optimum is flat: at 0.2, going from five to ten samples changes the error by 1%. More samples pay at 0.8, where sampling noise is larger.</p>
+  <aside class="notes"><p>The last column is five samples. Ask: "Will the best design cut the error by 1%, 10% or 30%?" Press 1: 1% at temperature 0.2. Press 2: 5% at 0.8. Press 3: the practical message.</p><p>Any K from 5 to 15 is within a few percent. What matters more is not to spend everything on one end: K = 1 or K = 30 are both clearly worse. A question costs as much as 150 samples, so several samples per question pay. From Lab 2.3.</p></aside>
 </section>
 
 <section class="slide" id="plan-over-budget" data-lo="LO3">
-  <div class="kicker">Lab 2.3 result</div>
+  <div class="kicker">The plan meets the budget</div>
   <h2>The plan for three points costs SAR 6,672, and the budget is SAR 6,000</h2>
   <div class="cols cols-2">
     <div>
       <p><code>cost = n × (15 + 2 × K × 0.10)</code></p>
       <ul class="bullets small">
         <li>417 questions × SAR 16 at K = 5: SAR 6,672.</li>
-        <li>The questions alone cost SAR 6,255: no K fits.</li>
-        <li>SAR 6,000 buys 375 questions: power 76%.</li>
+        <li class="frag" data-frag="a">The questions alone cost SAR 6,255: no K fits.</li>
+        <li class="frag" data-frag="b">SAR 6,000 buys 375 questions: power 76%.</li>
       </ul>
     </div>
-    <div class="card c-amber tint"><h4>Two honest options</h4><p class="small mb0">Raise the budget by about SAR 700. Or accept missing a true three-point gain one time in four.</p></div>
+    <div class="card c-amber tint frag" data-frag="c"><h4>Two honest options</h4><p class="small mb0">Raise the budget by about SAR 700. Or accept missing a true three-point gain one time in four.</p></div>
   </div>
-  <aside class="notes"><p>Two configurations answer every question, so each sample is paid twice. The choice belongs to the director, not the statistician: the note states both options with their numbers. Two moves to avoid: lowering the power without saying so, and cutting to one sample per question, which still costs SAR 6,338.</p><p>Lab 2.3's stretch reserves SAR 1,200 for 300 human labels: Session 4 shows why the grader needs them.</p></aside>
+  <aside class="notes"><p>Two configurations answer every question, so each sample is paid twice. Ask: "Can we cut samples per question until it fits?" Press 1: no. Press 2: what the budget does buy. Ask what the room would tell the director. Press 3: two honest options.</p><p>The choice belongs to the director, not the statistician: the note states both options with their numbers. Two moves to avoid: lowering the power without saying so, and cutting to one sample per question, which still costs SAR 6,338. Lab 2.3's stretch reserves SAR 1,200 for 300 human labels: Session 4 shows why the grader needs them.</p></aside>
 </section>
 
 <section class="slide" id="sizing-plan" data-lo="LO3">
   <div class="kicker">The sizing plan</div>
   <h2>Four lines that go into the committed plan</h2>
-  <div class="prompt" data-tool="Sizing plan">Detect D minus C = 3 points (paired, two-sided, alpha 0.05) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.</div>
-  <aside class="notes"><p>This is the evidence for LO3: a sizing plan with power by formula, checked by simulation, and its cost against the budget. The capstone asks for the same lines for the participant's own configurations.</p></aside>
+  <div class="prompt" data-tool="Sizing plan">Detect D minus C = 3 points (paired, two-sided, 5% level) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.</div>
+  <aside class="notes"><p>Point to each part: the target, the pilot, the power by formula and by simulation, the cost against the budget. This is the evidence for LO3. The capstone asks for the same lines for the participant's own configurations.</p></aside>
 </section>
 
 <section class="slide" id="check-sizing" data-lo="LO3">
@@ -385,15 +395,14 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <div class="kicker">The grader is a measuring instrument</div>
   <h2>Every pass rate so far was a model's verdict, and a model makes errors</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Sensitivity</h4><p class="small mb0">Of answers people pass, the share the grader passes.</p></div>
-    <div class="card c-coral"><h4>Specificity</h4><p class="small mb0">Of answers people fail, the share the grader fails.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4><dfn data-term="sensitivity|sens">Sensitivity</dfn></h4><p class="small mb0">Of answers people pass, the share the grader passes.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4><dfn data-term="specificity|spec">Specificity</dfn></h4><p class="small mb0">Of answers people fail, the share the grader fails.</p></div>
   </div>
-  <div class="callout note small mt"><b>Graders are built and validated in AE-303.</b> Here the grader is given; the question is what its errors do to pass rates and their intervals.</div>
-  <aside class="notes"><p>Participants from the AI Engineering path wrote a grader in AE-303, checked it category by category and routed weak categories to people. Here the grader's two error rates are measurements with their own uncertainty, by language, and they correct the pass rate.</p><p>Sources: arXiv 2511.21140.</p></aside>
+  <aside class="notes"><p>Press 1 and press 2: two ways to be right, so two ways to be wrong. Ask: "Which of the two, when it is low, makes a system look better than it is?" Specificity: the grader passes answers that people fail.</p><p>Here the grader is given, and its two rates are measurements with their own uncertainty, by language. Depth on building and validating graders: AE-303. Sources: arXiv 2511.21140.</p></aside>
 </section>
 
 <section class="slide" id="calibration-set" data-lo="LO4">
-  <div class="kicker">The calibration set</div>
+  <div class="kicker">Three hundred human labels</div>
   <h2>The human panel labelled 300 answers, 150 in each language</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -401,37 +410,39 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
       <tr><td>people fail</td><td class="num">36</td><td class="num">13</td></tr>
       <tr><td>people pass</td><td class="num">8</td><td class="num">93</td></tr>
     </table>
-    <table class="t small">
+    <table class="t small frag" data-frag="a">
       <tr><th>English</th><th class="num">grader fails</th><th class="num">grader passes</th></tr>
       <tr><td>people fail</td><td class="num">41</td><td class="num">4</td></tr>
       <tr><td>people pass</td><td class="num">2</td><td class="num">103</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>From data/grader_calibration.csv. Ask the room to read the two numbers that matter most: 13 bad Arabic answers passed, against 4 in English. The data protection officer's question from the pre-work comes back here: the answers sent to a hosted grader were synthetic and Public; real applicants' messages would need the grader to run inside the case organisation, a regional building-permits authority.</p></aside>
+  <p class="small mt">Answers judged by both people and the grader form its <dfn data-term="calibration set|calibration">calibration set</dfn>.</p>
+  <aside class="notes"><p>Have the room find the cell that inflates Arabic scores: 13 bad answers passed. Ask: "Will the English cell be larger or smaller than 13?" Press 1: 4.</p><p>From data/grader_calibration.csv. The data question comes back here: the answers sent to a hosted grader were synthetic and Public; real applicants' messages would need the grader to run inside the authority.</p></aside>
 </section>
 
 <section class="slide" id="rates-by-language" data-lo="LO4">
-  <div class="kicker">Lab 2.4 result</div>
-  <h2>The grader passes a quarter of the bad Arabic answers</h2>
+  <div class="kicker">Two rates, two languages</div>
+  <h2>How good is the grader in each language?</h2>
   <table class="t">
     <tr><th></th><th class="num">Sensitivity</th><th class="num">Specificity</th></tr>
-    <tr class="hl"><td>Arabic</td><td class="num">0.921 (0.851 to 0.959)</td><td class="num">0.735 (0.597 to 0.838)</td></tr>
-    <tr><td>English</td><td class="num">0.981 (0.933 to 0.995)</td><td class="num">0.911 (0.793 to 0.965)</td></tr>
+    <tr><td>Arabic</td><td class="num"><span class="frag" data-frag="a">0.921 (0.851 to 0.959)</span></td><td class="num"><span class="frag" data-frag="b">0.735 (0.597 to 0.838)</span></td></tr>
+    <tr><td>English</td><td class="num"><span class="frag" data-frag="a">0.981 (0.933 to 0.995)</span></td><td class="num"><span class="frag" data-frag="b">0.911 (0.793 to 0.965)</span></td></tr>
   </table>
-  <p class="small mt">Wilson intervals. Specificity rests on 49 failed answers in Arabic and 45 in English.</p>
-  <aside class="notes"><p>The specificity intervals are wide: only 94 of the 300 calibration answers are ones people failed. That width will travel into the corrected pass rates later in this session.</p><p>The gap between languages is real: English minus Arabic specificity is 0.18, 95% CI 0.03 to 0.33. The SDAIA AI Bias Reference Guide names measurement and evaluation bias; a grader lenient in one language produces both.</p><p>Sources: SDAIA AI Bias Reference Guide.</p></aside>
+  <p class="small mt">Wilson intervals. <span class="frag" data-frag="b">The grader passes a quarter of the bad Arabic answers. Specificity rests on 49 failed answers in Arabic and 45 in English.</span></p>
+  <aside class="notes"><p>Ask each half of the room to compute one language from the last slide's tables. Arabic: 93 of 101 and 36 of 49. English: 103 of 105 and 41 of 45. Press 1: sensitivity. Press 2: specificity.</p><p>The specificity intervals are wide: only 94 of the 300 calibration answers are ones people failed. That width will travel into the corrected pass rates later in this session. The gap between languages is real: English minus Arabic specificity is 0.18, 95% CI 0.03 to 0.33. The SDAIA AI Bias Reference Guide names measurement and evaluation bias; a grader lenient in one language produces both. Sources: SDAIA AI Bias Reference Guide.</p></aside>
 </section>
 
 <section class="slide" id="agreement-hides" data-lo="LO4">
-  <div class="kicker">What agreement hides</div>
-  <h2>Ninety-one per cent agreement, and an Arabic error that inflates every Arabic score</h2>
+  <div class="kicker">Agreement</div>
+  <h2>If the Arabic error is that large, why does the report say 91% agreement?</h2>
   <div class="bars">
     <div class="row"><span>Agreement, overall</span><div class="bar c-navy" style="--w:91%"></div><span class="val">91%</span></div>
-    <div class="row"><span>Agreement, English</span><div class="bar c-teal" style="--w:96%"></div><span class="val">96%</span></div>
-    <div class="row"><span>Agreement, Arabic</span><div class="bar c-amber" style="--w:86%"></div><span class="val">86%</span></div>
-    <div class="row"><span>Bad Arabic answers passed</span><div class="bar c-coral" style="--w:26.5%"></div><span class="val">26.5%</span></div>
+    <div class="row frag" data-frag="a"><span>Agreement, English</span><div class="bar c-teal" style="--w:96%"></div><span class="val">96%</span></div>
+    <div class="row frag" data-frag="a"><span>Agreement, Arabic</span><div class="bar c-amber" style="--w:86%"></div><span class="val">86%</span></div>
+    <div class="row frag" data-frag="b"><span>Bad Arabic answers passed</span><div class="bar c-coral" style="--w:26.5%"></div><span class="val">26.5%</span></div>
   </div>
-  <aside class="notes"><p>Agreement is dominated by the common class, answers people pass. Cohen's kappa is 0.67 in Arabic and 0.90 in English. The evaluation lead's report says the grader agrees on most verdicts, so no correction is needed: that claim is about to fail.</p></aside>
+  <p class="small mt frag" data-frag="b">Most answers are ones people pass, and they dominate agreement.</p>
+  <aside class="notes"><p>Ask the heading and let pairs explain it. Press 1: splitting by language shows part of it. Press 2: the rest. Only a third of the Arabic answers were failed by people, so errors on them barely move the total.</p><p>Cohen's kappa is 0.67 in Arabic and 0.90 in English. The evaluation lead's report says the grader agrees on most verdicts, so no correction is needed: that claim is about to fail.</p></aside>
 </section>
 
 <section class="slide" id="correction-formula" data-lo="LO4">
@@ -439,36 +450,38 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <h2>Solve the grader's mixing for the true pass rate</h2>
   <div class="cols cols-2 mid">
     <div>
+      <p class="small">θ is the true pass rate.</p>
       <p><code>observed = θ × sens + (1 − θ) × (1 − spec)</code></p>
-      <p><code>θ = (observed + spec − 1) / (sens + spec − 1)</code></p>
+      <p class="frag" data-frag="a"><code>θ = (observed + spec − 1) / (sens + spec − 1)</code></p>
     </div>
-    <div class="card c-navy tint"><h4>Example</h4><p class="small mb0">C in Arabic: observed 0.692, sens 0.921, spec 0.735, corrected 0.652.</p></div>
+    <div class="card c-navy tint"><h4>Example</h4><p class="small mb0">C in Arabic: observed 0.692, sens 0.921, spec 0.735<span class="frag" data-frag="b">, corrected 0.652</span>.</p></div>
   </div>
-  <div class="callout warn small mt"><b>It needs sens + spec above 1,</b> and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.</div>
-  <aside class="notes"><p>Rogan and Gladen's estimator from epidemiology (1978), described for model judges in the plug-in correction paper. AE-303 routes a grader's weak categories to people; it leaves the correction of pass rates to this session. In Arabic the valid range of observed rates is 0.265 to 0.921.</p><p>Sources: arXiv 2511.21140.</p></aside>
+  <div class="callout warn small mt frag" data-frag="c"><b>It needs sens + spec above 1,</b> and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.</div>
+  <aside class="notes"><p>Read the first line: good answers the grader passes, plus bad ones it lets through. Press 1: solved for the true rate. Give the room one minute with C's numbers. Ask: "What is C's true Arabic pass rate?" Press 2: 0.652. Press 3: when it breaks.</p><p>Rogan and Gladen's estimator from epidemiology (1978), described for model judges in the plug-in correction paper. In Arabic the valid range of observed rates is 0.265 to 0.921. Sources: arXiv 2511.21140.</p></aside>
 </section>
 
 <section class="slide" id="correction-point" data-lo="LO4">
-  <div class="kicker">Lab 2.4 result</div>
-  <h2>The correction lowers Arabic rates four times as much as English ones for C</h2>
+  <div class="kicker">Observed and corrected</div>
+  <h2>C's Arabic rate falls by 4 points. How far do the other three fall?</h2>
   <table class="t">
     <tr><th></th><th class="num">Observed</th><th class="num">Corrected</th><th class="num">Change</th></tr>
-    <tr class="hl"><td>C, Arabic</td><td class="num">69.2%</td><td class="num">65.2%</td><td class="num">−4.1</td></tr>
-    <tr><td>C, English</td><td class="num">75.0%</td><td class="num">74.1%</td><td class="num">−0.9</td></tr>
-    <tr><td>D, Arabic</td><td class="num">74.2%</td><td class="num">72.7%</td><td class="num">−1.5</td></tr>
-    <tr><td>D, English</td><td class="num">74.3%</td><td class="num">73.4%</td><td class="num">−1.0</td></tr>
+    <tr><td>C, Arabic</td><td class="num">69.2%</td><td class="num">65.2%</td><td class="num">−4.1</td></tr>
+    <tr><td>C, English</td><td class="num">75.0%</td><td class="num"><span class="frag" data-frag="a">74.1%</span></td><td class="num"><span class="frag" data-frag="a">−0.9</span></td></tr>
+    <tr><td>D, Arabic</td><td class="num">74.2%</td><td class="num"><span class="frag" data-frag="b">72.7%</span></td><td class="num"><span class="frag" data-frag="b">−1.5</span></td></tr>
+    <tr><td>D, English</td><td class="num">74.3%</td><td class="num"><span class="frag" data-frag="b">73.4%</span></td><td class="num"><span class="frag" data-frag="b">−1.0</span></td></tr>
   </table>
-  <aside class="notes"><p>Mean of five samples at temperature 0.2. C's correction is larger in Arabic because C fails more Arabic answers, and the grader passes a quarter of those. Point estimates only: the intervals are next.</p></aside>
+  <p class="small mt frag" data-frag="c">For C, the correction lowers the Arabic rate four times as much as the English one.</p>
+  <aside class="notes"><p>Ask for C in English first. Press 1: less than a point. Ask: "Same grader, same language: will D's Arabic rate also fall by 4?" Press 2: only 1.5. C fails more Arabic answers, and the grader passes a quarter of those. Press 3: the sentence to keep.</p><p>Mean of five samples at temperature 0.2. Changes are computed before rounding. Point estimates only: the intervals are next. From Lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="two-uncertainties" data-lo="LO4">
-  <div class="kicker">Two sources of uncertainty</div>
-  <h2>The corrected rate is uncertain because of the test set and because of the calibration set</h2>
+  <div class="kicker">The interval of a corrected rate</div>
+  <h2>C in Arabic, corrected: is ±8.3 points the whole uncertainty?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Test set only</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points for C in Arabic. Too narrow.</p></div>
-    <div class="card c-teal flat"><h4>Both</h4><p class="small mb0">Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.</p></div>
+    <div class="card c-coral flat"><h4>Test set only</h4><p class="small mb0">Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. <span class="frag" data-frag="a">Too narrow: sens and spec are estimates too.</span></p></div>
+    <div class="card c-teal flat frag" data-frag="b"><h4>Both sets</h4><p class="small mb0">Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.</p></div>
   </div>
-  <aside class="notes"><p>The test-only SE treats sens and spec as exact. They come from 101 and 49 labelled Arabic answers. Prediction-powered inference is an alternative framework for combining a few human labels with many model labels; mention it for those who know it, but the bootstrap is enough for the capstone.</p><p>Sources: arXiv 2511.21140; arXiv 2301.09633.</p></aside>
+  <aside class="notes"><p>Ask: "Which numbers in this formula does it treat as exact?" Press 1: the grader's two rates. They come from 101 and 49 labelled Arabic answers. Press 2: the remedy.</p><p>Prediction-powered inference is an alternative framework for combining a few human labels with many model labels; mention it for those who know it, but the bootstrap is enough for the capstone. Sources: arXiv 2511.21140; arXiv 2301.09633.</p></aside>
 </section>
 
 <section class="slide" id="bootstrap-both-code" data-lo="LO4">
@@ -484,27 +497,28 @@ draw = (p + spec - 1) / (sens + spec - 1)</code></pre>
 </section>
 
 <section class="slide" id="corrected-table" data-lo="LO4">
-  <div class="kicker">The evidence for LO4</div>
-  <h2>Corrected rates are lower and their intervals much wider, most of all in Arabic</h2>
+  <div class="kicker">The full picture</div>
+  <h2>What does an honest correction do to the intervals?</h2>
   <table class="t">
     <tr><th></th><th class="num">Observed (95% CI)</th><th class="num">Corrected (95% CI)</th></tr>
-    <tr class="hl"><td>C, Arabic</td><td class="num">69.2 (63.8 to 74.6)</td><td class="num">65.2 (52.1 to 76.4)</td></tr>
-    <tr><td>C, English</td><td class="num">75.0 (69.3 to 80.8)</td><td class="num">74.1 (66.8 to 80.9)</td></tr>
-    <tr><td>D, Arabic</td><td class="num">74.2 (69.0 to 79.4)</td><td class="num">72.7 (60.5 to 83.6)</td></tr>
-    <tr><td>D, English</td><td class="num">74.3 (68.7 to 80.0)</td><td class="num">73.4 (65.6 to 80.3)</td></tr>
+    <tr><td>C, Arabic</td><td class="num">69.2 (63.8 to 74.6)</td><td class="num"><span class="frag" data-frag="a">65.2 (52.1 to 76.4)</span></td></tr>
+    <tr><td>C, English</td><td class="num">75.0 (69.3 to 80.8)</td><td class="num"><span class="frag" data-frag="b">74.1 (66.8 to 80.9)</span></td></tr>
+    <tr><td>D, Arabic</td><td class="num">74.2 (69.0 to 79.4)</td><td class="num"><span class="frag" data-frag="b">72.7 (60.5 to 83.6)</span></td></tr>
+    <tr><td>D, English</td><td class="num">74.3 (68.7 to 80.0)</td><td class="num"><span class="frag" data-frag="b">73.4 (65.6 to 80.3)</span></td></tr>
   </table>
-  <aside class="notes"><p>From Lab 2.4. The Arabic corrected intervals are about 24 points wide: the 49 failed Arabic answers in the calibration set are the bottleneck. The cheapest way to narrow them is more human labels of the right kind: answers the grader passed, where its false passes hide. Labelling at random would need about 919 labels, SAR 3,676, to pin the Arabic specificity within ±0.05.</p></aside>
+  <p class="small mt frag" data-frag="b">Lower rates and wider intervals, most of all in Arabic.</p>
+  <aside class="notes"><p>Ask: "C in Arabic was 11 points wide. How wide now?" Press 1: 24 points. Press 2: the others; English widens much less.</p><p>The 49 failed Arabic answers in the calibration set are the bottleneck. The cheapest way to narrow the interval is more human labels of the right kind: answers the grader passed, where its false passes hide. Labelling at random would need about 919 labels, SAR 3,676, to pin the Arabic specificity within ±0.05. This table, from Lab 2.4, is the evidence for LO4.</p></aside>
 </section>
 
 <section class="slide" id="correction-assumption" data-lo="LO4">
   <div class="kicker">The assumption</div>
   <h2>The correction holds only if the grader errs on test answers as it did on calibration answers</h2>
   <ul class="bullets">
-    <li>Calibrate per language, and per configuration if their answers differ in style.</li>
-    <li>Draw calibration answers from the same population as the test answers.</li>
-    <li>Re-calibrate when the grader, its prompt or the configurations change.</li>
+    <li class="frag">Calibrate per language, and per configuration if their answers differ in style.</li>
+    <li class="frag">Draw calibration answers from the same population as the test answers.</li>
+    <li class="frag">Re-calibrate when the grader, its prompt or the configurations change.</li>
   </ul>
-  <aside class="notes"><p>Here the 300 verdicts were drawn across all four configurations at temperature 0.2, first sample: the same population as the test answers. The plug-in paper discusses robustness to shift between calibration and test sets; the safe practice is to calibrate on the same kind of answers.</p></aside>
+  <aside class="notes"><p>Ask: "What could make the same grader err differently next month?" Collect answers, then press once per line and match them.</p><p>Here the 300 verdicts were drawn across all four configurations at temperature 0.2, first sample: the same population as the test answers. The plug-in paper discusses robustness to shift between calibration and test sets; the safe practice is to calibrate on the same kind of answers.</p></aside>
 </section>
 
 <section class="slide" id="check-correction" data-lo="LO4">
@@ -531,16 +545,16 @@ draw = (p + spec - 1) / (sens + spec - 1)</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Pair, and adjust for many</h4><p class="small mb0">Same questions, one column of differences; six configurations, plausible ranks.</p></div>
-    <div class="card c-coral"><h4>Size within the budget</h4><p class="small mb0">417 questions for three points cost SAR 6,672: say what SAR 6,000 buys.</p></div>
-    <div class="card c-purple"><h4>Correct for the grader, by language</h4><p class="small mb0">And carry the calibration's uncertainty into the interval.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Pair, and adjust for many</h4><p class="small mb0">Same questions, one column of differences; six configurations, plausible ranks.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>Size within the budget</h4><p class="small mb0">417 questions for three points cost SAR 6,672: say what SAR 6,000 buys.</p></div>
+    <div class="card c-purple frag" data-frag="c"><h4>Correct for the grader, by language</h4><p class="small mb0">And carry the calibration's uncertainty into the interval.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which of the three would have changed a decision in your own team this year? Collect two answers. Keep the corrected-rate tables: the scorecard on Day 4 uses them.</p></aside>
+  <aside class="notes"><p>Press once per card. Ask: "Which of the three would have changed a decision in your own team this year?" Collect two answers. Keep the corrected-rate tables: Day 4 puts them on one page for the release board.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 3: Safety, contamination and release criteria</h2>
-  <p class="lead">Tomorrow: safety scored on a fixed prompt set, and the leaderboard's lead audited for contamination. Then release criteria, tested on eight past releases.</p>
-  <aside class="notes"><p>Ask participants to read the evaluation lead's leaderboard (labs/data/leaderboard_report.md) tonight and write down one doubt about it, without computing anything. Optional reading: the position paper on small benchmarks (arXiv 2503.01747), abstract only.</p></aside>
+  <h2>Day 3: from measuring to deciding</h2>
+  <p class="lead">Tomorrow: safety scored on a fixed prompt set, and a close look at the ranking that put D far ahead. Then rules for a release, tested on eight past releases.</p>
+  <aside class="notes"><p>Ask participants to read the evaluation lead's leaderboard, a ranking of the four configurations (labs/data/leaderboard_report.md), tonight and write down one doubt about it, without computing anything. Optional reading: the position paper on small benchmarks (arXiv 2503.01747), abstract only.</p></aside>
 </section>
