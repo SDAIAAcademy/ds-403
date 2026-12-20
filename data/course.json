@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:07:02Z",
-    "version": "2027.3.1",
-    "commit": "3f7ed70"
+    "at": "2026-12-20T13:31:55Z",
+    "version": "2027.4.0",
+    "commit": "8b21bec"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-403",
     "code": "DS-403",
-    "version": "2027.3.1",
+    "version": "2027.4.0",
     "title": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
     "tagline": "Treat every evaluation of an AI system as an experiment and carry it to a release decision: honest intervals, paired comparisons, budgets, grader correction, safety scoring, release criteria, evaluation programmes and a briefing to the release board",
     "description": "Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.",
@@ -32,13 +32,13 @@
       "Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation",
       "Computes bootstrap intervals and paired tests in code",
       "Reads item-level logs of a language model's answers: question, sample and grader verdict",
-      "Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Pre-work: three hours on the bootstrap and power by simulation, with an entry quiz; see labs/README.md."
+      "Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Run 00_setup_check before Day 1; see labs/README.md."
     ],
     "url": "https://sdaiaacademy.github.io/ds-403/",
     "repo": "SDAIAAcademy/ds-403",
     "home": "../index.html",
     "format": "intensive",
-    "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+    "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
     "shape": "4 teaching days + capstone day",
     "hours": {
       "instruction": 6,

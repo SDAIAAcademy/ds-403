@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 
 *Capstone*
 
-- **Supervised check and final prep**: AI-off on paper, then the rubric and a last rehearsal
+- **Questions and final prep**: the rubric, your questions, then a last rehearsal
 - **Reviews**: each one timed, the assessor's challenge inside
 - **Review and closing**: peer feedback, the trainer's review, what next
 
@@ -79,16 +79,6 @@ Data Science Track · 4 teaching days + capstone day · 15 min talk and demo · 
 | 6 |  |  |
 | 7 |  |  |
 | 8 |  |  |
-
-#### [capstone#supervised-check] The supervised check: three tasks on paper
-
-*First, AI-off · 30 minutes · 20%*
-
-- **A clustered standard error.** From a short table of per-document sums, by hand, with the design effect it implies.
-- **Paired or unpaired.** Two designs described in words: choose the analysis and say which interval is narrower.
-- **Read a release decision.** A sizing plan or a back-test call: is it right, and what is missing.
-
-> **Calculators allowed; laptops and phones closed.** At least 60% here is needed to pass.
 
 #### [capstone#final-prep] Final prep · 20 minutes
 

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:07:02Z",
-    "version": "2027.3.1",
-    "commit": "3f7ed70"
+    "at": "2026-12-20T13:31:55Z",
+    "version": "2027.4.0",
+    "commit": "8b21bec"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1824,7 +1824,7 @@
       "n": 2,
       "session": 0,
       "title": "How the capstone day runs",
-      "text": "Capstone How the capstone day runs Supervised check and final prep AI-off on paper, then the rubric and a last rehearsal Reviews each one timed, the assessor's challenge inside Review and closing peer feedback, the trainer's review, what next",
+      "text": "Capstone How the capstone day runs Questions and final prep the rubric, your questions, then a last rehearsal Reviews each one timed, the assessor's challenge inside Review and closing peer feedback, the trainer's review, what next",
       "href": "../slides/capstone.html#agenda"
     },
     {
@@ -1865,17 +1865,8 @@
     },
     {
       "deck": "capstone",
-      "id": "supervised-check",
-      "n": 7,
-      "session": 0,
-      "title": "The supervised check: three tasks on paper",
-      "text": "First, AI-off · 30 minutes · 20% The supervised check: three tasks on paper A clustered standard error From a short table of per-document sums, by hand, with the design effect it implies. Paired or unpaired Two designs described in words: choose the analysis and say which interval is narrower. Read a release decision A sizing plan or a back-test call: is it right, and what is missing. Calculators allowed; laptops and phones closed. At least 60% here is needed to pass.",
-      "href": "../slides/capstone.html#supervised-check"
-    },
-    {
-      "deck": "capstone",
       "id": "final-prep",
-      "n": 8,
+      "n": 7,
       "session": 0,
       "title": "Final prep · 20 minutes",
       "text": "Before the first presentation Final prep · 20 minutes Rehearse once; open the repository and the re-run command on this screen.",
@@ -1884,7 +1875,7 @@
     {
       "deck": "capstone",
       "id": "now-presenting",
-      "n": 9,
+      "n": 8,
       "session": 0,
       "title": "Review, challenge included",
       "text": "Now presenting Review, challenge included",
@@ -1893,7 +1884,7 @@
     {
       "deck": "capstone",
       "id": "review",
-      "n": 10,
+      "n": 9,
       "session": 0,
       "title": "What the presentations showed",
       "text": "Trainer review What the presentations showed Strongest patterns What several projects got right. Common gaps What most projects would fix next. One surprise Something nobody expected.",
@@ -1902,7 +1893,7 @@
     {
       "deck": "capstone",
       "id": "what-next",
-      "n": 11,
+      "n": 10,
       "session": 0,
       "title": "Keep going",
       "text": "After the course Keep going Your repository stays yours: keep the plan, the logs and the one command that rebuilds every number The follow-up task, within three weeks: list the AI systems of your own team or a public body you know, and tier them. Write the release criteria for one of them. Send the trainer the inventory, the tiers and the criteria Next in the Academy: no course follows DS-403 on either path; AE-303 builds the graders, test sets and automatic release checks that this course measures",
@@ -1911,7 +1902,7 @@
     {
       "deck": "capstone",
       "id": "thanks",
-      "n": 12,
+      "n": 11,
       "session": 0,
       "title": "Thank you",
       "text": "SDAIA Academy Thank you Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",

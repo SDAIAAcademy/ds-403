@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.1"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/index.html"
@@ -19,7 +19,7 @@ Participants treat every evaluation of an AI system as an experiment and carry i
 
 **Who it is for:** Specialists. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -170,7 +170,7 @@ An evaluation report and release recommendation on two or more open-weight confi
 - Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation
 - Computes bootstrap intervals and paired tests in code
 - Reads item-level logs of a language model's answers: question, sample and grader verdict
-- Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Pre-work: three hours on the bootstrap and power by simulation, with an entry quiz; see labs/README.md.
+- Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Run 00_setup_check before Day 1; see labs/README.md.
 
 ## Sources
 
@@ -233,4 +233,4 @@ An evaluation report and release recommendation on two or more open-weight confi
 
 SDAIA Academy · Data Science Track · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit 3f7ed70
+Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit 8b21bec
