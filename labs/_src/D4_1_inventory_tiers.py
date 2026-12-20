@@ -162,7 +162,7 @@ assert gaps == expected, gaps
 print("✅ owners and gaps match the evaluation office's reading")
 
 # %% [markdown]
-# **Look at** the inspection-priority model: it has a regression set, yet it lacks regression evidence. Its last run is from June, and it has been retrained three times since.
+# **Look at** the inspection-priority model: it has a regression set, yet it lacks regression evidence. Its last run is from June, and it has been retrained four times since.
 #
 # ## 4 · The tier rule: likelihood, impact, autonomy and reach
 #

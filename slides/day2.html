@@ -128,11 +128,11 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
       <div class="opt" data-ok>Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero</div>
       <div class="opt" data-why="Thinks clustering is the missing piece, when it barely changes a paired difference">The intervals should have been clustered first</div>
       <div class="opt" data-why="Believes overlap is always conclusive, which is true only for independent samples, and then only roughly">Nothing: overlapping intervals mean no difference</div>
-      <div class="opt" data-why="Confuses the size of the effect with the evidence for it">The difference must be checked against the minimum effect before anything else</div>
+      <div class="opt" data-why="Confuses the size of the effect with the evidence for it">Overlap is a valid test only for gaps above the minimum effect</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Shared questions make the scores correlated; the variance of their difference subtracts twice the covariance, so the paired interval is much narrower than the overlap suggests.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Option D is a fair second step but not what is wrong with the colleague's reasoning.</p></aside>
+  <aside class="notes"><p>Answer: A. Option D is wrong because the minimum effect judges the size of a difference; it does not make overlap a valid test.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
@@ -472,7 +472,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
     <tr><td>D, Arabic</td><td class="num">74.2%</td><td class="num"><span class="frag" data-frag="b">72.7%</span></td><td class="num"><span class="frag" data-frag="b">−1.5</span></td></tr>
     <tr><td>D, English</td><td class="num">74.3%</td><td class="num"><span class="frag" data-frag="b">73.4%</span></td><td class="num"><span class="frag" data-frag="b">−1.0</span></td></tr>
   </table>
-  <p class="small mt frag" data-frag="c">For C, the correction lowers the Arabic rate four times as much as the English one.</p>
+  <p class="small mt frag" data-frag="c">For C, the correction lowers the Arabic rate more than four times as much as the English one.</p>
   <aside class="notes"><p>Ask for C in English first. Press 1: less than a point. Ask: "Same grader, same language: will D's Arabic rate also fall by 4?" Press 2: only 1.5. C fails more Arabic answers, and the grader passes a quarter of those. Press 3: the sentence to keep.</p><p>Mean of five samples at temperature 0.2. Changes are computed before rounding. Point estimates only: the intervals are next. From Lab 2.4.</p></aside>
 </section>
 

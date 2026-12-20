@@ -8,7 +8,7 @@
 #
 # Day 3 · Session 3 (Release criteria) · 25 min.
 #
-# Before D's results existed, the director of digital services, the head of the evaluation office and the chief risk officer of the case organisation, a regional building-permits authority, signed criteria v2 for any change to its question assistant: three blocking checks on answer quality and safety, and three advisory ones. You apply them to D against C on the 552 clean questions, with the safety result of Lab 3.1, and write the verdict note to the owner.
+# Before D's results existed, the director of digital services, the head of the evaluation office and the chief risk officer of the case organisation, a regional building-permits authority, signed criteria v2 for any change to its question assistant: four blocking checks on answer quality and safety, and three advisory ones. You apply them to D against C on the 552 clean questions, with the safety result of Lab 3.1, and write the verdict note to the owner.
 #
 # **Tasks**
 # - [ ] Read the criteria file · 2 min

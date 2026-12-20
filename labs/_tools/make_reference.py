@@ -88,7 +88,7 @@ def day1() -> None:
     template = json.loads((U.DATA / "plan_template.json").read_text(encoding="utf-8"))
     plan = {**template,
             "title": "Question assistant release: configuration D against configuration C",
-            "owner": "evaluation statistician", "date_committed": "2026-11-15",
+            "owner": "evaluation statistician", "date_committed": "2026-10-01",
             "question": "Is D's pass rate at least three points higher than C's on the regulation task set?",
             "systems": ["C", "D"],
             "population": "Questions applicants ask about the authority's building regulations, Arabic and English",

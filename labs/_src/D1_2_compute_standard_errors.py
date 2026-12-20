@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 2 (Clustered items) · 25 min.
 #
-# The 600 questions in the task set of the case organisation, a regional building-permits authority, were written from 80 regulation documents, four to eleven per document. You compute standard errors clustered by document for the four configurations, the design effect and the effective number of questions, and check your formula two ways.
+# The 600 questions in the task set of the case organisation, a regional building-permits authority, were written from 80 regulation documents, four to nine per document. You compute standard errors clustered by document for the four configurations, the design effect and the effective number of questions, and check your formula two ways.
 #
 # **Tasks**
 # - [ ] Questions per document and pass rate per document · 4 min

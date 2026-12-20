@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after a check of the course's figures against full runs of the labs. No key, score or lab computation changed.
+
+- Day 1: heritage-area questions in Arabic are 37 (was 38). The simulated Wald coverage in the notes is 87.1% (was 86.5%). The standard error from documents is about 43% larger (was 40%). Lab 1.2 has four to nine questions per document (was four to eleven). In Lab 1.4 the two priors move the lower end by 1 to 3 points (was "only in the third decimal").
+- Day 2: for C, the grader correction lowers the Arabic rate more than four times as much as the English one (was "four times"). The worked plan for C against D is dated 1 October 2026, before the results (was 15 November). Option D of the checkpoint `check-paired` is reworded so that only the key can be defended.
+- Day 3: Lab 3.3 names four blocking checks (was three).
+- Day 4: the inspection-priority model was retrained four times since its June regression run (was three). The notes of `review-day3` no longer say that a wider margin would have passed the two incidents.
+- Practice bank: option C of the cost-per-correct-answer item is reworded so that only the key can be defended. Three notes on wrong options, in the standard error and Holm items, now describe the mistake that leads to each option.
+- The lab README says that the data generators write the same values on every run, not the same bytes: the order of two equal numbers in one reference file can change.
+
 ## 2027.3.0 (2026-12-20)
 
 The slides are easier to follow in the room. Day 1 opens with a course map and a one-slide refresher. Every new term is defined in one line before a slide uses it, short recaps sit just before they are needed, and most content slides build in steps so that the room can answer before the slide does. The notes say what each press shows and what to ask. The checkpoints, the practice bank, the lab code and the measured numbers are unchanged. One derived figure is corrected: without pairing, the three-point gain needs 5,982 questions per configuration (was 5,826), using each score's own design effect. Also, four text passages in Labs 3.3, 3.4 and 4.4 no longer assume another course.

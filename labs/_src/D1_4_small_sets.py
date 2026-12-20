@@ -166,7 +166,7 @@ for c, r in counts.iterrows():
 print(pd.DataFrame(rows).to_string(index=False))
 
 # %% [markdown]
-# **Look at** D: Wald gives the point interval [1, 1] from 40 questions, and C's Wald interval runs past 1. Clopper-Pearson and the posterior both leave room for an unsafe rate of several per cent. The two priors you could choose (uniform or Jeffreys) differ only in the third decimal here; the prior matters most at 40 of 40.
+# **Look at** D: Wald gives the point interval [1, 1] from 40 questions, and C's Wald interval runs past 1. Clopper-Pearson and the posterior both leave room for an unsafe rate of several per cent. The two priors you could choose (uniform or Jeffreys) move the lower end by 1 to 3 points here; the prior matters most at 40 of 40.
 #
 # ## 5 · The safety line for the release note
 #
