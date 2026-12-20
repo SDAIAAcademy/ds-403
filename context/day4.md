@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -99,7 +99,7 @@ Capability evidence: does it do the task? Regression evidence: does what worked 
 | Question assistant | 2 | monitoring: a dashboard nobody reads |
 | Application triage | 1 | regression, language slices, monitoring |
 | Coding agent | 11 | capability, regression, monitoring |
-| Inspection priority | 3 | regression: run in June, retrained three times since |
+| Inspection priority | 3 | regression: run in June, retrained four times since |
 
 Evidence older than the last change says nothing about production.
 

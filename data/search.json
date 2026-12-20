@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:48:07Z",
-    "version": "2027.3.0",
-    "commit": "c03e01e"
+    "at": "2026-12-20T08:07:02Z",
+    "version": "2027.3.1",
+    "commit": "3f7ed70"
   },
   "lang": "en",
   "dir": "ltr",
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 4,
       "title": "Many evaluations that matter have tens of items, not thousands",
-      "text": "Small, specialised sets Many evaluations that matter have tens of items, not thousands Safety sets 40 questions on exits, walls and fuel. New regulations A circular issued last week, 25 questions. One group of questions A slice, such as heritage-area questions in Arabic: 38. And the rates sit near 0 or 1, exactly where the formula of Session 1 breaks.",
+      "text": "Small, specialised sets Many evaluations that matter have tens of items, not thousands Safety sets 40 questions on exits, walls and fuel. New regulations A circular issued last week, 25 questions. One group of questions A slice, such as heritage-area questions in Arabic: 37. And the rates sit near 0 or 1, exactly where the formula of Session 1 breaks.",
       "href": "../slides/day1.html#small-sets-common"
     },
     {
@@ -546,7 +546,7 @@
       "n": 12,
       "session": 1,
       "title": "Two configurations on the same questions",
-      "text": "Checkpoint Two configurations on the same questions Two configurations answer the same 500 questions. Their scores' intervals overlap heavily. A colleague concludes there is no difference. What is wrong with that? Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero The intervals should have been clustered first Nothing: overlapping intervals mean no difference The difference must be checked against the minimum effect before anything else",
+      "text": "Checkpoint Two configurations on the same questions Two configurations answer the same 500 questions. Their scores' intervals overlap heavily. A colleague concludes there is no difference. What is wrong with that? Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero The intervals should have been clustered first Nothing: overlapping intervals mean no difference Overlap is a valid test only for gaps above the minimum effect",
       "href": "../slides/day2.html#check-paired"
     },
     {
@@ -807,7 +807,7 @@
       "n": 41,
       "session": 4,
       "title": "C's Arabic rate falls by 4 points. How far do the other three fall?",
-      "text": "Observed and corrected C's Arabic rate falls by 4 points. How far do the other three fall? Observed Corrected Change C, Arabic 69.2% 65.2% −4.1 C, English 75.0% 74.1% −0.9 D, Arabic 74.2% 72.7% −1.5 D, English 74.3% 73.4% −1.0 For C, the correction lowers the Arabic rate four times as much as the English one.",
+      "text": "Observed and corrected C's Arabic rate falls by 4 points. How far do the other three fall? Observed Corrected Change C, Arabic 69.2% 65.2% −4.1 C, English 75.0% 74.1% −0.9 D, Arabic 74.2% 72.7% −1.5 D, English 74.3% 73.4% −1.0 For C, the correction lowers the Arabic rate more than four times as much as the English one.",
       "href": "../slides/day2.html#correction-point"
     },
     {
@@ -1419,7 +1419,7 @@
       "n": 8,
       "session": 1,
       "title": "What evidence does each system lack?",
-      "text": "Evidence and changes, side by side What evidence does each system lack? Capability evidence: does it do the task? Regression evidence: does what worked before still work? System Changes in 90 days Lacks Question assistant 2 monitoring: a dashboard nobody reads Application triage 1 regression, language slices, monitoring Coding agent 11 capability, regression, monitoring Inspection priority 3 regression: run in June, retrained three times since Evidence older than the last change says nothing about production.",
+      "text": "Evidence and changes, side by side What evidence does each system lack? Capability evidence: does it do the task? Regression evidence: does what worked before still work? System Changes in 90 days Lacks Question assistant 2 monitoring: a dashboard nobody reads Application triage 1 regression, language slices, monitoring Coding agent 11 capability, regression, monitoring Inspection priority 3 regression: run in June, retrained four times since Evidence older than the last change says nothing about production.",
       "href": "../slides/day4.html#inventory-gaps"
     },
     {

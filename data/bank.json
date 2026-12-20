@@ -6,7 +6,7 @@
     "code": "DS-403",
     "title": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.3.1"
   },
   "questions": [
     {
@@ -166,7 +166,7 @@
         "Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero",
         "The intervals should have been clustered first",
         "Nothing: overlapping intervals mean no difference",
-        "The difference must be checked against the minimum effect before anything else"
+        "Overlap is a valid test only for gaps above the minimum effect"
       ],
       "correct": [
         0
@@ -623,8 +623,8 @@
       "misconceptions": [
         "Reports p(1 − p) without dividing by n or taking the root",
         "",
-        "Uses the number of failures as the standard error",
-        "Forgets the square root: 0.09 / 300 = 0.0003, then divides again"
+        "Reports the standard deviation, 0.30, without dividing it by the square root of n",
+        "Divides the standard deviation by n instead of its square root: 0.30 / 300"
       ],
       "lo": [
         "LO1"
@@ -922,7 +922,7 @@
       ],
       "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (significant), then 0.004 with 0.05/14 = 0.0036 (not significant) and stops.",
       "misconceptions": [
-        "Compares 0.004 with 0.05/13 or with 0.05 over its rank from the top, not with 0.05/14",
+        "Counts 0.004, the first comparison to miss its threshold (0.05/14 = 0.0036), as significant before stopping",
         "Uses unadjusted 5% thresholds for every comparison",
         "Thinks Bonferroni's threshold of 0.0033 rejects nothing, though 0.001 is below it",
         ""
@@ -1588,7 +1588,7 @@
       "options": [
         "The candidate saves 25% per answer, so it also saves 25% for every correct answer",
         "The candidate costs SAR 0.009 per correct answer against SAR 0.019, about half as much",
-        "Nothing yet, because cost per correct answer needs the pass rates corrected for grader error first",
+        "Nothing yet, because cost per correct answer cannot be worked out from a cost per answer and a pass rate",
         "The candidate costs SAR 0.036 per correct answer against SAR 0.030, which is 20% more"
       ],
       "correct": [
@@ -1598,7 +1598,7 @@
       "misconceptions": [
         "Assumes a saving per answer carries over unchanged when the pass rate falls",
         "Multiplies by the pass rate instead of dividing by it",
-        "Treats a refinement of the pass rate as a reason to report no cost at all",
+        "Does not see that cost per answer divided by the pass rate gives the figure",
         ""
       ],
       "lo": [

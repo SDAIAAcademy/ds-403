@@ -15,7 +15,7 @@ cd ds-403/labs
 uv sync                        # creates .venv from pyproject.toml (uv.lock pins every version)
 uv run jupyter lab
 ```
-Run `00_setup_check.ipynb` once before Day 1. The data is committed and every generator writes the same bytes on every run. To rebuild it, run from `labs/`, in this order: `uv run prepare_data.py` (the logs in `data/`), `uv run python _tools/make_reference.py` (the references of Labs 1.1 to 2.4 and 3.2), `uv run prepare_release.py` (`data/safety/`, `data/release/`, `data/board/` and the references of Labs 3.1, 3.3, 4.3 and 4.4) and `uv run prepare_programme.py` (`data/backtest/`, `data/programme/` and the references of Labs 3.4, 4.1 and 4.2).
+Run `00_setup_check.ipynb` once before Day 1. The data is committed and every generator writes the same values on every run. To rebuild it, run from `labs/`, in this order: `uv run prepare_data.py` (the logs in `data/`), `uv run python _tools/make_reference.py` (the references of Labs 1.1 to 2.4 and 3.2), `uv run prepare_release.py` (`data/safety/`, `data/release/`, `data/board/` and the references of Labs 3.1, 3.3, 4.3 and 4.4) and `uv run prepare_programme.py` (`data/backtest/`, `data/programme/` and the references of Labs 3.4, 4.1 and 4.2).
 
 **Quick mode.** Set `DS403_QUICK=1` to cut bootstrap and simulation draws; every solution then runs in well under a minute.
 

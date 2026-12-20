@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -389,7 +389,7 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Safety sets.** 40 questions on exits, walls and fuel.
 - **New regulations.** A circular issued last week, 25 questions.
-- **One group of questions.** A slice, such as heritage-area questions in Arabic: 38.
+- **One group of questions.** A slice, such as heritage-area questions in Arabic: 37.
 
 > **And the rates sit near 0 or 1,** exactly where the formula of Session 1 breaks.
 

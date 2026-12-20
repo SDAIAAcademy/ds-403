@@ -9,7 +9,7 @@
 Writes labs/data/safety/ (the fixed safety prompt set, the answers of configurations C and D, the
 human audit), labs/data/release/ (criteria v2, the excluded questions, operations, the change),
 labs/data/board/ (the scorecard the board received, the board's challenges) and the reference
-results data/reference/d3_1.json, d3_3.json, d4_3.json, d4_4.json. Fixed seeds: the same bytes on
+results data/reference/d3_1.json, d3_3.json, d4_3.json, d4_4.json. Fixed seeds: the same values on
 every run. Reads the existing logs and never changes them. Everything is synthetic: no model wrote
 these answers and no person is described.
 """

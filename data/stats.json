@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:48:07Z",
-    "version": "2027.3.0",
-    "commit": "c03e01e"
+    "at": "2026-12-20T08:07:02Z",
+    "version": "2027.3.1",
+    "commit": "3f7ed70"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 212,
-    "words": 13738,
+    "words": 13740,
     "notes": 197,
     "notes_ratio": 0.93,
     "activities": 19,
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Comparing systems",
       "slides": 49,
-      "words": 3288,
+      "words": 3290,
       "notes": 46,
       "notes_ratio": 0.94,
       "activities": 5,
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Correcting for grader error",
           "slides": 15,
-          "words": 892,
+          "words": 894,
           "notes": 15,
           "notes_ratio": 1,
           "activities": 1,

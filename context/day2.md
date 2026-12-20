@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -141,7 +141,7 @@ Paired difference D minus C: 2.2 points, 95% CI 0.5 to 3.9, clustered by documen
 - A. Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero
 - B. The intervals should have been clustered first
 - C. Nothing: overlapping intervals mean no difference
-- D. The difference must be checked against the minimum effect before anything else
+- D. Overlap is a valid test only for gaps above the minimum effect
 
 #### [day2#lab-2-1] Paired against unpaired
 
@@ -494,7 +494,7 @@ Most answers are ones people pass, and they dominate agreement.
 | D, Arabic | 74.2% | 72.7% | −1.5 |
 | D, English | 74.3% | 73.4% | −1.0 |
 
-For C, the correction lowers the Arabic rate four times as much as the English one.
+For C, the correction lowers the Arabic rate more than four times as much as the English one.
 
 #### [day2#two-uncertainties] C in Arabic, corrected: is ±8.3 points the whole uncertainty?
 

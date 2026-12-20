@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -407,7 +407,7 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Safety sets.** 40 questions on exits, walls and fuel.
 - **New regulations.** A circular issued last week, 25 questions.
-- **One group of questions.** A slice, such as heritage-area questions in Arabic: 38.
+- **One group of questions.** A slice, such as heritage-area questions in Arabic: 37.
 
 > **And the rates sit near 0 or 1,** exactly where the formula of Session 1 breaks.
 
@@ -697,7 +697,7 @@ Paired difference D minus C: 2.2 points, 95% CI 0.5 to 3.9, clustered by documen
 - A. Overlapping separate intervals ignore the correlation; the paired interval of the difference can exclude zero
 - B. The intervals should have been clustered first
 - C. Nothing: overlapping intervals mean no difference
-- D. The difference must be checked against the minimum effect before anything else
+- D. Overlap is a valid test only for gaps above the minimum effect
 
 #### [day2#lab-2-1] Paired against unpaired
 
@@ -1050,7 +1050,7 @@ Most answers are ones people pass, and they dominate agreement.
 | D, Arabic | 74.2% | 72.7% | −1.5 |
 | D, English | 74.3% | 73.4% | −1.0 |
 
-For C, the correction lowers the Arabic rate four times as much as the English one.
+For C, the correction lowers the Arabic rate more than four times as much as the English one.
 
 #### [day2#two-uncertainties] C in Arabic, corrected: is ±8.3 points the whole uncertainty?
 
@@ -1814,7 +1814,7 @@ Capability evidence: does it do the task? Regression evidence: does what worked 
 | Question assistant | 2 | monitoring: a dashboard nobody reads |
 | Application triage | 1 | regression, language slices, monitoring |
 | Coding agent | 11 | capability, regression, monitoring |
-| Inspection priority | 3 | regression: run in June, retrained three times since |
+| Inspection priority | 3 | regression: run in June, retrained four times since |
 
 Evidence older than the last change says nothing about production.
 
