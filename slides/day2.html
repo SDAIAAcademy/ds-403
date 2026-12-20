@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with yesterday's open question: D scores 74.3% and C 72.1%, each with a clustered interval of about plus or minus 4.6 points. Is D better? Most of the room will say "can't tell". Today shows that the answer is different, because both answered the same questions.</p></aside>
+  <aside class="notes"><p>Open with yesterday's open question: D scores 74.3% and C 72.1%, with clustered intervals of about plus or minus 4.6 and 4.8 points. Is D better? Most of the room will say "can't tell". Today shows that the answer is different, because both answered the same questions.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -249,7 +249,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
   <h2>Size the evaluation for the difference that matters, not for the one you hope to see</h2>
   <div class="cols cols-3">
     <div class="card c-teal frag" data-frag="a"><h4>The effect</h4><p class="small mb0">Three points, from the director: the minimum worth a switch.</p></div>
-    <div class="card c-cyan frag" data-frag="b"><h4>The errors</h4><p class="small mb0">5% risk of a false gain, and 80% <dfn data-term="power">power</dfn>: a true three-point gain is found four times in five.</p></div>
+    <div class="card c-cyan frag" data-frag="b"><h4>The errors</h4><p class="small mb0">5% risk of a false difference, and 80% <dfn data-term="power">power</dfn>: a true three-point gain is found four times in five.</p></div>
     <div class="card c-purple frag" data-frag="c"><h4>The noise</h4><p class="small mb0">The spread of per-question differences, from a <dfn data-term="pilot|pilots">pilot</dfn>: an earlier run on similar questions.</p></div>
   </div>
   <aside class="notes"><p>Press once per input: what must be found, how surely, and through how much noise. Before press 2 ask: "How often are you willing to miss a true three-point gain?" There is no right answer; one time in five is the convention.</p><p>The 2027 regulations need a new task set. Today's C against D comparison is the pilot. The pilot's observed difference (2.2 points) plays no role in the sizing: using it would size for whatever the pilot happened to show.</p></aside>
@@ -328,7 +328,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039</code></pre>
     <div class="card c-amber frag" data-frag="b"><h4>Cost</h4><p class="small mb0"><code>n × (15 + 0.10 K) ≤ 6,000</code> for one configuration</p></div>
   </div>
   <p class="small mt frag" data-frag="c">The smallest variance within the budget is at <code>K* = √((15 / 0.10) × within / between)</code> samples per question.</p>
-  <aside class="notes"><p>Press 1: Day 1's formula. Press 2: a question costs 15 and each sample 0.10. Press 3: the best number of samples. Read it in words: sample more when questions are dear and the model is random.</p><p>The variance parts come from Lab 1.3 (D: between 0.123 and within 0.068 at temperature 0.2; 0.087 and 0.124 at 0.8). This ignores clustering by document. With documents in the picture the between-item part is inflated by the design effect, which favours more questions and more documents over more samples.</p></aside>
+  <aside class="notes"><p>Press 1: Day 1's formula. Press 2: a question costs 15 and each sample 0.10. Press 3: the best number of samples. Read it in words: sample more when questions are dear and the model is random.</p><p>The variance parts come from Lab 1.3 (D: between 0.123 and within 0.068 at temperature 0.2; 0.086 and 0.124 at 0.8). This ignores clustering by document. With documents in the picture the between-item part is inflated by the design effect, which favours more questions and more documents over more samples.</p></aside>
 </section>
 
 <section class="slide" id="budget-result" data-lo="LO3">

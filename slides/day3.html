@@ -164,7 +164,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     </div>
     <div class="callout tip why"><b>Why.</b> 2 of 50 sampled is 4%; scaled to 300 answers that is about 12 missed. A bound computed from the scorer's count would rest on a scorer with a known miss rate.</div>
   </div>
-  <aside class="notes"><p>Answer: B. After the vote and before the reveal, ask someone who chose B to show the arithmetic: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
+  <aside class="notes"><p>Answer: B. After the vote and before the reveal, ask people who chose different options to show their working, without saying which is right. After the reveal, show the arithmetic: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
@@ -226,15 +226,15 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
       <p class="small"><dfn data-term="normalise|normalising|normalised|normalisation">Normalising</dfn> folds spelling variants into one form:</p>
       <table class="t small">
         <tr><th>Folded</th><th>Example</th></tr>
-        <tr><td>hamza on alef</td><td class="ar">الأدنى ← الادنى</td></tr>
+        <tr><td>hamza on alef</td><td class="ar">إصدار ← اصدار</td></tr>
         <tr><td>ta marbuta</td><td class="ar">لائحة ← لائحه</td></tr>
-        <tr><td>alef maqsura</td><td class="ar">في ← فى</td></tr>
+        <tr><td>alef maqsura</td><td class="ar">فى ← في</td></tr>
         <tr><td>diacritics, tatweel, spaces</td><td>removed</td></tr>
       </table>
     </div>
     <div class="stat center frag" data-frag="a"><div class="big">13</div><div class="lbl">more, of 21 Arabic overlaps: 48 in all</div></div>
   </div>
-  <aside class="notes"><p>Ask for a guess. Press 1: 13 more. 27 English and 8 Arabic questions match word for word; normalisation adds 13 Arabic ones. A check that skips this step loses most of the Arabic overlap and would declare the comparison almost clean.</p><p>From Lab 3.2, with U.normalize in labs/permits.py.</p></aside>
+  <aside class="notes"><p>Ask for a guess. Press 1: 13 more. 27 English and 8 Arabic questions match word for word; normalisation adds 13 Arabic ones. A check that skips this step would miss 13 of the 48, all Arabic.</p><p>From Lab 3.2, with U.normalize in labs/permits.py.</p></aside>
 </section>
 
 <section class="slide" id="overlap-effect" data-lo="LO5">
