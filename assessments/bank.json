@@ -337,7 +337,7 @@
       ],
       "explanation": "Holm compares 0.001 with 0.05/15 = 0.0033 (significant), then 0.004 with 0.05/14 = 0.0036 (not significant) and stops.",
       "misconceptions": [
-        "Compares 0.004 with 0.05 over its rank from the top, 0.05/2, not with 0.05/14",
+        "Counts 0.004, the first comparison to miss its threshold (0.05/14 = 0.0036), as significant before stopping",
         "Uses unadjusted 5% thresholds for every comparison",
         "Thinks Bonferroni's threshold of 0.0033 rejects nothing, though 0.001 is below it",
         ""
