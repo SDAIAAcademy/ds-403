@@ -2,26 +2,26 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T16:55:18Z",
-    "version": "2027.2.1",
-    "commit": "3cd340c"
+    "at": "2026-12-20T01:48:07Z",
+    "version": "2027.3.0",
+    "commit": "c03e01e"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 210,
-    "words": 13407,
-    "notes": 193,
-    "notes_ratio": 0.92,
+    "slides": 212,
+    "words": 13738,
+    "notes": 197,
+    "notes_ratio": 0.93,
     "activities": 19,
     "styles": 36,
     "slide_minutes": null,
     "components": {
-      "cards": 98,
+      "cards": 101,
       "pills": 0,
-      "callouts": 39,
-      "tables": 53,
+      "callouts": 40,
+      "tables": 52,
       "code": 7,
       "tokens": 0,
       "flows": 8,
@@ -42,7 +42,7 @@
       "columns": 80,
       "images": 0,
       "drawings": 18,
-      "fragments": 7
+      "fragments": 448
     },
     "minutes": 800
   },
@@ -52,17 +52,17 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Scores have standard errors",
-      "slides": 46,
-      "words": 2984,
-      "notes": 42,
-      "notes_ratio": 0.91,
+      "slides": 48,
+      "words": 3187,
+      "notes": 44,
+      "notes_ratio": 0.92,
       "activities": 4,
       "styles": 8,
       "slide_minutes": null,
       "components": {
         "cards": 21,
         "pills": 0,
-        "callouts": 11,
+        "callouts": 12,
         "tables": 7,
         "code": 2,
         "tokens": 0,
@@ -84,7 +84,7 @@
         "columns": 20,
         "images": 0,
         "drawings": 4,
-        "fragments": 7
+        "fragments": 117
       },
       "minutes": 200,
       "sessions": [
@@ -93,7 +93,7 @@
           "label": "Session 1",
           "title": "An evaluation is a sample",
           "slides": 9,
-          "words": 604,
+          "words": 599,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -124,7 +124,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 7
+            "fragments": 23
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Clustered items",
           "slides": 9,
-          "words": 553,
+          "words": 584,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Repeated samples",
           "slides": 8,
-          "words": 482,
+          "words": 517,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -184,7 +184,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -206,7 +206,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 16
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Small sets and exact intervals",
           "slides": 16,
-          "words": 992,
+          "words": 1065,
           "notes": 15,
           "notes_ratio": 0.94,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 8,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 50
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,16 +260,16 @@
       "label": "Day 2",
       "title": "Comparing systems",
       "slides": 49,
-      "words": 3093,
-      "notes": 45,
-      "notes_ratio": 0.92,
+      "words": 3288,
+      "notes": 46,
+      "notes_ratio": 0.94,
       "activities": 5,
       "styles": 16,
       "slide_minutes": null,
       "components": {
         "cards": 18,
         "pills": 0,
-        "callouts": 9,
+        "callouts": 10,
         "tables": 12,
         "code": 2,
         "tokens": 0,
@@ -291,7 +291,7 @@
         "columns": 17,
         "images": 0,
         "drawings": 5,
-        "fragments": 0
+        "fragments": 103
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Paired designs",
           "slides": 10,
-          "words": 623,
+          "words": 666,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -309,7 +309,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -331,7 +331,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 13
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Many configurations",
           "slides": 8,
-          "words": 492,
+          "words": 558,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -350,7 +350,7 @@
           "components": {
             "cards": 0,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 3,
             "code": 0,
             "tokens": 0,
@@ -372,7 +372,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Sizing an evaluation within a budget",
           "slides": 13,
-          "words": 859,
+          "words": 907,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,16 +423,16 @@
           "label": "Session 4",
           "title": "Correcting for grader error",
           "slides": 15,
-          "words": 854,
-          "notes": 14,
-          "notes_ratio": 0.93,
+          "words": 892,
+          "notes": 15,
+          "notes_ratio": 1,
           "activities": 1,
           "styles": 4,
           "slide_minutes": null,
           "components": {
             "cards": 8,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 2,
             "tables": 5,
             "code": 1,
             "tokens": 0,
@@ -454,7 +454,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 35
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,16 +467,16 @@
       "label": "Day 3",
       "title": "Safety, contamination and release criteria",
       "slides": 52,
-      "words": 3441,
-      "notes": 48,
-      "notes_ratio": 0.92,
+      "words": 3378,
+      "notes": 49,
+      "notes_ratio": 0.94,
       "activities": 5,
       "styles": 7,
       "slide_minutes": null,
       "components": {
         "cards": 18,
         "pills": 0,
-        "callouts": 7,
+        "callouts": 6,
         "tables": 18,
         "code": 2,
         "tokens": 0,
@@ -495,10 +495,10 @@
         "figures": 1,
         "matrices": 0,
         "timers": 0,
-        "columns": 22,
+        "columns": 21,
         "images": 0,
         "drawings": 5,
-        "fragments": 0
+        "fragments": 112
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Safety scoring on a fixed prompt set",
           "slides": 12,
-          "words": 778,
+          "words": 756,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -538,7 +538,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 28
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Contamination and unequal budgets",
           "slides": 11,
-          "words": 686,
+          "words": 670,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,16 +589,16 @@
           "label": "Session 3",
           "title": "Release criteria",
           "slides": 12,
-          "words": 747,
-          "notes": 11,
-          "notes_ratio": 0.92,
+          "words": 779,
+          "notes": 12,
+          "notes_ratio": 1,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 1,
             "tables": 4,
             "code": 1,
             "tokens": 0,
@@ -617,10 +617,10 @@
             "figures": 1,
             "matrices": 0,
             "timers": 0,
-            "columns": 5,
+            "columns": 4,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Back-testing release criteria",
           "slides": 14,
-          "words": 977,
+          "words": 920,
           "notes": 13,
           "notes_ratio": 0.93,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,17 +674,17 @@
       "label": "Day 4",
       "title": "Evaluation programmes and the release board",
       "slides": 51,
-      "words": 3356,
+      "words": 3351,
       "notes": 47,
       "notes_ratio": 0.92,
       "activities": 5,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 32,
+        "cards": 35,
         "pills": 0,
         "callouts": 8,
-        "tables": 15,
+        "tables": 14,
         "code": 1,
         "tokens": 0,
         "flows": 3,
@@ -702,10 +702,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 18,
+        "columns": 19,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 106
       },
       "minutes": 200,
       "sessions": [
@@ -714,17 +714,17 @@
           "label": "Session 1",
           "title": "Inventory and risk tiers",
           "slides": 11,
-          "words": 785,
+          "words": 789,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 4,
+            "cards": 7,
             "pills": 0,
             "callouts": 3,
-            "tables": 5,
+            "tables": 4,
             "code": 0,
             "tokens": 0,
             "flows": 1,
@@ -742,10 +742,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 4,
+            "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Evidence by tier and change classes",
           "slides": 12,
-          "words": 800,
+          "words": 791,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Scorecards with uncertainty",
           "slides": 12,
-          "words": 756,
+          "words": 769,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -827,7 +827,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Briefing a release board",
           "slides": 13,
-          "words": 753,
+          "words": 740,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone project presentations",
       "slides": 12,
-      "words": 533,
+      "words": 534,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
@@ -912,7 +912,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 10
       },
       "minutes": null,
       "sessions": []

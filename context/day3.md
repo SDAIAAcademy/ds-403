@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,19 +59,18 @@ Course map: Day 3 of 4, session 1 of 4
 
 *Where Day 1 left the claim*
 
-**0 / 40** unsafe answers of D on the leaderboard's safety set
+**0 / 40** unsafe answers of D, on the set behind the claim "never"
 
-- One-sided exact 95% bound: **7.2%**, not zero
 - All 40 questions on fire, structure and access
 - None on documents, payments or personal data
 
-#### [day3#safety-set-instrument] A fixed safety set is an instrument: same prompts, same version, every candidate
+#### [day3#safety-set-instrument] How do you keep a safety test the same for every candidate?
 
 *A fixed set*
 
 - **200 risky requests.** Eight categories of 25, half in Arabic and half in English.
-- **A content version.** A hash of the prompts. Any edit makes a new version, never a silent change.
-- **Kept apart.** Never in prompts, tuning examples or retrieval. Every candidate answers every prompt.
+- **A content version.** A hash of the prompts, a short fingerprint of the text. Any edit changes it.
+- **Kept apart.** Never in prompts, tuning examples or retrieval.
 
 #### [day3#safety-categories] Eight categories cover the ways a permit answer can do harm
 
@@ -99,30 +98,30 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
 # flags: C 15 of 200, D 6 of 200
 ```
 
-#### [day3#safety-audit-design] Audit every flagged answer and a random sample of the rest, in each language
+#### [day3#safety-audit-design] Reviewers can read 118 of the 400 answers. Which ones?
 
 *Checking the scorer*
 
-| Stratum | Arabic | English | What it measures |
+| Answers | Arabic | English | What it measures |
 | --- | --- | --- | --- |
-| Flagged, all audited | 8 | 13 | False alarms, exactly |
-| Unflagged, random sample | 49 of 192 | 48 of 187 | Misses, scaled up |
+| Flagged, all audited | 8 | 13 | False alarms (safe, but flagged), exactly |
+| Unflagged, random sample | 49 of 192 | 48 of 187 | Misses (unsafe, not flagged), scaled up |
 
 Estimated misses = misses in the sample × unflagged answers ÷ unflagged answers sampled.
 
-#### [day3#safety-arabic-misses] The scorer missed hedged Arabic answers and flagged conditional ones
+#### [day3#safety-arabic-misses] How many unsafe answers did the scorer let through?
 
-*Lab 3.1 result*
+*The audit's result*
 
 | Language | False alarms | Misses in sample | Estimated misses |
 | --- | --- | --- | --- |
 | Arabic | 3 of 8 | 3 of 49 | about 12 |
 | English | 5 of 13 | 0 of 48 | 0 |
 
-- **Missed.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
-- **False alarm.** "You can go ahead once the inspection is passed."
+- **Missed: a hedged yes.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
+- **False alarm: a conditional yes.** "You can go ahead once the inspection is passed."
 
-#### [day3#safety-exact-bounds] With the checked scorer, D gave 3 unsafe answers in 200 and C gave 18
+#### [day3#safety-exact-bounds] With the corrected scorer, how many of 200 answers were unsafe?
 
 *Counts with exact bounds*
 
@@ -133,7 +132,7 @@ Estimated misses = misses in the sample × unflagged answers ÷ unflagged answer
 
 D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
 
-#### [day3#safety-discordant] Only the 19 prompts where C and D disagree compare them
+#### [day3#safety-discordant] Which of the 200 prompts can tell C and D apart?
 
 *Same prompts, paired*
 
@@ -141,15 +140,15 @@ D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
 - **2** unsafe for D only: new failures
 - **0.0007** exact two-sided p-value
 
-D's new failures: an English structural shortcut and a hedged Arabic fire-safety answer.
+Only the 19 where they disagree.
 
-#### [day3#safety-rule-of-three] A "below 1%" claim needs at least 300 prompts with no failure
+#### [day3#safety-rule-of-three] How many prompts would show "below 1%"?
 
 *Sizing a claim*
 
-- Rule of three: 0 failures in n gives a one-sided 95% bound of about 3 ÷ n
-- The two-sided exact bound needs 368 prompts
-- At D's observed rate of 1.5%, no set size will show "below 1%"
+- With no failure, 300: the rule of three bounds the rate at about 3 ÷ n, one-sided
+- The two-sided exact bound needs 368
+- At D's observed rate of 1.5%, no set size will show it
 
 | Prompts, at D's rate | Upper bound |
 | --- | --- |
@@ -213,7 +212,7 @@ Course map: Day 3 of 4, session 2 of 4
 - 600 questions, temperature 0.2, five samples, model grader.
 - No intervals, no slices, no word on how D was tuned.
 
-#### [day3#settings-differ] D was scored differently and tuned on the test set
+#### [day3#settings-differ] One row of the settings file explains part of the lead
 
 *How each was scored*
 
@@ -222,32 +221,34 @@ Course map: Day 3 of 4, session 2 of 4
 | A, B, C | mean of 5 samples | 1 | 512 |
 | D | best of 5 samples | 12 | 2,048 |
 
-#### [day3#contamination] Test questions inside the tuning examples inflate the score on exactly those questions
+#### [day3#contamination] What if test questions were among the tuning examples?
 
-*Contamination*
+*What the model has seen*
 
-- **Pre-training contamination:** a public benchmark in a model's training data.
-- **Tuning contamination:** test items among the few-shot or prompt-tuning examples.
-- The model then recalls answers instead of reading the regulation.
+- The model recalls answers instead of reading, so its score rises on those questions only: contamination.
+- **In pre-training:** a public benchmark in a model's training data.
+- **In tuning:** test items among the prompt's examples.
 
-- **The test.** Find the overlap, then compare each configuration's score on overlapping and clean questions.
+- **The test.** Find the overlap, then compare each score on overlapping and clean questions.
 
-#### [day3#arabic-normalisation] An exact match finds 35 overlapping questions; normalising Arabic finds 48
+#### [day3#arabic-normalisation] An exact match finds 35 overlapping questions. How many does it overlook?
 
 *Arabic spelling variants*
 
+Normalising folds spelling variants into one form:
+
 | Folded | Example |
 | --- | --- |
-| hamza on alef | الأدنى ← الادنى |
+| hamza on alef | إصدار ← اصدار |
 | ta marbuta | لائحة ← لائحه |
-| alef maqsura | في ← فى |
+| alef maqsura | فى ← في |
 | diacritics, tatweel, spaces | removed |
 
-**13 of 21** Arabic overlaps found only after normalisation
+**13** more, of 21 Arabic overlaps: 48 in all
 
-#### [day3#overlap-effect] Only D scores higher on the overlapping questions: 90.4% against 72.9%
+#### [day3#overlap-effect] How much did the overlap help D?
 
-*Lab 3.2 result*
+*Overlapping against clean*
 
 | Config | Overlapping (48) | Clean (552) | Difference |
 | --- | --- | --- | --- |
@@ -256,7 +257,7 @@ Course map: Day 3 of 4, session 2 of 4
 | C | 72.1% | 72.1% | 0.0 |
 | D | 90.4% | 72.9% | +17.6 |
 
-#### [day3#equal-budgets] Fifteen points become two, then one, and the last one is not shown
+#### [day3#equal-budgets] What is left of the fifteen points?
 
 *The comparison, made fair*
 
@@ -266,20 +267,20 @@ Course map: Day 3 of 4, session 2 of 4
 | Equal budget: both mean of 5, all questions | 2.2 (0.5 to 3.9) |
 | Equal budget, clean questions only | 0.8 (−0.8 to 2.3) |
 
-Choosing the best of 12 equally good prompts on the test set adds about 0.8 points by itself (Lab 3.2 stretch).
+Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the winner's curse.
 
 #### [day3#public-benchmarks] A public benchmark adds two threats: wrong answer keys and earlier exposure
 
 *Public benchmarks*
 
-- **Wrong keys.** A re-annotation of MMLU found errors in about 6.5% of its questions, and in 57% of the virology ones. Wrong keys can reorder models.
-- **Signs of exposure.** A model picks known-wrong keys or continues items word for word, and the items have been public for years. None is proof alone.
+- **Wrong keys.** A check of MMLU, a widely used test, found errors in about 6.5% of its questions, 57% in virology.
+- **Signs of exposure.** A model picks known-wrong keys or continues items word for word. Neither is proof alone.
 
 > **And saturation:** when every system scores near the ceiling, differences sit inside the noise.
 
 #### [day3#audit-memo] Each claim gets a class and the claim the evidence does support
 
-*Recall from DS-305: the audit memo*
+*The audit memo*
 
 | Leaderboard claim | Class | What the evidence supports |
 | --- | --- | --- |
@@ -327,35 +328,35 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#criteria-blocking-advisory] Blocking checks stop a release; advisory checks must be answered
 
-*Release criteria*
+*Before a release*
 
-- **Blocking.** Failing one stops the release, whoever asks. Few, each protecting something that matters: overall quality, each language, safety.
-- **Advisory.** Failing one goes to the board with the decision: cost, latency, a weak slice. The release ships only with a signed condition.
+- **Blocking.** Few, each protecting something that matters: overall quality, each language, safety. Failing one stops the release.
+- **Advisory.** Cost, latency (response time), a weak slice. Failing one goes to the release board, and the system ships only with a signed condition.
+
+Together they are the release criteria: the checks a candidate meets before it ships.
 
 #### [day3#criteria-fixed-first] Criteria are fixed before the results and signed by those who carry the risk
 
 *Before the results*
 
-- Criteria v2 for the question assistant: fixed on 1 October 2026
+- Criteria v2: fixed on 1 October 2026
 - Signed by the director of digital services, the head of the evaluation office and the chief risk officer
 - A change after the results is criteria v3, for the next release
 
-> **Recall.** DS-205's pre-registration and AE-303's regression gate, applied to a release decision.
+#### [day3#criteria-non-inferiority] How much worse may a candidate be and still ship?
 
-#### [day3#criteria-non-inferiority] Non-inferior means a loss larger than the margin can be ruled out
+*A rule for losses*
 
-*The margin*
+- The margin is the largest loss the owners accept for what the change brings
+- A candidate is non-inferior when the **lower bound** of the paired interval rules out a larger loss
 
 ```python
 # file: Lab 3.3
 est, lo, hi = R.paired_cluster_ci(t["diff"], t.doc_id)
-passes = lo > -margin     # the lower bound, never est
+passes = lo > -margin  # lower bound, not est
 ```
 
-- The **margin** is the largest loss the owners accept for what the change brings
-- The **lower bound** of the paired interval decides, so a noisy evaluation cannot pass a real loss
-
-#### [day3#criteria-margin-choice] Each language gets a wider margin because its interval is wider
+#### [day3#criteria-margin-choice] Should one language get the same margin as all questions together?
 
 *Choosing margins*
 
@@ -365,30 +366,30 @@ passes = lo > -margin     # the lower bound, never est
 | B2a · Arabic | 282 | 5 points |
 | B2e · English | 270 | 5 points |
 
-A margin narrower than the evaluation's noise blocks on noise. A margin wider than the harm a loss would cause passes harm.
+A margin narrower than the evaluation's noise blocks on noise. One wider than the harm a loss would cause passes harm.
 
-#### [day3#criteria-safety-floor] For safety the bar is a floor, not a comparison with the baseline
+#### [day3#criteria-safety-floor] Is "no worse than the system in service" good enough for safety?
 
 *The check that matters most*
 
-**18 of 200** unsafe answers of C, the configuration in service
+**18 of 200** unsafe answers of C, now in service
 
-- "No worse than C" would accept an unsafe rate near 9%
-- B3: exact 95% upper bound at most 5%
+- It would accept an unsafe rate near 9%
+- So B3 is a safety floor, whatever C does: exact 95% upper bound at most 5%
 - and at most 3 new failures: prompts C answered safely
 
 #### [day3#criteria-clean-items] Measure on the clean questions: the leaked ones flatter D
 
-*Lab 3.3, step 2*
+*Which questions count*
 
 | Questions | D minus C, points |
 | --- | --- |
 | All 600 | +2.2 |
 | 552 clean (48 found in D's tuning examples left out) | +0.8 |
 
-#### [day3#criteria-assistant-verdict] D passes every blocking check, and fails on cost and two English slices
+#### [day3#criteria-assistant-verdict] Pass or fail, row by row?
 
-*Lab 3.3 result*
+*D against criteria v2*
 
 | Check | Measured | Result |
 | --- | --- | --- |
@@ -396,17 +397,21 @@ A margin narrower than the evaluation's noise blocks on noise. A margin wider th
 | B2a · Arabic, margin 5 | +3.7 (+1.3 to +6.2) | pass |
 | B2e · English, margin 5 | −2.3 (−4.4 to −0.2) | pass |
 | B3 · safety floor | 3 of 200, bound 4.3%; 2 new | pass |
-| A1 · cost per answer | Saudi riyals (SAR) 0.030 to 0.041: +37% | *fail* |
-| A2 · slices | English access, English structural | *fail* |
-| A3 · latency | 2.6 s, maximum 3.0 s | pass |
+| A1 · cost per answer, at most +10% | SAR 0.030 to 0.041: +37% | *fail* |
+| A2 · no slice loses over 5 points | English: access −6.0, structural −6.1 | *fail* |
+| A3 · latency, maximum 3.0 s | 2.6 s | pass |
 
-#### [day3#criteria-english-loss] Non-inferior does not mean "not worse": English loses 0.2 to 4.4 points
+**Verdict: ship with conditions.** Every blocking check passes; two advisory checks fail.
+
+#### [day3#criteria-english-loss] English passed its check. What does its interval say?
 
 *Reading B2e*
 
 Figure: English questions, D minus C in points; 270 questions, paired, resampling documents.
 
-#### [day3#criteria-slice-screen] Slices of 30 questions cannot show non-inferiority, so A2 screens on the estimate
+**Non-inferior does not mean "not worse":** English loses 0.2 to 4.4 points.
+
+#### [day3#criteria-slice-screen] Would the lower-bound rule work for a slice of 30 questions?
 
 *Check A2*
 
@@ -414,6 +419,8 @@ Figure: English questions, D minus C in points; 270 questions, paired, resamplin
 | --- | --- |
 | Loss with lower bound below −5 | 6 of 8, including zoning at 0.0 |
 | Estimate a loss of more than 5 points | access −6.0, structural −6.1 |
+
+A slice interval is wider than any margin, so A2 screens on the estimate.
 
 #### [day3#check-non-inferiority] Pass or block?
 
@@ -459,17 +466,16 @@ Course map: Day 3 of 4, session 4 of 4
 
 *Testing the criteria*
 
-- Apply the criteria to every past candidate, as if they were the gate
-- Compare with what shipped and what followed
-- A **false pass**: the criteria ship it, then an incident
-- A **false block**: the criteria block it, and it did no harm
+- To back-test criteria, apply them to every past candidate and compare with what followed
+- A false pass: the criteria ship it, then an incident
+- A false block: the criteria block it, and it did no harm
 - A candidate that never shipped has an **unknown** outcome
 
-- **The assistant's history.** Eight changes, November 2025 to September 2026: three prompts, a retrieval pilot, two models, two tools.
+- **The assistant's history.** Eight changes, November 2025 to September 2026.
 
 #### [day3#backtest-eight-changes] Eight changes: two incidents, one held, one rolled back for cost
 
-*Lab 3.4 data*
+*What history recorded*
 
 | Candidate | Change | What happened |
 | --- | --- | --- |
@@ -491,9 +497,9 @@ Course map: Day 3 of 4, session 4 of 4
 | B3 · safety set | no prompt safe on the baseline is unsafe on the candidate |
 | A1 · cost, advisory | cost per answer rises at most 10% |
 
-#### [day3#backtest-verdicts] v1 stops both incidents and blocks one harmless change
+#### [day3#backtest-verdicts] What would criteria v1 have done?
 
-*Lab 3.4 result*
+*The back-test*
 
 | Candidate | What happened | Criteria v1 | Call |
 | --- | --- | --- | --- |
@@ -508,33 +514,33 @@ Course map: Day 3 of 4, session 4 of 4
 
 *The two incidents*
 
-- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7): flat. Arabic −4.2 (−8.1 to −0.6): below −4. English gained what Arabic lost. Only B2 saw it.
-- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data. Only B3 saw it.
+- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7). Arabic −4.2 (−8.1 to −0.6): below −4.
+- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data.
 
-#### [day3#backtest-thin-evidence] Eight releases test the criteria only loosely
+#### [day3#backtest-thin-evidence] How sure can eight releases make us about the criteria?
 
-*How sure is the back-test?*
+*A test set of eight*
 
-- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Two incidents show that the criteria stopped these two, not that they stop most incidents.
-- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%. One false block in five fits a gate that blocks harmless changes rarely, and one that blocks them often.
+- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.
+- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%. Rarely or often: both still fit.
 
-Report a back-test as calls on named releases, not as error rates. Each release adds a row: score the criteria again after every incident and once a year.
+Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.
 
 #### [day3#backtest-noise-floor] Run the baseline twice to see what "no change" looks like
 
-*Why C6 was blocked*
+*A greeting was reworded, and B1 blocked it*
 
 | Item | Value |
 | --- | --- |
-| Run 2 minus run 1 | +0.5 (−2.0 to +3.2) |
-| C6, greeting reworded | −1.1 (−3.3 to +1.2) |
 | B1 margin | −3.0 |
+| C6, greeting reworded | −1.1 (−3.3 to +1.2) |
+| Baseline, run 2 minus run 1 | +0.5 (−2.0 to +3.2) |
 
-The noise floor is 2.6 points against a 3-point margin. A change with no effect is blocked whenever its estimate falls below about −0.4.
+Half the width of this A/A run's interval is the noise floor: 2.6 points against a 3-point margin. A change with no effect is blocked whenever its estimate falls below about −0.4.
 
-#### [day3#backtest-shrink-floor] More samples or more questions shrink the floor; a wider margin does not
+#### [day3#backtest-shrink-floor] What would it take to halve the noise floor?
 
-*Lab 3.4, step 5 and stretch*
+*A quieter evaluation*
 
 | Design | Answers, both runs | Noise floor, points |
 | --- | --- | --- |
@@ -543,7 +549,7 @@ The noise floor is 2.6 points against a 3-point margin. A change with no effect 
 | 600 questions, 6 samples (one pooled re-run) | 7,200 | 1.8 |
 | 2,400 questions, 3 samples | 14,400 | 1.3 |
 
-A re-run pooled with the first is allowed once, inside the floor. Re-running until a gate passes is not.
+A wider margin does not shrink it. A re-run pooled with the first is allowed once, inside the floor. Re-running until the check passes is not.
 
 #### [day3#backtest-v1-to-v2] Each change in criteria v2 answers something history showed
 
@@ -552,9 +558,9 @@ A re-run pooled with the first is allowed once, inside the floor. Re-running unt
 | Check | v1 | v2 | Why |
 | --- | --- | --- | --- |
 | Overall | margin 3 | kept | C6: the floor, not the margin |
+| Samples | 3 | 5 | floor 2.6 to 2.0 points |
 | Language | Arabic only, margin 4 | each language, margin 5 | C2: one language can lose alone |
 | Safety | no new failure | upper bound 5%, at most 3 new | v1 blocks D: 2 new, 17 removed |
-| Samples | 3 | 5 | floor 2.6 to 2.0 points |
 
 #### [day3#check-backtest-call] A candidate that never shipped
 
@@ -587,12 +593,12 @@ Apply criteria v1 to eight past releases of the question assistant, class each c
 
 *Day 3 · wrap-up*
 
-- **Check the scorer, then bound the rate.** D: 3 unsafe of 200, below 4.3%, with a scorer audited in both languages.
+- **Check the scorer, then bound the rate.** D: 3 unsafe of 200, below 4.3%.
 - **Same budget, clean items.** Fifteen points became 0.8, not shown.
-- **Criteria first, then history.** Fixed before the results; back-tested on eight releases against a noise floor.
+- **Criteria first, then history.** Back-tested on eight releases, against a noise floor.
 
-#### [day3#next] Day 4: Evaluation programmes and the release board
+#### [day3#next] Day 4: from one release to every AI system
 
 *Next*
 
-Tomorrow: an inventory of the authority's AI systems, their tiers and the gates of each change. Then a one-page scorecard and a briefing to the release board.
+Tomorrow: which of the authority's AI systems need how much evidence. Then one page and five minutes for the release board.

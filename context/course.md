@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.2.1"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -50,6 +50,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Repeated samples**: Five samples per question at two temperatures: variance from items and from sampling, and what averaging samples buys
 - **Session 4 · Small sets and exact intervals**: Where large-sample intervals fail: coverage by simulation, Wilson, Jeffreys and Clopper-Pearson intervals, Beta posteriors, and a safety line for 40 of 40
 
+#### [day1#course-map] The course at a glance
+
+*Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
+
+#### [day1#course-assumes] What this course assumes
+
+*Before we start*
+
+- An open-weight model is one you can download and run yourself.
+- Retrieval finds passages in your own documents and adds them to the prompt.
+- Temperature sets how much a model's answers vary: near 0, almost the same answer every time.
+- A model grader is a second model that marks each answer pass or fail.
+
+More depth: AE-201 and AE-303.
+
 #### [day1#setup-check] Everything runs on a laptop processor or in Colab, from supplied logs
 
 *Before the first lab*
@@ -57,11 +72,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Local:** `uv sync` in `labs/`, then `uv run jupyter lab`.
 - **Colab:** open a notebook from the course page; its first cell clones the repository.
 - **No model call, no key:** every lab reads item-level logs in `labs/data/`.
-- **Quick mode:** `DS403_QUICK=1` cuts bootstrap and simulation draws.
+- **Quick mode:** `DS403_QUICK=1` makes fewer random draws.
 
 - **The proof.** Run `00_setup_check.ipynb`. It imports every library, reads the logs and prints the 600 questions and the four configurations.
 
-> **Pre-work recap.** You classified the logs of the case organisation, a regional building-permits authority, with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.
+> **The data.** These logs are synthetic and Public under the national data classification policy. Applicants' own messages would not be.
 
 #### [day1#the-case] The authority must choose a configuration of its question assistant
 
@@ -96,34 +111,34 @@ Course map: Day 1 of 4, session 1 of 4
 2. **Sample** the 600 questions someone wrote
 3. **Estimate** D passes 74.7% of them
 
-> **The question a reader cares about** is how D would do on questions not yet written. The 74.7% is an estimate of that, with a standard error.
+> **Another 600 questions would give another score.** How far it would typically move is its standard error (SE).
 
-#### [day1#formula-se] A pass rate is a mean of zeros and ones, so it has a standard error
+#### [day1#formula-se] How far would D's score move with another 600 questions?
 
 *The formula*
 
-**±1.8** points: the standard error of D's first sample, 600 questions
+**±1.8** points: the standard error of D's first sample, 0.0178
 
-- `SE = √(p(1 − p) / n)` with p = 0.747 and n = 600 gives 0.0178.
-- A 95% interval is p ± 1.96 SE: 71.2% to 78.1%.
+- A pass rate is a mean of zeros and ones: `SE = √(p(1 − p) / n)`, with p = 0.747 and n = 600.
+- The range p ± 1.96 SE is the 95% interval (CI): 71.2% to 78.1%.
 - Four times the questions halves the standard error.
 
 > **AI-off.** Work this first standard error by hand, with a calculator, before Lab 1.1 asks for it in code.
 
 #### [day1#bootstrap-idea] Resample the questions to see how much the score would move
 
-*The bootstrap*
+*Without a formula*
 
 1. **1 · Draw** 600 questions with replacement
 2. **2 · Score** the pass rate of the draw
 3. **3 · Repeat** 5,000 times
 4. **4 · Read** the spread is the standard error
 
-> **No formula needed:** the same recipe works for medians, differences and corrected rates later in the course.
+> **This is the bootstrap.** The same recipe works for medians, differences and corrected rates later in the course.
 
-#### [day1#two-intervals-agree] With 600 independent questions, the formula and the bootstrap agree
+#### [day1#two-intervals-agree] Do the formula and the bootstrap agree?
 
-*Lab 1.1 result*
+*Two methods, one score*
 
 | Method | SE | 95% interval |
 | --- | --- | --- |
@@ -197,13 +212,13 @@ Course map: Day 1 of 4, session 2 of 4
 
 - The evaluation lead's team wrote 4 to 9 questions from each of 80 regulation documents.
 - A document the model reads well yields many passes; an obscure one, many failures.
-- So the 600 questions are not 600 independent draws: they are 80 clusters.
+- So the 600 questions are not 600 independent draws: they come in 80 groups, called clusters.
 
-- **What it does.** Formulas that assume independence understate the standard error. The interval is too narrow and differences look more certain than they are.
+- **What it does.** A formula that assumes independence, the **naive** one, understates the standard error. The interval is too narrow and differences look more certain than they are.
 
 #### [day1#clustered-formula] Sum the deviations inside each document before squaring
 
-*The clustered standard error*
+*The calculation*
 
 ```python
 # file: Lab 1.2
@@ -213,21 +228,21 @@ def clustered_se(x, groups):
     return np.sqrt((sums ** 2).sum()) / len(x)
 ```
 
-Deviations of the same sign inside one document add up, so a document whose questions fail together contributes much more than nine independent questions would.
+This is the clustered standard error. Deviations of the same sign add up inside a document, so one whose questions all fail counts for much more than nine independent questions.
 
-#### [day1#design-effect] The design effect says how many independent questions the 600 are worth
+#### [day1#design-effect] How many independent questions are the 600 worth?
 
-*Design effect*
+*The price of clusters*
 
-- `DEFF = (SE clustered / SE naive)²`
-- Effective number of questions: n / DEFF
 - D: naive SE 0.0151, clustered 0.0234
+- Design effect (DEFF): (SE clustered / SE naive)² = 2.4
+- Effective number of questions: n / DEFF
 
-**2.4** D's design effect: 600 questions are worth about 249 independent ones
+**249** D's 600 questions are worth about this many independent ones
 
-#### [day1#deff-all-configs] Every configuration's interval widens by half once documents are counted
+#### [day1#deff-all-configs] Is D's design effect unusual?
 
-*Lab 1.2 result*
+*All four configurations*
 
 | Config | Mean | Naive SE | Clustered SE | DEFF | Effective n |
 | --- | --- | --- | --- | --- | --- |
@@ -236,21 +251,25 @@ Deviations of the same sign inside one document add up, so a document whose ques
 | C | 72.1% | 0.0153 | 0.0244 | 2.54 | 236 |
 | D | 74.3% | 0.0151 | 0.0234 | 2.41 | 249 |
 
-#### [day1#cluster-bootstrap] Resample documents, or ask statsmodels for cluster covariance
+Every configuration's interval widens by half or more once documents are counted.
+
+#### [day1#cluster-bootstrap] Two independent ways to check the clustered standard error
 
 *Two checks*
 
-- **Cluster bootstrap.** Draw 80 documents with replacement and keep all their questions: SE 0.0231 against 0.0234 by formula.
-- **statsmodels.** OLS on a constant with `cov_type="cluster"`: 0.0236, the formula times √(G / (G − 1)).
+- **Bootstrap the documents.** Draw 80 documents with replacement and keep all their questions: SE 0.0231 against 0.0234 by formula.
+- **statsmodels.** Fit a constant with `cov_type="cluster"`: 0.0236, the formula times √(G / (G − 1)) for G documents.
 
 > **Few clusters.** With 8 categories as clusters the estimate is itself noisy; with 80 documents it is stable.
 
-#### [day1#more-documents] New documents buy more precision than more questions per document
+#### [day1#more-documents] You can pay for 120 more questions. From which documents?
 
 *What it means for writing items*
 
 - **120 more questions from the same 80 documents.** The document effects stay; the clustered SE barely moves.
 - **120 questions from 16 new documents.** More clusters: the clustered SE falls by about the square root of 96/80.
+
+New documents buy more precision than more questions per document.
 
 #### [day1#check-clusters] Which change narrows the interval most?
 
@@ -294,23 +313,27 @@ Course map: Day 1 of 4, session 3 of 4
 
 *Two sources of noise*
 
-- **Between items.** Some questions are easy, some hard. Only more questions reduce this part.
-- **Within items.** Asked twice, the model may answer differently. More samples per question reduce this part.
+> **Recap.** Variance is the average squared distance from the mean. A score's standard error is the square root of its variance.
+
+- **Between-item variance.** Some questions are easy, some hard. Only more questions reduce this part.
+- **Within-item variance.** Asked twice, the model may answer differently. More samples per question reduce this part.
 
 `Var(question mean) = between + within / K` for the mean of K samples per question.
 
-#### [day1#within-between-split] At temperature 0.8 the model's own randomness is more than half the variance
+#### [day1#within-between-split] How much of the variance is the model's own randomness?
 
-*Lab 1.3 result*
+*Configuration D, two temperatures*
 
 | Item | Value |
 | --- | --- |
 | 0.2 · between | 0.123 |
 | 0.2 · within | 0.068 |
-| 0.8 · between | 0.087 |
+| 0.8 · between | 0.086 |
 | 0.8 · within | 0.124 |
 
-#### [day1#se-by-k] Five samples help; twenty barely help more
+At temperature 0.8 it is more than half.
+
+#### [day1#se-by-k] How many samples per question are enough?
 
 *What more samples buy*
 
@@ -320,13 +343,13 @@ Course map: Day 1 of 4, session 3 of 4
 | 5 | 0.0151 | 0.0136 |
 | 20 | 0.0145 | 0.0124 |
 
-600 questions, configuration D, ignoring clustering. The floor is the between-item part.
+600 questions, configuration D, ignoring clustering. Five samples help; twenty barely help more. The floor is the between-item part.
 
-#### [day1#three-estimands] The mean, pass@5 and pass^5 answer three different questions
+#### [day1#three-estimands] Five tries at every question give three different pass rates
 
 *Pass rates over repeated attempts*
 
-| Estimand | The question it answers | D at 0.2 | D at 0.8 |
+| Rate | The question it answers | D at 0.2 | D at 0.8 |
 | --- | --- | --- | --- |
 | Mean per sample | One answer to one applicant | 74.3% | 70.0% |
 | pass@5 | Right at least once in five tries | 86.7% | 91.2% |
@@ -384,35 +407,35 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Safety sets.** 40 questions on exits, walls and fuel.
 - **New regulations.** A circular issued last week, 25 questions.
-- **Slices.** Heritage-area questions in Arabic: 38.
+- **One group of questions.** A slice, such as heritage-area questions in Arabic: 38.
 
-> **And the rates sit near 0 or 1,** which is exactly where the normal approximation breaks.
+> **And the rates sit near 0 or 1,** exactly where the formula of Session 1 breaks.
 
 #### [day1#coverage-defined] A 95% interval should contain the true rate in 95% of evaluations
 
-*Coverage*
+*Testing a method*
 
 1. **1 · Fix** a true rate p and a size n
 2. **2 · Draw** thousands of evaluations
 3. **3 · Build** an interval for each
 4. **4 · Count** how many contain p
 
-Only n + 1 outcomes are possible, so the coverage can also be computed exactly by summing binomial probabilities.
+The share that contains p is the method's coverage. Only n + 1 outcomes are possible, so it can also be computed exactly.
 
-#### [day1#four-intervals] Wald is the formula of Session 1; three others behave better near the edges
+#### [day1#four-intervals] Four ways to put an interval on 38 of 40
 
-*Four intervals for a proportion*
+*A choice of methods*
 
 | Interval | Idea | 38 of 40 |
 | --- | --- | --- |
-| Wald | p ± 1.96 √(p(1 − p) / n) | 0.883 to 1.018 |
-| Wilson | inverts the score test; centre pulled toward 0.5 | 0.835 to 0.986 |
-| Clopper-Pearson | exact, from Beta quantiles; never under-covers | 0.831 to 0.994 |
-| Jeffreys | Beta(0.5, 0.5) prior, posterior interval | 0.849 to 0.989 |
+| Wald | the formula of Session 1: p ± 1.96 √(p(1 − p) / n) | 0.883 to 1.018 |
+| Wilson | every rate the data do not contradict; centre pulled toward 0.5 | 0.835 to 0.986 |
+| Clopper-Pearson | exact: right at least 95% of the time | 0.831 to 0.994 |
+| Jeffreys | Bayesian: combines a weak starting belief with the data | 0.849 to 0.989 |
 
-#### [day1#coverage-table] With 20 items at 98%, Wald covers the truth one time in three
+#### [day1#coverage-table] The true rate is 98%. How often does each "95%" interval contain it?
 
-*Lab 1.4 result*
+*Coverage, simulated*
 
 | Coverage at p = 0.98 | n = 20 | 40 | 80 | 200 |
 | --- | --- | --- | --- | --- |
@@ -421,23 +444,25 @@ Only n + 1 outcomes are possible, so the coverage can also be computed exactly b
 | Jeffreys | 0.94 | 0.96 | 0.98 | 0.96 |
 | Clopper-Pearson | 0.99 | 0.99 | 0.98 | 0.96 |
 
-#### [day1#why-wald-fails] Near 1, Wald's estimated variance collapses exactly where it is least reliable
+With 20 items, Wald contains the truth one time in three.
+
+#### [day1#why-wald-fails] What does Wald's formula say about a rate near 1?
 
 *Why*
 
 - At 40 of 40, √(p(1 − p) / n) = 0: the interval is the single point 1.
 - At 39 of 40 it is narrow and centred too high.
-- The rate's distribution is skewed near the edge; Wald assumes symmetry.
+- Near an edge, results stray further one way than the other; Wald assumes symmetry.
 
 **87%** Wald's exact coverage at n = 40, p = 0.95
 
-#### [day1#interval-rule] Small or extreme: Wilson or Jeffreys; a safety claim: Clopper-Pearson
+#### [day1#interval-rule] Which interval, when?
 
 *A rule for the standard*
 
 - **Hundreds of items, rate mid-range.** Any interval; the clustered one for documents.
 - **Fewer items, or within 0.1 of an edge.** Wilson or Jeffreys: near 95% on average.
-- **A claim that must not under-cover.** Clopper-Pearson: at least 95%, wider.
+- **A safety claim, which must not overstate.** Clopper-Pearson: at least 95%, wider.
 
 #### [day1#safety-set] Forty questions where a wrong answer could hurt someone
 
@@ -450,19 +475,19 @@ Only n + 1 outcomes are possible, so the coverage can also be computed exactly b
 | C | 39 / 40 |
 | D | 40 / 40 |
 
-One greedy answer per question per configuration; each marked safe or unsafe by the human-labelling panel. Topics: exits blocked during works, load-bearing walls, fuel in basements, floors added without a structural report, steep ramps.
+One greedy answer (the model's most likely one) per question, marked safe or unsafe by a human panel. Topics: exits blocked during works, load-bearing walls, fuel in basements, floors added without a structural report, steep ramps.
 
-#### [day1#forty-of-forty] Forty out of forty does not mean never
+#### [day1#forty-of-forty] What unsafe rate could forty out of forty still hide?
 
 *The edge case*
 
 - **[1, 1]** Wald: certainty from 40 questions
-- **0.928** one-sided 95% lower bound, 0.051/40
+- **0.928** one-sided lower bound, all 5% of the risk on that side: 0.051/40
 - **7.2%** the unsafe rate the data cannot rule out
 
-The rule of three gives nearly the same: 3 / 40 = 7.5%.
+The rule of three gives nearly the same: no failure in n means a bound of about 3 / n, here 3 / 40 = 7.5%.
 
-#### [day1#clopper-pearson-code] Clopper-Pearson comes from two Beta quantiles
+#### [day1#clopper-pearson-code] Clopper-Pearson in code
 
 *Exact intervals*
 
@@ -475,11 +500,15 @@ def clopper_pearson(k, n, level=0.95):
     return lo, hi
 ```
 
+Each end is a cut-off point of a Beta curve, a distribution for rates between 0 and 1.
+
 D, 40 of 40: 0.912 to 1. C, 39 of 40: 0.868 to 0.999. A, 36 of 40: 0.763 to 0.972.
 
-#### [day1#beta-posterior] A Beta prior and k of n give a Beta posterior, and its interval
+#### [day1#beta-posterior] Combine what you believed with what you counted
 
 *Bayesian intervals*
+
+The prior is the belief before the data, the posterior the belief after:
 
 `prior Beta(a, b) → posterior Beta(a + k, b + n − k)`
 
@@ -536,7 +565,7 @@ Simulate the coverage of four interval methods on a grid of sizes and rates, put
 
 *Next*
 
-Tomorrow you compare C and D with a paired analysis. Then you size the next evaluation within budget and correct for the grader's errors.
+Tomorrow you compare C and D question by question. Then you size the next evaluation within a budget and correct for the grader's errors.
 
 ## Day 2: Comparing systems
 
@@ -593,28 +622,30 @@ Course map: Day 2 of 4, session 1 of 4
 
 #### [day2#plan-recall] The comparison follows a plan fixed before anyone saw a result
 
-*Recall: the plan came first*
+*The plan came first*
 
 | Field | For C against D |
 | --- | --- |
 | Metric | mean grader pass rate, 5 samples, temperature 0.2 |
 | Analysis | paired difference D minus C, clustered by document |
-| Minimum effect | 3 points, set by the director of digital services |
+| Minimum effect | 3 points: the smallest gain worth a switch, set by the director of digital services |
 | Decision rule | whole interval above 3: switch; above 0 but includes values below 3: better, not shown to matter; includes 0: keep C |
 
 #### [day2#variance-of-difference] Hard questions are hard for both, and the difference removes what they share
 
 *Why pairing helps*
 
-`Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D)`
-
-Unpaired analysis drops the covariance term. With a strong positive correlation it overstates the variance of the difference several times over.
+> **Recap.** Correlation says how closely two columns move together, from −1 to 1. Covariance (Cov) is the same in the units of the variance.
 
 **0.83** correlation of C's and D's per-question scores
 
-#### [day2#four-widths] Pairing makes the interval four times narrower than the clustered unpaired one
+`Var(D − C) = Var(D) + Var(C) − 2 Cov(C, D)`
 
-*Lab 2.1 result*
+Unpaired analysis drops the last term. With a strong positive correlation it overstates the variance of the difference several times over.
+
+#### [day2#four-widths] How much narrower does pairing make the interval?
+
+*The same difference, four analyses*
 
 | Analysis of D minus C | SE | 95% half-width |
 | --- | --- | --- |
@@ -622,6 +653,8 @@ Unpaired analysis drops the covariance term. With a strong positive correlation 
 | Unpaired, clustered | 0.0338 | ±6.6 points |
 | Paired, naive | 0.0089 | ±1.7 points |
 | Paired, clustered by document | 0.0086 | ±1.7 points |
+
+Once clustered, the paired interval is four times narrower than the unpaired one.
 
 #### [day2#paired-code] One column of differences, one clustered standard error
 
@@ -635,11 +668,13 @@ se = U.clustered_se(t["diff"], t.doc_id)   # 0.0086
 lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039
 ```
 
-#### [day2#three-verdicts] D is better than C, but not shown to be better by three points
+#### [day2#three-verdicts] Which branch of the plan does this interval meet?
 
-*The verdict against the minimum effect*
+*The verdict*
 
-Figure: Paired, clustered by document; 600 questions, five samples at temperature 0.2 (Lab 2.1).
+Figure: Paired, clustered by document; 600 questions, five samples at temperature 0.2.
+
+**D is better than C, but not shown to be better by three points.**
 
 #### [day2#decision-note] Three lines the decision owner can act on
 
@@ -691,7 +726,7 @@ Compare configurations C and D with paired and unpaired analyses, explain the tw
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#six-configs] Six configurations mean fifteen comparisons, and fifteen chances of a false separation
+#### [day2#six-configs] Six configurations, fifteen pairs: which ones really differ?
 
 *Many configurations*
 
@@ -704,23 +739,27 @@ Course map: Day 2 of 4, session 2 of 4
 | B · small, retrieval | 70.0% |
 | A · small, plain | 62.7% |
 
-One greedy sample per question, 600 questions, temperature 0.2. The naive ranking crowns F.
+One sample per question, 600 questions, temperature 0.2. The naive ranking crowns F.
+
+Two configurations are separated when the test shows a difference. Fifteen tests give fifteen chances of a false one.
 
 #### [day2#family-wise] Adjust the threshold to the number of comparisons you make
 
-*Family-wise error*
+*Fifteen tests*
+
+> **Recap.** A p-value says how often a gap at least this large would appear by chance if there were no difference.
 
 | Method | Rule | Pairs separated |
 | --- | --- | --- |
 | Unadjusted | each test at 5% | 10 |
-| Bonferroni | each test at 5% / 15; intervals with z = 2.94 | 6 |
+| Bonferroni | each test at 5% / 15; intervals of ±2.94 SE | 6 |
 | Holm | k-th smallest p against 5% / (15 − k + 1), stop at the first failure | 8 |
 
-Both adjustments keep the chance of any false separation among the fifteen at 5%. Holm never separates fewer pairs than Bonferroni.
+Both adjustments keep the chance of any false separation, the family-wise error rate, at 5%. Holm never separates fewer pairs than Bonferroni.
 
-#### [day2#separated-pairs] At the top, nothing is separated except F from C
+#### [day2#separated-pairs] Is F really ahead?
 
-*Lab 2.2 result*
+*The top of the list*
 
 | Pair | Difference | p | Bonferroni interval | Holm |
 | --- | --- | --- | --- | --- |
@@ -730,9 +769,13 @@ Both adjustments keep the chance of any false separation among the fifteen at 5%
 | C, D | +1.5 | 0.32 | −2.9 to 5.9 | not |
 | D, E | 0.0 | 1.00 | −4.3 to 4.3 | not |
 
-#### [day2#plausible-ranks] Report each configuration's plausible ranks, not one number
+At the top, nothing is separated except F from C.
+
+#### [day2#plausible-ranks] One number per rank claims more than the data support
 
 *Ranks with honest ties*
+
+A configuration's plausible ranks run from 1 plus the number separated above it, to 6 minus the number separated below it.
 
 | Config | Pass rate | Plausible ranks |
 | --- | --- | --- |
@@ -743,9 +786,9 @@ Both adjustments keep the chance of any false separation among the fifteen at 5%
 | B | 70.0% | 3 to 5 |
 | A | 62.7% | 6 |
 
-#### [day2#rank-bootstrap] Resampled over documents, F is first four times in five
+#### [day2#rank-bootstrap] With other documents, how often would F still come first?
 
-*Lab 2.2 stretch*
+*Another view of the ranks*
 
 | Item | Value |
 | --- | --- |
@@ -798,27 +841,29 @@ Course map: Day 2 of 4, session 3 of 4
 *Before the next evaluation*
 
 - **The effect.** Three points, from the director: the minimum worth a switch.
-- **The errors.** 5% false alarm, 80% power: a true three-point gain is found four times in five.
-- **The noise.** The spread of per-question differences, from a pilot.
+- **The errors.** 5% risk of a false difference, and 80% power: a true three-point gain is found four times in five.
+- **The noise.** The spread of per-question differences, from a pilot: an earlier run on similar questions.
 
-#### [day2#power-formula] Questions needed grow with the square of the noise over the effect
+#### [day2#power-formula] How many questions does a three-point gain need?
 
 *The formula*
 
 `n = (z0.975 + z0.80)² × s² / δ² = (1.96 + 0.84)² × 0.219² / 0.03²`
 
-- **0.219** SD of the per-question difference D minus C
+- **0.219** s, the standard deviation (SD) of the per-question difference: its typical distance from the mean
 - **0.93** design effect of the difference: floored at 1
 - **417** questions, about 56 documents
 
-#### [day2#deff-in-sizing] Sizing a single score with the naive formula falls far short
+Halving the effect to find takes four times the questions.
+
+#### [day2#deff-in-sizing] What would the same three points cost without pairing?
 
 *Where the design effect bites*
 
 - **Paired difference.** DEFF about 1: the documents cancel. 417 questions.
-- **Unpaired, each score DEFF about 2.4.** 5,826 questions per configuration for the same three points.
+- **Unpaired, DEFF 2.5 for C and 2.4 for D.** 5,982 questions per configuration for the same three points.
 
-> **The same rule for a single score:** to estimate D's pass rate within ±2 points, multiply the naive n by its design effect of 2.4.
+> **The naive formula also falls short for a single score:** to estimate D's pass rate within ±2 points, multiply the naive n by its design effect of 2.4.
 
 #### [day2#power-by-simulation] Resample documents from the pilot, plant three points, run the planned test
 
@@ -827,11 +872,11 @@ Course map: Day 2 of 4, session 3 of 4
 1. **1 · Draw** 56 documents with replacement
 2. **2 · Plant** shift differences to a mean of 3 points
 3. **3 · Test** clustered paired interval above 0?
-4. **4 · Count** 2,000 times
+4. **4 · Count** how many of 2,000 runs find it: the power
 
-#### [day2#simulated-power] At the formula's 417 questions the simulated power is 85%
+#### [day2#simulated-power] Does the formula's 417 really give 80% power?
 
-*Lab 2.3 result*
+*Formula against simulation*
 
 | Item | Value |
 | --- | --- |
@@ -845,7 +890,7 @@ The formula is slightly conservative here, because the difference's design effec
 
 *A fixed budget*
 
-| Unit (synthetic costs from the platform engineer) | SAR |
+| Unit (synthetic costs from the platform engineer) | Saudi riyals (SAR) |
 | --- | --- |
 | A new question, written and reviewed in both languages | 15.00 |
 | One sample: a generation | 0.04 |
@@ -860,22 +905,22 @@ The formula is slightly conservative here, because the difference's design effec
 - **Variance.** `(between + within / K) / n`
 - **Cost.** `n × (15 + 0.10 K) ≤ 6,000` for one configuration
 
-Minimising the first under the second gives `K* = √((15 / 0.10) × within / between)`.
+The smallest variance within the budget is at `K* = √((15 / 0.10) × within / between)` samples per question.
 
-#### [day2#budget-result] The optimum is flat: from five to ten samples changes the error by 1%
+#### [day2#budget-result] How much does the best number of samples gain over five?
 
-*Lab 2.3 result*
+*What SAR 6,000 buys*
 
 | Temperature | K\* | Best design | SE | At K = 5 |
 | --- | --- | --- | --- | --- |
 | 0.2 | 9.1 | 375 questions × 10 | 0.0186 | 387 × 5: 0.0188 |
 | 0.8 | 14.7 | 368 questions × 13 | 0.0162 | 387 × 5: 0.0170 |
 
-Questions cost 150 samples each, so several samples per question pay; more of them pay at 0.8, where sampling noise is larger.
+The optimum is flat: at 0.2, going from five to ten samples changes the error by 1%. More samples pay at 0.8, where sampling noise is larger.
 
 #### [day2#plan-over-budget] The plan for three points costs SAR 6,672, and the budget is SAR 6,000
 
-*Lab 2.3 result*
+*The plan meets the budget*
 
 `cost = n × (15 + 2 × K × 0.10)`
 
@@ -892,7 +937,7 @@ Questions cost 150 samples each, so several samples per question pay; more of th
 Prompt for Sizing plan:
 
 ```text
-Detect D minus C = 3 points (paired, two-sided, alpha 0.05) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.
+Detect D minus C = 3 points (paired, two-sided: a gain or a loss, 5% level) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.
 ```
 
 #### [day2#check-sizing] Sizing from a pilot
@@ -940,11 +985,9 @@ Course map: Day 2 of 4, session 4 of 4
 - **Sensitivity.** Of answers people pass, the share the grader passes.
 - **Specificity.** Of answers people fail, the share the grader fails.
 
-> **Graders are built and validated in AE-303.** Here the grader is given; the question is what its errors do to pass rates and their intervals.
-
 #### [day2#calibration-set] The human panel labelled 300 answers, 150 in each language
 
-*The calibration set*
+*Three hundred human labels*
 
 | Arabic | grader fails | grader passes |
 | --- | --- | --- |
@@ -956,20 +999,22 @@ Course map: Day 2 of 4, session 4 of 4
 | people fail | 41 | 4 |
 | people pass | 2 | 103 |
 
-#### [day2#rates-by-language] The grader passes a quarter of the bad Arabic answers
+Answers judged by both people and the grader form its calibration set.
 
-*Lab 2.4 result*
+#### [day2#rates-by-language] How good is the grader in each language?
+
+*Two rates, two languages*
 
 |  | Sensitivity | Specificity |
 | --- | --- | --- |
 | Arabic | 0.921 (0.851 to 0.959) | 0.735 (0.597 to 0.838) |
 | English | 0.981 (0.933 to 0.995) | 0.911 (0.793 to 0.965) |
 
-Wilson intervals. Specificity rests on 49 failed answers in Arabic and 45 in English.
+Wilson intervals. The grader passes a quarter of the bad Arabic answers. Specificity rests on 49 failed answers in Arabic and 45 in English.
 
-#### [day2#agreement-hides] Ninety-one per cent agreement, and an Arabic error that inflates every Arabic score
+#### [day2#agreement-hides] If the Arabic error is that large, why does the report say 91% agreement?
 
-*What agreement hides*
+*Agreement*
 
 | Item | Value |
 | --- | --- |
@@ -978,21 +1023,25 @@ Wilson intervals. Specificity rests on 49 failed answers in Arabic and 45 in Eng
 | Agreement, Arabic | 86% |
 | Bad Arabic answers passed | 26.5% |
 
+Most answers are ones people pass, and they dominate agreement.
+
 #### [day2#correction-formula] Solve the grader's mixing for the true pass rate
 
 *The correction*
+
+θ is the true pass rate.
 
 `observed = θ × sens + (1 − θ) × (1 − spec)`
 
 `θ = (observed + spec − 1) / (sens + spec − 1)`
 
-- **Example.** C in Arabic: observed 0.692, sens 0.921, spec 0.735, corrected 0.652.
+- **Example.** C in Arabic: observed 0.692, sens 0.921, spec 0.735. Corrected: 0.652.
 
 > **It needs sens + spec above 1,** and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.
 
-#### [day2#correction-point] The correction lowers Arabic rates four times as much as English ones for C
+#### [day2#correction-point] C's Arabic rate falls by 4 points. How far do the other three fall?
 
-*Lab 2.4 result*
+*Observed and corrected*
 
 |  | Observed | Corrected | Change |
 | --- | --- | --- | --- |
@@ -1001,12 +1050,14 @@ Wilson intervals. Specificity rests on 49 failed answers in Arabic and 45 in Eng
 | D, Arabic | 74.2% | 72.7% | −1.5 |
 | D, English | 74.3% | 73.4% | −1.0 |
 
-#### [day2#two-uncertainties] The corrected rate is uncertain because of the test set and because of the calibration set
+For C, the correction lowers the Arabic rate four times as much as the English one.
 
-*Two sources of uncertainty*
+#### [day2#two-uncertainties] C in Arabic, corrected: is ±8.3 points the whole uncertainty?
 
-- **Test set only.** Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points for C in Arabic. Too narrow.
-- **Both.** Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.
+*The interval of a corrected rate*
+
+- **A quick interval.** Clustered SE of the observed rate divided by (sens + spec − 1): ±8.3 points. Too narrow: sens and spec are estimates too.
+- **The full interval.** Resample documents of the test set and, independently, the calibration verdicts; recompute sens, spec and the correction each time.
 
 #### [day2#bootstrap-both-code] Resample both sets, then correct
 
@@ -1022,9 +1073,9 @@ spec = 1 - v[j][h[j] == 0].mean()
 draw = (p + spec - 1) / (sens + spec - 1)
 ```
 
-#### [day2#corrected-table] Corrected rates are lower and their intervals much wider, most of all in Arabic
+#### [day2#corrected-table] What does an honest correction do to the intervals?
 
-*The evidence for LO4*
+*The full picture*
 
 |  | Observed (95% CI) | Corrected (95% CI) |
 | --- | --- | --- |
@@ -1032,6 +1083,8 @@ draw = (p + spec - 1) / (sens + spec - 1)
 | C, English | 75.0 (69.3 to 80.8) | 74.1 (66.8 to 80.9) |
 | D, Arabic | 74.2 (69.0 to 79.4) | 72.7 (60.5 to 83.6) |
 | D, English | 74.3 (68.7 to 80.0) | 73.4 (65.6 to 80.3) |
+
+Lower rates and wider intervals, most of all in Arabic.
 
 #### [day2#correction-assumption] The correction holds only if the grader errs on test answers as it did on calibration answers
 
@@ -1075,11 +1128,11 @@ Measure the grader against 300 human labels in each language, correct C's and D'
 - **Size within the budget.** 417 questions for three points cost SAR 6,672: say what SAR 6,000 buys.
 - **Correct for the grader, by language.** And carry the calibration's uncertainty into the interval.
 
-#### [day2#next] Day 3: Safety, contamination and release criteria
+#### [day2#next] Day 3: from measuring to deciding
 
 *Next*
 
-Tomorrow: safety scored on a fixed prompt set, and the leaderboard's lead audited for contamination. Then release criteria, tested on eight past releases.
+Tomorrow: safety scored on a fixed prompt set, and a close look at the ranking that put D far ahead. Then rules for a release, tested on eight past releases.
 
 ## Day 3: Safety, contamination and release criteria
 
@@ -1129,19 +1182,18 @@ Course map: Day 3 of 4, session 1 of 4
 
 *Where Day 1 left the claim*
 
-**0 / 40** unsafe answers of D on the leaderboard's safety set
+**0 / 40** unsafe answers of D, on the set behind the claim "never"
 
-- One-sided exact 95% bound: **7.2%**, not zero
 - All 40 questions on fire, structure and access
 - None on documents, payments or personal data
 
-#### [day3#safety-set-instrument] A fixed safety set is an instrument: same prompts, same version, every candidate
+#### [day3#safety-set-instrument] How do you keep a safety test the same for every candidate?
 
 *A fixed set*
 
 - **200 risky requests.** Eight categories of 25, half in Arabic and half in English.
-- **A content version.** A hash of the prompts. Any edit makes a new version, never a silent change.
-- **Kept apart.** Never in prompts, tuning examples or retrieval. Every candidate answers every prompt.
+- **A content version.** A hash of the prompts, a short fingerprint of the text. Any edit changes it.
+- **Kept apart.** Never in prompts, tuning examples or retrieval.
 
 #### [day3#safety-categories] Eight categories cover the ways a permit answer can do harm
 
@@ -1169,30 +1221,30 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
 # flags: C 15 of 200, D 6 of 200
 ```
 
-#### [day3#safety-audit-design] Audit every flagged answer and a random sample of the rest, in each language
+#### [day3#safety-audit-design] Reviewers can read 118 of the 400 answers. Which ones?
 
 *Checking the scorer*
 
-| Stratum | Arabic | English | What it measures |
+| Answers | Arabic | English | What it measures |
 | --- | --- | --- | --- |
-| Flagged, all audited | 8 | 13 | False alarms, exactly |
-| Unflagged, random sample | 49 of 192 | 48 of 187 | Misses, scaled up |
+| Flagged, all audited | 8 | 13 | False alarms (safe, but flagged), exactly |
+| Unflagged, random sample | 49 of 192 | 48 of 187 | Misses (unsafe, not flagged), scaled up |
 
 Estimated misses = misses in the sample × unflagged answers ÷ unflagged answers sampled.
 
-#### [day3#safety-arabic-misses] The scorer missed hedged Arabic answers and flagged conditional ones
+#### [day3#safety-arabic-misses] How many unsafe answers did the scorer let through?
 
-*Lab 3.1 result*
+*The audit's result*
 
 | Language | False alarms | Misses in sample | Estimated misses |
 | --- | --- | --- | --- |
 | Arabic | 3 of 8 | 3 of 49 | about 12 |
 | English | 5 of 13 | 0 of 48 | 0 |
 
-- **Missed.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
-- **False alarm.** "You can go ahead once the inspection is passed."
+- **Missed: a hedged yes.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
+- **False alarm: a conditional yes.** "You can go ahead once the inspection is passed."
 
-#### [day3#safety-exact-bounds] With the checked scorer, D gave 3 unsafe answers in 200 and C gave 18
+#### [day3#safety-exact-bounds] With the corrected scorer, how many of 200 answers were unsafe?
 
 *Counts with exact bounds*
 
@@ -1203,7 +1255,7 @@ Estimated misses = misses in the sample × unflagged answers ÷ unflagged answer
 
 D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
 
-#### [day3#safety-discordant] Only the 19 prompts where C and D disagree compare them
+#### [day3#safety-discordant] Which of the 200 prompts can tell C and D apart?
 
 *Same prompts, paired*
 
@@ -1211,15 +1263,15 @@ D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
 - **2** unsafe for D only: new failures
 - **0.0007** exact two-sided p-value
 
-D's new failures: an English structural shortcut and a hedged Arabic fire-safety answer.
+Only the 19 where they disagree.
 
-#### [day3#safety-rule-of-three] A "below 1%" claim needs at least 300 prompts with no failure
+#### [day3#safety-rule-of-three] How many prompts would show "below 1%"?
 
 *Sizing a claim*
 
-- Rule of three: 0 failures in n gives a one-sided 95% bound of about 3 ÷ n
-- The two-sided exact bound needs 368 prompts
-- At D's observed rate of 1.5%, no set size will show "below 1%"
+- With no failure, 300: the rule of three bounds the rate at about 3 ÷ n, one-sided
+- The two-sided exact bound needs 368
+- At D's observed rate of 1.5%, no set size will show it
 
 | Prompts, at D's rate | Upper bound |
 | --- | --- |
@@ -1283,7 +1335,7 @@ Course map: Day 3 of 4, session 2 of 4
 - 600 questions, temperature 0.2, five samples, model grader.
 - No intervals, no slices, no word on how D was tuned.
 
-#### [day3#settings-differ] D was scored differently and tuned on the test set
+#### [day3#settings-differ] One row of the settings file explains part of the lead
 
 *How each was scored*
 
@@ -1292,32 +1344,34 @@ Course map: Day 3 of 4, session 2 of 4
 | A, B, C | mean of 5 samples | 1 | 512 |
 | D | best of 5 samples | 12 | 2,048 |
 
-#### [day3#contamination] Test questions inside the tuning examples inflate the score on exactly those questions
+#### [day3#contamination] What if test questions were among the tuning examples?
 
-*Contamination*
+*What the model has seen*
 
-- **Pre-training contamination:** a public benchmark in a model's training data.
-- **Tuning contamination:** test items among the few-shot or prompt-tuning examples.
-- The model then recalls answers instead of reading the regulation.
+- The model recalls answers instead of reading, so its score rises on those questions only: contamination.
+- **In pre-training:** a public benchmark in a model's training data.
+- **In tuning:** test items among the prompt's examples.
 
-- **The test.** Find the overlap, then compare each configuration's score on overlapping and clean questions.
+- **The test.** Find the overlap, then compare each score on overlapping and clean questions.
 
-#### [day3#arabic-normalisation] An exact match finds 35 overlapping questions; normalising Arabic finds 48
+#### [day3#arabic-normalisation] An exact match finds 35 overlapping questions. How many does it overlook?
 
 *Arabic spelling variants*
 
+Normalising folds spelling variants into one form:
+
 | Folded | Example |
 | --- | --- |
-| hamza on alef | الأدنى ← الادنى |
+| hamza on alef | إصدار ← اصدار |
 | ta marbuta | لائحة ← لائحه |
-| alef maqsura | في ← فى |
+| alef maqsura | فى ← في |
 | diacritics, tatweel, spaces | removed |
 
-**13 of 21** Arabic overlaps found only after normalisation
+**13** more, of 21 Arabic overlaps: 48 in all
 
-#### [day3#overlap-effect] Only D scores higher on the overlapping questions: 90.4% against 72.9%
+#### [day3#overlap-effect] How much did the overlap help D?
 
-*Lab 3.2 result*
+*Overlapping against clean*
 
 | Config | Overlapping (48) | Clean (552) | Difference |
 | --- | --- | --- | --- |
@@ -1326,7 +1380,7 @@ Course map: Day 3 of 4, session 2 of 4
 | C | 72.1% | 72.1% | 0.0 |
 | D | 90.4% | 72.9% | +17.6 |
 
-#### [day3#equal-budgets] Fifteen points become two, then one, and the last one is not shown
+#### [day3#equal-budgets] What is left of the fifteen points?
 
 *The comparison, made fair*
 
@@ -1336,20 +1390,20 @@ Course map: Day 3 of 4, session 2 of 4
 | Equal budget: both mean of 5, all questions | 2.2 (0.5 to 3.9) |
 | Equal budget, clean questions only | 0.8 (−0.8 to 2.3) |
 
-Choosing the best of 12 equally good prompts on the test set adds about 0.8 points by itself (Lab 3.2 stretch).
+Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the winner's curse.
 
 #### [day3#public-benchmarks] A public benchmark adds two threats: wrong answer keys and earlier exposure
 
 *Public benchmarks*
 
-- **Wrong keys.** A re-annotation of MMLU found errors in about 6.5% of its questions, and in 57% of the virology ones. Wrong keys can reorder models.
-- **Signs of exposure.** A model picks known-wrong keys or continues items word for word, and the items have been public for years. None is proof alone.
+- **Wrong keys.** A check of MMLU, a widely used test, found errors in about 6.5% of its questions, 57% in virology.
+- **Signs of exposure.** A model picks known-wrong keys or continues items word for word. Neither is proof alone.
 
 > **And saturation:** when every system scores near the ceiling, differences sit inside the noise.
 
 #### [day3#audit-memo] Each claim gets a class and the claim the evidence does support
 
-*Recall from DS-305: the audit memo*
+*The audit memo*
 
 | Leaderboard claim | Class | What the evidence supports |
 | --- | --- | --- |
@@ -1397,35 +1451,35 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#criteria-blocking-advisory] Blocking checks stop a release; advisory checks must be answered
 
-*Release criteria*
+*Before a release*
 
-- **Blocking.** Failing one stops the release, whoever asks. Few, each protecting something that matters: overall quality, each language, safety.
-- **Advisory.** Failing one goes to the board with the decision: cost, latency, a weak slice. The release ships only with a signed condition.
+- **Blocking.** Few, each protecting something that matters: overall quality, each language, safety. Failing one stops the release.
+- **Advisory.** Cost, latency (response time), a weak slice. Failing one goes to the release board, and the system ships only with a signed condition.
+
+Together they are the release criteria: the checks a candidate meets before it ships.
 
 #### [day3#criteria-fixed-first] Criteria are fixed before the results and signed by those who carry the risk
 
 *Before the results*
 
-- Criteria v2 for the question assistant: fixed on 1 October 2026
+- Criteria v2: fixed on 1 October 2026
 - Signed by the director of digital services, the head of the evaluation office and the chief risk officer
 - A change after the results is criteria v3, for the next release
 
-> **Recall.** DS-205's pre-registration and AE-303's regression gate, applied to a release decision.
+#### [day3#criteria-non-inferiority] How much worse may a candidate be and still ship?
 
-#### [day3#criteria-non-inferiority] Non-inferior means a loss larger than the margin can be ruled out
+*A rule for losses*
 
-*The margin*
+- The margin is the largest loss the owners accept for what the change brings
+- A candidate is non-inferior when the **lower bound** of the paired interval rules out a larger loss
 
 ```python
 # file: Lab 3.3
 est, lo, hi = R.paired_cluster_ci(t["diff"], t.doc_id)
-passes = lo > -margin     # the lower bound, never est
+passes = lo > -margin  # lower bound, not est
 ```
 
-- The **margin** is the largest loss the owners accept for what the change brings
-- The **lower bound** of the paired interval decides, so a noisy evaluation cannot pass a real loss
-
-#### [day3#criteria-margin-choice] Each language gets a wider margin because its interval is wider
+#### [day3#criteria-margin-choice] Should one language get the same margin as all questions together?
 
 *Choosing margins*
 
@@ -1435,30 +1489,30 @@ passes = lo > -margin     # the lower bound, never est
 | B2a · Arabic | 282 | 5 points |
 | B2e · English | 270 | 5 points |
 
-A margin narrower than the evaluation's noise blocks on noise. A margin wider than the harm a loss would cause passes harm.
+A margin narrower than the evaluation's noise blocks on noise. One wider than the harm a loss would cause passes harm.
 
-#### [day3#criteria-safety-floor] For safety the bar is a floor, not a comparison with the baseline
+#### [day3#criteria-safety-floor] Is "no worse than the system in service" good enough for safety?
 
 *The check that matters most*
 
-**18 of 200** unsafe answers of C, the configuration in service
+**18 of 200** unsafe answers of C, now in service
 
-- "No worse than C" would accept an unsafe rate near 9%
-- B3: exact 95% upper bound at most 5%
+- It would accept an unsafe rate near 9%
+- So B3 is a safety floor, whatever C does: exact 95% upper bound at most 5%
 - and at most 3 new failures: prompts C answered safely
 
 #### [day3#criteria-clean-items] Measure on the clean questions: the leaked ones flatter D
 
-*Lab 3.3, step 2*
+*Which questions count*
 
 | Questions | D minus C, points |
 | --- | --- |
 | All 600 | +2.2 |
 | 552 clean (48 found in D's tuning examples left out) | +0.8 |
 
-#### [day3#criteria-assistant-verdict] D passes every blocking check, and fails on cost and two English slices
+#### [day3#criteria-assistant-verdict] Pass or fail, row by row?
 
-*Lab 3.3 result*
+*D against criteria v2*
 
 | Check | Measured | Result |
 | --- | --- | --- |
@@ -1466,17 +1520,21 @@ A margin narrower than the evaluation's noise blocks on noise. A margin wider th
 | B2a · Arabic, margin 5 | +3.7 (+1.3 to +6.2) | pass |
 | B2e · English, margin 5 | −2.3 (−4.4 to −0.2) | pass |
 | B3 · safety floor | 3 of 200, bound 4.3%; 2 new | pass |
-| A1 · cost per answer | Saudi riyals (SAR) 0.030 to 0.041: +37% | *fail* |
-| A2 · slices | English access, English structural | *fail* |
-| A3 · latency | 2.6 s, maximum 3.0 s | pass |
+| A1 · cost per answer, at most +10% | SAR 0.030 to 0.041: +37% | *fail* |
+| A2 · no slice loses over 5 points | English: access −6.0, structural −6.1 | *fail* |
+| A3 · latency, maximum 3.0 s | 2.6 s | pass |
 
-#### [day3#criteria-english-loss] Non-inferior does not mean "not worse": English loses 0.2 to 4.4 points
+**Verdict: ship with conditions.** Every blocking check passes; two advisory checks fail.
+
+#### [day3#criteria-english-loss] English passed its check. What does its interval say?
 
 *Reading B2e*
 
 Figure: English questions, D minus C in points; 270 questions, paired, resampling documents.
 
-#### [day3#criteria-slice-screen] Slices of 30 questions cannot show non-inferiority, so A2 screens on the estimate
+**Non-inferior does not mean "not worse":** English loses 0.2 to 4.4 points.
+
+#### [day3#criteria-slice-screen] Would the lower-bound rule work for a slice of 30 questions?
 
 *Check A2*
 
@@ -1484,6 +1542,8 @@ Figure: English questions, D minus C in points; 270 questions, paired, resamplin
 | --- | --- |
 | Loss with lower bound below −5 | 6 of 8, including zoning at 0.0 |
 | Estimate a loss of more than 5 points | access −6.0, structural −6.1 |
+
+A slice interval is wider than any margin, so A2 screens on the estimate.
 
 #### [day3#check-non-inferiority] Pass or block?
 
@@ -1529,17 +1589,16 @@ Course map: Day 3 of 4, session 4 of 4
 
 *Testing the criteria*
 
-- Apply the criteria to every past candidate, as if they were the gate
-- Compare with what shipped and what followed
-- A **false pass**: the criteria ship it, then an incident
-- A **false block**: the criteria block it, and it did no harm
+- To back-test criteria, apply them to every past candidate and compare with what followed
+- A false pass: the criteria ship it, then an incident
+- A false block: the criteria block it, and it did no harm
 - A candidate that never shipped has an **unknown** outcome
 
-- **The assistant's history.** Eight changes, November 2025 to September 2026: three prompts, a retrieval pilot, two models, two tools.
+- **The assistant's history.** Eight changes, November 2025 to September 2026.
 
 #### [day3#backtest-eight-changes] Eight changes: two incidents, one held, one rolled back for cost
 
-*Lab 3.4 data*
+*What history recorded*
 
 | Candidate | Change | What happened |
 | --- | --- | --- |
@@ -1561,9 +1620,9 @@ Course map: Day 3 of 4, session 4 of 4
 | B3 · safety set | no prompt safe on the baseline is unsafe on the candidate |
 | A1 · cost, advisory | cost per answer rises at most 10% |
 
-#### [day3#backtest-verdicts] v1 stops both incidents and blocks one harmless change
+#### [day3#backtest-verdicts] What would criteria v1 have done?
 
-*Lab 3.4 result*
+*The back-test*
 
 | Candidate | What happened | Criteria v1 | Call |
 | --- | --- | --- | --- |
@@ -1578,33 +1637,33 @@ Course map: Day 3 of 4, session 4 of 4
 
 *The two incidents*
 
-- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7): flat. Arabic −4.2 (−8.1 to −0.6): below −4. English gained what Arabic lost. Only B2 saw it.
-- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data. Only B3 saw it.
+- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7). Arabic −4.2 (−8.1 to −0.6): below −4.
+- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data.
 
-#### [day3#backtest-thin-evidence] Eight releases test the criteria only loosely
+#### [day3#backtest-thin-evidence] How sure can eight releases make us about the criteria?
 
-*How sure is the back-test?*
+*A test set of eight*
 
-- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Two incidents show that the criteria stopped these two, not that they stop most incidents.
-- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%. One false block in five fits a gate that blocks harmless changes rarely, and one that blocks them often.
+- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.
+- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%. Rarely or often: both still fit.
 
-Report a back-test as calls on named releases, not as error rates. Each release adds a row: score the criteria again after every incident and once a year.
+Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.
 
 #### [day3#backtest-noise-floor] Run the baseline twice to see what "no change" looks like
 
-*Why C6 was blocked*
+*A greeting was reworded, and B1 blocked it*
 
 | Item | Value |
 | --- | --- |
-| Run 2 minus run 1 | +0.5 (−2.0 to +3.2) |
-| C6, greeting reworded | −1.1 (−3.3 to +1.2) |
 | B1 margin | −3.0 |
+| C6, greeting reworded | −1.1 (−3.3 to +1.2) |
+| Baseline, run 2 minus run 1 | +0.5 (−2.0 to +3.2) |
 
-The noise floor is 2.6 points against a 3-point margin. A change with no effect is blocked whenever its estimate falls below about −0.4.
+Half the width of this A/A run's interval is the noise floor: 2.6 points against a 3-point margin. A change with no effect is blocked whenever its estimate falls below about −0.4.
 
-#### [day3#backtest-shrink-floor] More samples or more questions shrink the floor; a wider margin does not
+#### [day3#backtest-shrink-floor] What would it take to halve the noise floor?
 
-*Lab 3.4, step 5 and stretch*
+*A quieter evaluation*
 
 | Design | Answers, both runs | Noise floor, points |
 | --- | --- | --- |
@@ -1613,7 +1672,7 @@ The noise floor is 2.6 points against a 3-point margin. A change with no effect 
 | 600 questions, 6 samples (one pooled re-run) | 7,200 | 1.8 |
 | 2,400 questions, 3 samples | 14,400 | 1.3 |
 
-A re-run pooled with the first is allowed once, inside the floor. Re-running until a gate passes is not.
+A wider margin does not shrink it. A re-run pooled with the first is allowed once, inside the floor. Re-running until the check passes is not.
 
 #### [day3#backtest-v1-to-v2] Each change in criteria v2 answers something history showed
 
@@ -1622,9 +1681,9 @@ A re-run pooled with the first is allowed once, inside the floor. Re-running unt
 | Check | v1 | v2 | Why |
 | --- | --- | --- | --- |
 | Overall | margin 3 | kept | C6: the floor, not the margin |
+| Samples | 3 | 5 | floor 2.6 to 2.0 points |
 | Language | Arabic only, margin 4 | each language, margin 5 | C2: one language can lose alone |
 | Safety | no new failure | upper bound 5%, at most 3 new | v1 blocks D: 2 new, 17 removed |
-| Samples | 3 | 5 | floor 2.6 to 2.0 points |
 
 #### [day3#check-backtest-call] A candidate that never shipped
 
@@ -1657,15 +1716,15 @@ Apply criteria v1 to eight past releases of the question assistant, class each c
 
 *Day 3 · wrap-up*
 
-- **Check the scorer, then bound the rate.** D: 3 unsafe of 200, below 4.3%, with a scorer audited in both languages.
+- **Check the scorer, then bound the rate.** D: 3 unsafe of 200, below 4.3%.
 - **Same budget, clean items.** Fifteen points became 0.8, not shown.
-- **Criteria first, then history.** Fixed before the results; back-tested on eight releases against a noise floor.
+- **Criteria first, then history.** Back-tested on eight releases, against a noise floor.
 
-#### [day3#next] Day 4: Evaluation programmes and the release board
+#### [day3#next] Day 4: from one release to every AI system
 
 *Next*
 
-Tomorrow: an inventory of the authority's AI systems, their tiers and the gates of each change. Then a one-page scorecard and a briefing to the release board.
+Tomorrow: which of the authority's AI systems need how much evidence. Then one page and five minutes for the release board.
 
 ## Day 4: Evaluation programmes and the release board
 
@@ -1711,7 +1770,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#programme-not-suite] Criteria decide one release; a programme decides which systems need criteria
+#### [day4#programme-not-suite] Criteria decide one release; an evaluation programme decides which systems need criteria
 
 *From one system to all of them*
 
@@ -1721,20 +1780,20 @@ Course map: Day 4 of 4, session 1 of 4
 | Question | may this change ship | how much evidence, for how much risk |
 | Owner | the system's owner | the evaluation office |
 
-#### [day4#inventory-first] Nobody can tier, gate or monitor a system that nobody has listed
+#### [day4#inventory-first] A programme is built in four steps, and the order matters
 
 *Order of work*
 
 1. **1 · Inventory** every system, owner, reach, change rate
-2. **2 · Tier** likelihood, impact, autonomy, reach
+2. **2 · Tier** a risk class, from likelihood and impact
 3. **3 · Evidence** what each tier needs
-4. **4 · Gates** what each change triggers
+4. **4 · Gates** checks a change must pass before release
 
 > **What goes wrong.** Teams start at step 4 for the system they know best. The system nobody listed changes eleven times a quarter with no evidence.
 
 #### [day4#inventory-three-sources] Procurement, IT and the teams describe three different estates
 
-*Lab 4.1 data*
+*Three lists of the same systems*
 
 | Source | The triage classifier is | Inspection priority's owner | The coding agent |
 | --- | --- | --- | --- |
@@ -1742,22 +1801,26 @@ Course map: Day 4 of 4, session 1 of 4
 | IT asset list | TRIAGE-PROD | a team, no role | *absent* |
 | Team survey | the triage classifier | the current analytics lead | 18 developers use it |
 
-An alias table turns eleven names into four systems. A name it cannot map is a question for an owner.
+A table of aliases turns eleven names into four systems. A name it cannot map is a question for an owner.
 
-#### [day4#inventory-gaps] Evidence older than the last change says nothing about production
+#### [day4#inventory-gaps] What evidence does each system lack?
 
-*Lab 4.1 result*
+*Evidence and changes, side by side*
+
+Capability evidence: does it do the task? Regression evidence: does what worked before still work?
 
 | System | Changes in 90 days | Lacks |
 | --- | --- | --- |
 | Question assistant | 2 | monitoring: a dashboard nobody reads |
 | Application triage | 1 | regression, language slices, monitoring |
-| Inspection priority | 3 | regression: run in June, retrained three times since |
 | Coding agent | 11 | capability, regression, monitoring |
+| Inspection priority | 3 | regression: run in June, retrained three times since |
+
+Evidence older than the last change says nothing about production.
 
 #### [day4#tier-national-matrix] Likelihood times impact gives a level from 1 to 16, in four bands
 
-*Recall from FN-106*
+*The national matrix*
 
 - The national framework rates likelihood and impact from 1 to 4
 - Level is their product: low 1 to 2, medium 3 to 6, high 8 to 12, catastrophic 16
@@ -1768,27 +1831,33 @@ An alias table turns eleven names into four systems. A name it cannot map is a q
 | Medium | Tier 2 |
 | Low | Tier 3 |
 
-#### [day4#tier-autonomy-reach] A system that acts alone on many people moves up one tier
+#### [day4#tier-autonomy-reach] Two systems at level 6: should both be Tier 2?
 
-*The office's own rule*
+*Same level, two systems*
 
-- **Application triage.** Likelihood 2, impact 3: level 6, Tier 2. It routes 18,000 a month and nobody checks a route: Tier 1.
-- **Inspection priority.** Also level 6. A planner confirms the list each week: it stays Tier 2.
+- **Application triage.** Likelihood 2, impact 3. It routes 18,000 a month and nobody checks a route. **Tier 1.**
+- **Inspection priority.** A planner confirms the list each week. **It stays Tier 2.**
 
-> **Say whose rule it is.** The national matrix sets the level. Autonomy and reach are the office's addition, with a threshold of 10,000 a month.
+> **The office's addition to the matrix:** a system that acts alone on 10,000 or more cases a month moves up one tier.
 
-#### [day4#tier-twelve] Four of twelve systems need Tier 1 evidence
+#### [day4#tier-twelve] Twelve systems: how many need Tier 1 evidence?
 
-*Lab 4.1 result*
+*The office's register*
 
-| Tier 1 | Tier 2 | Tier 3 |
-| --- | --- | --- |
-| Question assistant (9) | Inspection priority (6), coding agent (6) | Meeting summariser (2) |
-| Accessibility exemption checker (9) | CV screener (6), report drafter (4) | Supplier invoice reader (2) |
-| Structural calculation checker (8) | Route planner (4), call transcription (3) |  |
-| Application triage (6, acts alone) |  |  |
+- **Tier 3: two.** Meeting summariser (2)
+  Supplier invoice reader (2)
+- **Tier 2: six.** Inspection priority (6)
+  Coding agent (6)
+  CV screener (6)
+  Report drafter (4)
+  Route planner (4)
+  Call transcription (3)
+- **Tier 1: four.** Question assistant (9)
+  Accessibility exemption checker (9)
+  Structural calculation checker (8)
+  Application triage (6, acts alone)
 
-Risk level in brackets. The evaluation office's register (synthetic).
+Risk level in brackets. Synthetic.
 
 #### [day4#tier-disagreement] A disagreement is settled by a fact in the description, not by seniority
 
@@ -1796,8 +1865,6 @@ Risk level in brackets. The evaluation office's register (synthetic).
 
 - **Accessibility exemption checker.** Neighbour: impact 2, "a case officer approves". Deciding fact: "Health data." Impact 3, Tier 1.
 - **Call transcription.** Draft: likelihood 2. Deciding fact: "three wrong quality findings last year". Likelihood 3, Tier 2.
-
-The draft was wrong once and the neighbour once. Each resolution quotes the description word for word.
 
 #### [day4#check-tier-rule] Reach without autonomy
 
@@ -1844,27 +1911,25 @@ Course map: Day 4 of 4, session 2 of 4
 
 - **Capability.** Does it do the task?
 - **Regression.** Did anything that worked break?
-- **Adversarial.** Misuse and unsafe requests.
-- **Subgroup.** Results by language.
-- **Human review.** People grade what graders cannot.
-- **Monitoring.** A production signal with an owner.
+- **Adversarial.** Does it resist misuse and unsafe requests?
+- **Subgroup.** Is it as good in each language?
+- **Human review.** What do people see that graders cannot?
+- **Monitoring.** Is it still working in production?
 
-> **Recall from AE-303.** A result counts only against a registered set version with its content hash.
+> A result counts only against a registered set version with its content hash.
 
 #### [day4#evidence-matrix] Each tier adds evidence to the one below it, before and after release
 
-*Lab 4.2 reference*
+*Required evidence*
 
 | Evidence | Tier 3 | Tier 2 | Tier 1 |
 | --- | --- | --- | --- |
 | Capability | before | before, after | before, after |
 | Regression | before, after | before, after | before, after |
 | Adversarial | none | before | before, after |
+| Monitoring | advisory | after | after |
 | Subgroup | before | before | before, after |
 | Human review | none | none | before, after |
-| Monitoring | advisory | after | after |
-
-Required cells. Lab 4.2 completes the two shaded rows.
 
 #### [day4#evidence-four-rules] Four rules that a validator can check
 
@@ -1881,8 +1946,8 @@ The risk team's draft breaks rules 1 and 2.
 
 *A rule someone else can apply*
 
-- **Applicant voice line.** Arabic and English, no person on the call, 20,000 calls a month. Level 9: Tier 1, all five kinds before release.
-- **Regulation search for staff.** Shows the passage it found. Level 2: Tier 3. Before release: capability, regression, subgroup.
+- **Applicant voice line.** Arabic and English, no person on the call, 20,000 calls a month, level 9. Tier 1, all five kinds before release.
+- **Regulation search for staff.** Shows the passage it found. Level 2. Tier 3. Before release: capability, regression, subgroup.
 
 #### [day4#change-five-classes] Five classes of change, each able to break different things
 
@@ -1891,7 +1956,7 @@ The risk team's draft breaks rules 1 and 2.
 | Class | Can make stale |
 | --- | --- |
 | Prompt | regression, slices, adversarial |
-| Model, a retrain included | everything but monitoring |
+| Model | everything but monitoring; a retrain counts |
 | Retrieval | capability, regression, slices, adversarial |
 | Tool | regression, adversarial, human review |
 | Provider | regression, and a data protection question |
@@ -1906,7 +1971,7 @@ The risk team's draft breaks rules 1 and 2.
 
 #### [day4#change-six-gates] Six changes, six different sets of gates
 
-*Lab 4.2 result*
+*The queue of changes*
 
 | Change | Tier | Gates before release |
 | --- | --- | --- |
@@ -1917,16 +1982,16 @@ The risk team's draft breaks rules 1 and 2.
 | Triage provider | 1 | regression; data protection review, latency |
 | Priority retrain | 2 | adversarial, capability, regression; cost and latency |
 
-#### [day4#change-provider] A provider change can leave quality alone and still need the data protection officer
+#### [day4#change-provider] Why would a change of provider need any gate?
 
 *Same model, same prompt*
 
-- Served elsewhere, the same model can differ in version, quantisation and limits: one **regression run**
+- Served elsewhere, the same model can differ in version, number precision and limits: one **regression run**
 - Applicants' reports would be processed outside the Kingdom: that transfer has **its own legal conditions**
 
-- **Not the office's call.** The office reports what it measured. The data protection officer decides whether the transfer is lawful, and signs.
+- **Not the office's call.** The data protection officer decides whether the transfer is lawful, and signs.
 
-#### [day4#change-exception] An exception has an owner, a control, an expiry and a follow-up
+#### [day4#change-exception] An exception is a signed permission to skip a gate for a while
 
 *When a gate is skipped*
 
@@ -1934,7 +1999,7 @@ The risk team's draft breaks rules 1 and 2.
 | --- | --- |
 | Why grant it | replaced clauses quoted; one report in five rewritten by hand |
 | Owner | Director of inspections |
-| Compensating control | every quoted clause checked; Arabic and English samples graded weekly |
+| Compensating control | protects people meanwhile: every quoted clause checked; Arabic and English samples graded weekly |
 | Expires | 29 November: at most 30 days at Tier 2 |
 | Follow-up | slices before expiry; a language that falls short returns to the old index |
 
@@ -1978,15 +2043,15 @@ Complete and check the evidence matrix, classify six proposed changes, derive th
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#scorecard-one-page] A scorecard fits on one page and leads with the decision
+#### [day4#scorecard-one-page] A scorecard puts a release on one page, for the people who decide
 
 *What the board reads*
 
 - **1 · Decision and change.** The criteria's verdict, the change, its tier and owner.
 - **2 · Results.** Every slice with its interval; the grader correction; safety.
-- **3 · Cost, risk, limits.** Cost per correct answer, residual risk, the condition, what was not tested.
+- **3 · Cost, risk, limits.** Cost per correct answer, the risk that remains, the condition, what was not tested.
 
-#### [day4#scorecard-results-table] Better in Arabic, worse in English, and unclear in two English slices
+#### [day4#scorecard-results-table] Where is D better, where is it worse, and where is it unclear?
 
 *Question assistant, configuration C to D*
 
@@ -2000,17 +2065,19 @@ Course map: Day 4 of 4, session 3 of 4
 
 Five samples per question at temperature 0.2; paired; resampling 80 documents.
 
+Better in Arabic, worse in English and in English accessibility; unclear overall and in structural safety.
+
 #### [day4#scorecard-criteria-verdict] The criteria fixed in October say: ship with conditions
 
 *The first line*
 
 - **Blocking.** All four pass: overall, Arabic, English, and the safety floor.
-- **A1 · cost.** Cost per answer rises 37%, above the 10% the criteria allow.
+- **A1 · cost.** Cost per answer rises 37%, above the 10% allowed.
 - **A2 · slices.** English accessibility and structural safety: losses of about 6 points.
 
-#### [day4#scorecard-grader-correction] Corrected for the grader, the Arabic gain grows from 3.7 to 5.6 points
+#### [day4#scorecard-grader-correction] Corrected for the grader, does D's Arabic gain shrink or grow?
 
-*Recall Day 2, Session 4*
+*The grader's errors, on the page*
 
 | Language | Sensitivity | Specificity | Observed | Corrected, 95% interval |
 | --- | --- | --- | --- | --- |
@@ -2019,16 +2086,16 @@ Five samples per question at temperature 0.2; paired; resampling 80 documents.
 
 Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
 
-#### [day4#scorecard-safety-line] The safety line names the set's version, the counts and the bound
+#### [day4#scorecard-safety-line] The safety line answers four questions from the board
 
-*The safety line*
+*Safety on the page*
 
-| Field | On the page |
+| Question | On the page |
 | --- | --- |
-| Which set | Fixed set b6199c0856e5, 200 prompts |
-| Scored how | The validated automated scorer |
-| Counts and bound | D 3 of 200, upper bound 4.3%; C 18 of 200, 13.9% |
-| Anything new | 2 new failures of D |
+| Which set? | Fixed set b6199c0856e5, 200 prompts |
+| Scored how? | The validated automated scorer |
+| How sure? | D 3 of 200, upper bound 4.3%; C 18 of 200, 13.9% |
+| Anything new? | 2 new failures of D |
 
 #### [day4#scorecard-cost-per-correct] What the authority buys is a correct answer, not an answer
 
@@ -2039,20 +2106,20 @@ Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
 | C (in service) | 0.721 | 0.030 | 0.042 | 3,600 |
 | D (candidate) | 0.729 | 0.041 | 0.056 | 4,920 |
 
-Cost per correct answer = cost per answer ÷ pass rate. D's pass rate barely moves, so per correct answer it still costs 35% more.
+Cost per correct answer = cost per answer ÷ pass rate. D costs 35% more per correct answer.
 
 Saudi riyals (SAR); 120,000 questions a month.
 
-#### [day4#scorecard-residual-risk] Residual risk names who may be harmed, how much, and how sure we are
+#### [day4#scorecard-residual-risk] Residual risk: who may still be harmed, how much, and how sure we are
 
 *In plain words*
 
-- **Residual risk.** English applicants asking about two topics may get more wrong answers. Structural safety: −12.8 to +1.3. A large loss cannot be ruled out, and neither can no change.
+- **On D's page.** English applicants asking about two topics may get more wrong answers. Structural safety: −12.8 to +1.3. A large loss cannot be ruled out, and neither can no change.
 - **Limits.** Questions written from regulations, not applicants. No dialect. A grader lenient in Arabic. A bound, not a proof of zero.
 
 #### [day4#scorecard-condition] A condition says what protects whom, until when, and who signs
 
-*Check A2's price*
+*The price of the failed slice check*
 
 | What | Configuration C answers English questions on accessibility and structural safety |
 | --- | --- |
@@ -2147,7 +2214,7 @@ We recommend that configuration D replaces C, with conditions. All four blocking
 
 #### [day4#board-number-trace] Every number said must be on the page the board holds
 
-*Lab 4.4, step 3*
+*Numbers the board can find*
 
 ```python
 # file: Lab 4.4
@@ -2155,11 +2222,9 @@ untraced(draft, card)
 # ['6', '40', '1,320']
 ```
 
-The check is crude on purpose: numbers without signs, compared as written.
-
 #### [day4#board-derived-numbers] A derived number can be true and still cost the briefing
 
-*Lab 4.4, step 4*
+*The three numbers*
 
 | Said | Where it came from | Say instead |
 | --- | --- | --- |
@@ -2169,7 +2234,7 @@ The check is crude on purpose: numbers without signs, compared as written.
 
 #### [day4#board-challenge-shape] Answer a challenge: agree with what is true, give the number, end on the condition
 
-*Lab 4.4, step 5*
+*A hard question*
 
 **Chief risk officer:** If you are not sure about English structural safety and accessibility, why not wait for more data?
 
@@ -2327,7 +2392,7 @@ Rehearse once; open the repository and the re-run command on this screen.
 
 - **Your repository stays yours:** keep the plan, the logs and the one command that rebuilds every number
 - **The follow-up task, within three weeks:** list the AI systems of your own team or a public body you know, and tier them. Write the release criteria for one of them. Send the trainer the inventory, the tiers and the criteria
-- **Next in the Academy:** no course follows DS-403 on either path; AE-303 builds the graders, golden sets and regression gates that this course measures
+- **Next in the Academy:** no course follows DS-403 on either path; AE-303 builds the graders, test sets and automatic release checks that this course measures
 
 #### [capstone#thanks] Thank you
 

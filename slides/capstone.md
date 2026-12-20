@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -114,7 +114,7 @@ Rehearse once; open the repository and the re-run command on this screen.
 
 - **Your repository stays yours:** keep the plan, the logs and the one command that rebuilds every number
 - **The follow-up task, within three weeks:** list the AI systems of your own team or a public body you know, and tier them. Write the release criteria for one of them. Send the trainer the inventory, the tiers and the criteria
-- **Next in the Academy:** no course follows DS-403 on either path; AE-303 builds the graders, golden sets and regression gates that this course measures
+- **Next in the Academy:** no course follows DS-403 on either path; AE-303 builds the graders, test sets and automatic release checks that this course measures
 
 #### [capstone#thanks] Thank you
 

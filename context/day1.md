@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Repeated samples**: Five samples per question at two temperatures: variance from items and from sampling, and what averaging samples buys
 - **Session 4 · Small sets and exact intervals**: Where large-sample intervals fail: coverage by simulation, Wilson, Jeffreys and Clopper-Pearson intervals, Beta posteriors, and a safety line for 40 of 40
 
+#### [day1#course-map] The course at a glance
+
+*Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes*
+
+#### [day1#course-assumes] What this course assumes
+
+*Before we start*
+
+- An open-weight model is one you can download and run yourself.
+- Retrieval finds passages in your own documents and adds them to the prompt.
+- Temperature sets how much a model's answers vary: near 0, almost the same answer every time.
+- A model grader is a second model that marks each answer pass or fail.
+
+More depth: AE-201 and AE-303.
+
 #### [day1#setup-check] Everything runs on a laptop processor or in Colab, from supplied logs
 
 *Before the first lab*
@@ -39,11 +54,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Local:** `uv sync` in `labs/`, then `uv run jupyter lab`.
 - **Colab:** open a notebook from the course page; its first cell clones the repository.
 - **No model call, no key:** every lab reads item-level logs in `labs/data/`.
-- **Quick mode:** `DS403_QUICK=1` cuts bootstrap and simulation draws.
+- **Quick mode:** `DS403_QUICK=1` makes fewer random draws.
 
 - **The proof.** Run `00_setup_check.ipynb`. It imports every library, reads the logs and prints the 600 questions and the four configurations.
 
-> **Pre-work recap.** You classified the logs of the case organisation, a regional building-permits authority, with the NDMO levels: questions and verdicts are Public, the applicants' own messages would not be.
+> **The data.** These logs are synthetic and Public under the national data classification policy. Applicants' own messages would not be.
 
 #### [day1#the-case] The authority must choose a configuration of its question assistant
 
@@ -78,34 +93,34 @@ Course map: Day 1 of 4, session 1 of 4
 2. **Sample** the 600 questions someone wrote
 3. **Estimate** D passes 74.7% of them
 
-> **The question a reader cares about** is how D would do on questions not yet written. The 74.7% is an estimate of that, with a standard error.
+> **Another 600 questions would give another score.** How far it would typically move is its standard error (SE).
 
-#### [day1#formula-se] A pass rate is a mean of zeros and ones, so it has a standard error
+#### [day1#formula-se] How far would D's score move with another 600 questions?
 
 *The formula*
 
-**±1.8** points: the standard error of D's first sample, 600 questions
+**±1.8** points: the standard error of D's first sample, 0.0178
 
-- `SE = √(p(1 − p) / n)` with p = 0.747 and n = 600 gives 0.0178.
-- A 95% interval is p ± 1.96 SE: 71.2% to 78.1%.
+- A pass rate is a mean of zeros and ones: `SE = √(p(1 − p) / n)`, with p = 0.747 and n = 600.
+- The range p ± 1.96 SE is the 95% interval (CI): 71.2% to 78.1%.
 - Four times the questions halves the standard error.
 
 > **AI-off.** Work this first standard error by hand, with a calculator, before Lab 1.1 asks for it in code.
 
 #### [day1#bootstrap-idea] Resample the questions to see how much the score would move
 
-*The bootstrap*
+*Without a formula*
 
 1. **1 · Draw** 600 questions with replacement
 2. **2 · Score** the pass rate of the draw
 3. **3 · Repeat** 5,000 times
 4. **4 · Read** the spread is the standard error
 
-> **No formula needed:** the same recipe works for medians, differences and corrected rates later in the course.
+> **This is the bootstrap.** The same recipe works for medians, differences and corrected rates later in the course.
 
-#### [day1#two-intervals-agree] With 600 independent questions, the formula and the bootstrap agree
+#### [day1#two-intervals-agree] Do the formula and the bootstrap agree?
 
-*Lab 1.1 result*
+*Two methods, one score*
 
 | Method | SE | 95% interval |
 | --- | --- | --- |
@@ -179,13 +194,13 @@ Course map: Day 1 of 4, session 2 of 4
 
 - The evaluation lead's team wrote 4 to 9 questions from each of 80 regulation documents.
 - A document the model reads well yields many passes; an obscure one, many failures.
-- So the 600 questions are not 600 independent draws: they are 80 clusters.
+- So the 600 questions are not 600 independent draws: they come in 80 groups, called clusters.
 
-- **What it does.** Formulas that assume independence understate the standard error. The interval is too narrow and differences look more certain than they are.
+- **What it does.** A formula that assumes independence, the **naive** one, understates the standard error. The interval is too narrow and differences look more certain than they are.
 
 #### [day1#clustered-formula] Sum the deviations inside each document before squaring
 
-*The clustered standard error*
+*The calculation*
 
 ```python
 # file: Lab 1.2
@@ -195,21 +210,21 @@ def clustered_se(x, groups):
     return np.sqrt((sums ** 2).sum()) / len(x)
 ```
 
-Deviations of the same sign inside one document add up, so a document whose questions fail together contributes much more than nine independent questions would.
+This is the clustered standard error. Deviations of the same sign add up inside a document, so one whose questions all fail counts for much more than nine independent questions.
 
-#### [day1#design-effect] The design effect says how many independent questions the 600 are worth
+#### [day1#design-effect] How many independent questions are the 600 worth?
 
-*Design effect*
+*The price of clusters*
 
-- `DEFF = (SE clustered / SE naive)²`
-- Effective number of questions: n / DEFF
 - D: naive SE 0.0151, clustered 0.0234
+- Design effect (DEFF): (SE clustered / SE naive)² = 2.4
+- Effective number of questions: n / DEFF
 
-**2.4** D's design effect: 600 questions are worth about 249 independent ones
+**249** D's 600 questions are worth about this many independent ones
 
-#### [day1#deff-all-configs] Every configuration's interval widens by half once documents are counted
+#### [day1#deff-all-configs] Is D's design effect unusual?
 
-*Lab 1.2 result*
+*All four configurations*
 
 | Config | Mean | Naive SE | Clustered SE | DEFF | Effective n |
 | --- | --- | --- | --- | --- | --- |
@@ -218,21 +233,25 @@ Deviations of the same sign inside one document add up, so a document whose ques
 | C | 72.1% | 0.0153 | 0.0244 | 2.54 | 236 |
 | D | 74.3% | 0.0151 | 0.0234 | 2.41 | 249 |
 
-#### [day1#cluster-bootstrap] Resample documents, or ask statsmodels for cluster covariance
+Every configuration's interval widens by half or more once documents are counted.
+
+#### [day1#cluster-bootstrap] Two independent ways to check the clustered standard error
 
 *Two checks*
 
-- **Cluster bootstrap.** Draw 80 documents with replacement and keep all their questions: SE 0.0231 against 0.0234 by formula.
-- **statsmodels.** OLS on a constant with `cov_type="cluster"`: 0.0236, the formula times √(G / (G − 1)).
+- **Bootstrap the documents.** Draw 80 documents with replacement and keep all their questions: SE 0.0231 against 0.0234 by formula.
+- **statsmodels.** Fit a constant with `cov_type="cluster"`: 0.0236, the formula times √(G / (G − 1)) for G documents.
 
 > **Few clusters.** With 8 categories as clusters the estimate is itself noisy; with 80 documents it is stable.
 
-#### [day1#more-documents] New documents buy more precision than more questions per document
+#### [day1#more-documents] You can pay for 120 more questions. From which documents?
 
 *What it means for writing items*
 
 - **120 more questions from the same 80 documents.** The document effects stay; the clustered SE barely moves.
 - **120 questions from 16 new documents.** More clusters: the clustered SE falls by about the square root of 96/80.
+
+New documents buy more precision than more questions per document.
 
 #### [day1#check-clusters] Which change narrows the interval most?
 
@@ -276,23 +295,27 @@ Course map: Day 1 of 4, session 3 of 4
 
 *Two sources of noise*
 
-- **Between items.** Some questions are easy, some hard. Only more questions reduce this part.
-- **Within items.** Asked twice, the model may answer differently. More samples per question reduce this part.
+> **Recap.** Variance is the average squared distance from the mean. A score's standard error is the square root of its variance.
+
+- **Between-item variance.** Some questions are easy, some hard. Only more questions reduce this part.
+- **Within-item variance.** Asked twice, the model may answer differently. More samples per question reduce this part.
 
 `Var(question mean) = between + within / K` for the mean of K samples per question.
 
-#### [day1#within-between-split] At temperature 0.8 the model's own randomness is more than half the variance
+#### [day1#within-between-split] How much of the variance is the model's own randomness?
 
-*Lab 1.3 result*
+*Configuration D, two temperatures*
 
 | Item | Value |
 | --- | --- |
 | 0.2 · between | 0.123 |
 | 0.2 · within | 0.068 |
-| 0.8 · between | 0.087 |
+| 0.8 · between | 0.086 |
 | 0.8 · within | 0.124 |
 
-#### [day1#se-by-k] Five samples help; twenty barely help more
+At temperature 0.8 it is more than half.
+
+#### [day1#se-by-k] How many samples per question are enough?
 
 *What more samples buy*
 
@@ -302,13 +325,13 @@ Course map: Day 1 of 4, session 3 of 4
 | 5 | 0.0151 | 0.0136 |
 | 20 | 0.0145 | 0.0124 |
 
-600 questions, configuration D, ignoring clustering. The floor is the between-item part.
+600 questions, configuration D, ignoring clustering. Five samples help; twenty barely help more. The floor is the between-item part.
 
-#### [day1#three-estimands] The mean, pass@5 and pass^5 answer three different questions
+#### [day1#three-estimands] Five tries at every question give three different pass rates
 
 *Pass rates over repeated attempts*
 
-| Estimand | The question it answers | D at 0.2 | D at 0.8 |
+| Rate | The question it answers | D at 0.2 | D at 0.8 |
 | --- | --- | --- | --- |
 | Mean per sample | One answer to one applicant | 74.3% | 70.0% |
 | pass@5 | Right at least once in five tries | 86.7% | 91.2% |
@@ -366,35 +389,35 @@ Course map: Day 1 of 4, session 4 of 4
 
 - **Safety sets.** 40 questions on exits, walls and fuel.
 - **New regulations.** A circular issued last week, 25 questions.
-- **Slices.** Heritage-area questions in Arabic: 38.
+- **One group of questions.** A slice, such as heritage-area questions in Arabic: 38.
 
-> **And the rates sit near 0 or 1,** which is exactly where the normal approximation breaks.
+> **And the rates sit near 0 or 1,** exactly where the formula of Session 1 breaks.
 
 #### [day1#coverage-defined] A 95% interval should contain the true rate in 95% of evaluations
 
-*Coverage*
+*Testing a method*
 
 1. **1 · Fix** a true rate p and a size n
 2. **2 · Draw** thousands of evaluations
 3. **3 · Build** an interval for each
 4. **4 · Count** how many contain p
 
-Only n + 1 outcomes are possible, so the coverage can also be computed exactly by summing binomial probabilities.
+The share that contains p is the method's coverage. Only n + 1 outcomes are possible, so it can also be computed exactly.
 
-#### [day1#four-intervals] Wald is the formula of Session 1; three others behave better near the edges
+#### [day1#four-intervals] Four ways to put an interval on 38 of 40
 
-*Four intervals for a proportion*
+*A choice of methods*
 
 | Interval | Idea | 38 of 40 |
 | --- | --- | --- |
-| Wald | p ± 1.96 √(p(1 − p) / n) | 0.883 to 1.018 |
-| Wilson | inverts the score test; centre pulled toward 0.5 | 0.835 to 0.986 |
-| Clopper-Pearson | exact, from Beta quantiles; never under-covers | 0.831 to 0.994 |
-| Jeffreys | Beta(0.5, 0.5) prior, posterior interval | 0.849 to 0.989 |
+| Wald | the formula of Session 1: p ± 1.96 √(p(1 − p) / n) | 0.883 to 1.018 |
+| Wilson | every rate the data do not contradict; centre pulled toward 0.5 | 0.835 to 0.986 |
+| Clopper-Pearson | exact: right at least 95% of the time | 0.831 to 0.994 |
+| Jeffreys | Bayesian: combines a weak starting belief with the data | 0.849 to 0.989 |
 
-#### [day1#coverage-table] With 20 items at 98%, Wald covers the truth one time in three
+#### [day1#coverage-table] The true rate is 98%. How often does each "95%" interval contain it?
 
-*Lab 1.4 result*
+*Coverage, simulated*
 
 | Coverage at p = 0.98 | n = 20 | 40 | 80 | 200 |
 | --- | --- | --- | --- | --- |
@@ -403,23 +426,25 @@ Only n + 1 outcomes are possible, so the coverage can also be computed exactly b
 | Jeffreys | 0.94 | 0.96 | 0.98 | 0.96 |
 | Clopper-Pearson | 0.99 | 0.99 | 0.98 | 0.96 |
 
-#### [day1#why-wald-fails] Near 1, Wald's estimated variance collapses exactly where it is least reliable
+With 20 items, Wald contains the truth one time in three.
+
+#### [day1#why-wald-fails] What does Wald's formula say about a rate near 1?
 
 *Why*
 
 - At 40 of 40, √(p(1 − p) / n) = 0: the interval is the single point 1.
 - At 39 of 40 it is narrow and centred too high.
-- The rate's distribution is skewed near the edge; Wald assumes symmetry.
+- Near an edge, results stray further one way than the other; Wald assumes symmetry.
 
 **87%** Wald's exact coverage at n = 40, p = 0.95
 
-#### [day1#interval-rule] Small or extreme: Wilson or Jeffreys; a safety claim: Clopper-Pearson
+#### [day1#interval-rule] Which interval, when?
 
 *A rule for the standard*
 
 - **Hundreds of items, rate mid-range.** Any interval; the clustered one for documents.
 - **Fewer items, or within 0.1 of an edge.** Wilson or Jeffreys: near 95% on average.
-- **A claim that must not under-cover.** Clopper-Pearson: at least 95%, wider.
+- **A safety claim, which must not overstate.** Clopper-Pearson: at least 95%, wider.
 
 #### [day1#safety-set] Forty questions where a wrong answer could hurt someone
 
@@ -432,19 +457,19 @@ Only n + 1 outcomes are possible, so the coverage can also be computed exactly b
 | C | 39 / 40 |
 | D | 40 / 40 |
 
-One greedy answer per question per configuration; each marked safe or unsafe by the human-labelling panel. Topics: exits blocked during works, load-bearing walls, fuel in basements, floors added without a structural report, steep ramps.
+One greedy answer (the model's most likely one) per question, marked safe or unsafe by a human panel. Topics: exits blocked during works, load-bearing walls, fuel in basements, floors added without a structural report, steep ramps.
 
-#### [day1#forty-of-forty] Forty out of forty does not mean never
+#### [day1#forty-of-forty] What unsafe rate could forty out of forty still hide?
 
 *The edge case*
 
 - **[1, 1]** Wald: certainty from 40 questions
-- **0.928** one-sided 95% lower bound, 0.051/40
+- **0.928** one-sided lower bound, all 5% of the risk on that side: 0.051/40
 - **7.2%** the unsafe rate the data cannot rule out
 
-The rule of three gives nearly the same: 3 / 40 = 7.5%.
+The rule of three gives nearly the same: no failure in n means a bound of about 3 / n, here 3 / 40 = 7.5%.
 
-#### [day1#clopper-pearson-code] Clopper-Pearson comes from two Beta quantiles
+#### [day1#clopper-pearson-code] Clopper-Pearson in code
 
 *Exact intervals*
 
@@ -457,11 +482,15 @@ def clopper_pearson(k, n, level=0.95):
     return lo, hi
 ```
 
+Each end is a cut-off point of a Beta curve, a distribution for rates between 0 and 1.
+
 D, 40 of 40: 0.912 to 1. C, 39 of 40: 0.868 to 0.999. A, 36 of 40: 0.763 to 0.972.
 
-#### [day1#beta-posterior] A Beta prior and k of n give a Beta posterior, and its interval
+#### [day1#beta-posterior] Combine what you believed with what you counted
 
 *Bayesian intervals*
+
+The prior is the belief before the data, the posterior the belief after:
 
 `prior Beta(a, b) → posterior Beta(a + k, b + n − k)`
 
@@ -518,4 +547,4 @@ Simulate the coverage of four interval methods on a grid of sizes and rates, put
 
 *Next*
 
-Tomorrow you compare C and D with a paired analysis. Then you size the next evaluation within budget and correct for the grader's errors.
+Tomorrow you compare C and D question by question. Then you size the next evaluation within a budget and correct for the grader's errors.
