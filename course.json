@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-403",
   "code": "DS-403",
-  "version": "2027.3.1",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
@@ -26,7 +26,7 @@
     "Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation",
     "Computes bootstrap intervals and paired tests in code",
     "Reads item-level logs of a language model's answers: question, sample and grader verdict",
-    "Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Pre-work: three hours on the bootstrap and power by simulation, with an entry quiz; see labs/README.md."
+    "Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Run 00_setup_check before Day 1; see labs/README.md."
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/ds-403/",
@@ -87,7 +87,7 @@
     "summary": "The case organisation is a fictional regional authority that issues building and construction permits. Its question assistant answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, the examples used to tune D, a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria, eight past releases of the question assistant with an A/A run, and the records of the authority's twelve AI systems. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, score safety, audit the leaderboard, set and back-test release criteria, tier the authority's systems and brief the release board. All data is synthetic and generated with a fixed seed; no model produced the logs."
   },
   "format": "intensive",
-  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
   "hours": {
     "instruction": 6,
     "lab": 7,

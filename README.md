@@ -9,7 +9,7 @@ Treat every evaluation of an AI system as an experiment and carry it to a releas
 
 Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ds-403/
 <!-- /academy:title -->
@@ -89,9 +89,13 @@ An evaluation report and release recommendation on two or more open-weight confi
 
 The starter is in `labs/capstone/`. The rubric: uncertainty and comparison 25, sizing and grader correction 20, release criteria and noise floor 20, tier, evidence and scorecard 20, briefing and reproducibility 15.
 
-**Assessment.** An AI-off supervised check (20%): a clustered standard error by hand, paired or unpaired, reading a release decision (a sizing plan or a back-test call). The capstone repository (60%). The live review: the briefing, then a challenge to one statistical choice (20%). Passing: 70% overall, with at least 60% on the capstone rubric and on the supervised check.
+**Assessment.** The capstone repository (75%). The live review: the briefing, then a challenge to one statistical choice (25%). Passing: 70% overall, with at least 60% on the capstone rubric.
 
-**AI use.** AI-off for the supervised check and the first standard error, done by hand. In labs an AI tutor may give hints, not finished code. In the capstone AI assistance is allowed, and every output relied on is checked in a verification note.
+**AI use.** AI-off for the first standard error, done by hand. In labs an AI tutor may give hints, not finished code. In the capstone AI assistance is allowed, and every output relied on is checked in a verification note.
+
+## Before Day 1
+
+Revise four topics the course assumes: bootstrap intervals, paired tests, power by simulation, and reading item-level logs of a language model's answers. Run `labs/00_setup_check.ipynb` once. Then try some questions on the [practice page](https://sdaiaacademy.github.io/ds-403/practice.html) as a self-check: no marks.
 
 ## Prerequisites
 

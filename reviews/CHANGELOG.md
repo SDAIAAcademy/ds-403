@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The course promises only what it has. No topic, lab, data, outcome or answer changes.
+
+- Removed: the supervised check, which had no paper in the course, and its slide `supervised-check` in the capstone deck. Its 20% of the marks goes to the other two parts in proportion: the capstone repository is now 75% (was 60%) and the live review 25% (was 20%). The points inside the rubric are unchanged.
+- Changed: passing is 70% overall and at least 60% on the capstone rubric. The second floor, 60% on the supervised check, goes with the check. AI stays off for the first standard error, done by hand.
+- Changed: the half hour of the check on the capstone day goes to questions on the rubric and the challenge.
+- Replaced: "guided pre-work" and its entry quiz, which had no file, with a short list in the README of what to revise before Day 1.
+
 ## 2027.3.1 (2026-12-20)
 
 Corrections after a check of the course's figures against full runs of the labs. No key, score or lab computation changed.

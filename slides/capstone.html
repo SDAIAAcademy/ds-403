@@ -6,11 +6,11 @@
   <div class="kicker">Capstone</div>
   <h2>How the capstone day runs</h2>
   <div class="agenda">
-    <div class="item now"><div><b>Supervised check and final prep</b><small>AI-off on paper, then the rubric and a last rehearsal</small></div></div>
+    <div class="item now"><div><b>Questions and final prep</b><small>the rubric, your questions, then a last rehearsal</small></div></div>
     <div class="item"><div><b>Reviews</b><small>each one timed, the assessor's challenge inside</small></div></div>
     <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, what next</small></div></div>
   </div>
-  <aside class="notes">The repositories were submitted before today: check every link, and the date of the plan.json commit (plan and release criteria) against the first commit of logs, before the room fills. The supervised check comes first, while no laptop is open.</aside>
+  <aside class="notes">The repositories were submitted before today: check every link, and the date of the plan.json commit (plan and release criteria) against the first commit of logs, before the room fills. Before the rehearsal, give up to thirty minutes to questions on the rubric and the challenge.</aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
@@ -24,7 +24,7 @@
     <div class="row"><span>Briefing and reproducibility</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
   </div>
   <div class="callout tip mt"><b>Two or more open-weight configurations, each measured.</b> A claim without an interval is a plan, not a result.</div>
-  <aside class="notes"><p>Full marks, criterion by criterion. Uncertainty and comparison: clustered intervals with design effects, a paired difference against the minimum effect, an adjusted family when there are more than two configurations, and a plan.json committed before the first log. Sizing and grader correction: formula and simulation agree and the cost is stated against a budget; sensitivity and specificity per language from the participant's own labels, with corrected scores whose intervals carry the calibration's uncertainty. Release criteria and noise floor: blocking and advisory checks with margins and a safety floor, committed with the plan, applied as written, and margins compared with the half-width of an A/A run of the baseline. Tier, evidence and scorecard: the system's tier from impact, autonomy and reach, the evidence that tier requires, and a one-page scorecard that leads with the decision and shows every slice with its interval. Briefing and reproducibility: a five-minute briefing in the board's order, every number on the page, and one command that rebuilds every number.</p><p>The rubric is 60% of the grade; the supervised check and the review are 20% each. Passing needs 70% overall and at least 60% on the rubric and on the check.</p></aside>
+  <aside class="notes"><p>Full marks, criterion by criterion. Uncertainty and comparison: clustered intervals with design effects, a paired difference against the minimum effect, an adjusted family when there are more than two configurations, and a plan.json committed before the first log. Sizing and grader correction: formula and simulation agree and the cost is stated against a budget; sensitivity and specificity per language from the participant's own labels, with corrected scores whose intervals carry the calibration's uncertainty. Release criteria and noise floor: blocking and advisory checks with margins and a safety floor, committed with the plan, applied as written, and margins compared with the half-width of an A/A run of the baseline. Tier, evidence and scorecard: the system's tier from impact, autonomy and reach, the evidence that tier requires, and a one-page scorecard that leads with the decision and shows every slice with its interval. Briefing and reproducibility: a five-minute briefing in the board's order, every number on the page, and one command that rebuilds every number.</p><p>The rubric is 75% of the grade and the live review 25%. Passing needs 70% overall and at least 60% on the rubric.</p></aside>
 </section>
 
 <section class="slide" id="format" data-label="Format">
@@ -50,7 +50,7 @@
     <div class="step c-coral frag" data-frag="b"><b>Re-run</b>analyze.py on the changed input, on screen</div>
   </div>
   <div class="callout tip mt frag" data-frag="c"><b>What earns the marks.</b> A prediction with a reason, then an honest reading of the re-run, whichever way it went.</div>
-  <aside class="notes"><p>Press 1: the prediction. Press 2: the re-run. Press 3: what is scored. Pick the change from the repository: drop the document with the most questions, or the one where the configurations differ most; or move the minimum effect or a non-inferiority margin just past the end of the paired interval, so the verdict or the criteria's decision should change. Score the reasoning (fewer clusters, a wider interval; a stricter threshold, the same interval, another verdict), not whether the guess was exact. This is the 20% live review.</p></aside>
+  <aside class="notes"><p>Press 1: the prediction. Press 2: the re-run. Press 3: what is scored. Pick the change from the repository: drop the document with the most questions, or the one where the configurations differ most; or move the minimum effect or a non-inferiority margin just past the end of the paired interval, so the verdict or the criteria's decision should change. Score the reasoning (fewer clusters, a wider interval; a stricter threshold, the same interval, another verdict), not whether the guess was exact. This is the live review, 25% of the grade.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -68,18 +68,6 @@
     <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
   </table>
   <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
-</section>
-
-<section class="slide" id="supervised-check" data-label="The supervised check" data-lo="LO1">
-  <div class="kicker">First, AI-off · 30 minutes · 20%</div>
-  <h2>The supervised check: three tasks on paper</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>A clustered standard error</h4><p class="small mb0">From a short table of per-document sums, by hand, with the design effect it implies.</p></div>
-    <div class="card c-cyan"><h4>Paired or unpaired</h4><p class="small mb0">Two designs described in words: choose the analysis and say which interval is narrower.</p></div>
-    <div class="card c-coral"><h4>Read a release decision</h4><p class="small mb0">A sizing plan or a back-test call: is it right, and what is missing.</p></div>
-  </div>
-  <div class="callout note mt"><b>Calculators allowed; laptops and phones closed.</b> At least 60% here is needed to pass.</div>
-  <aside class="notes"><p>Use a paper from the private exam set, not the practice bank: the bank is published with the course. Collect the papers before any laptop opens. Mark them during the reviews and return the scores with the rubric.</p></aside>
 </section>
 
 <section class="slide dark" id="final-prep" data-label="Before the first presentation">
