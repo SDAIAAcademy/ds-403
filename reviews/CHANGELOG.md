@@ -2,7 +2,7 @@
 
 ## 2027.3.0 (2026-12-20)
 
-The slides are easier to follow in the room. Day 1 opens with a course map and a one-slide refresher. Every new term is defined in one line before a slide uses it, short recaps sit just before they are needed, and most content slides build in steps so that the room can answer before the slide does. The notes say what each press shows and what to ask. The numbers, the checkpoints, the practice bank and the lab code are unchanged; four text passages in Labs 3.3, 3.4 and 4.4 no longer assume another course.
+The slides are easier to follow in the room. Day 1 opens with a course map and a one-slide refresher. Every new term is defined in one line before a slide uses it, short recaps sit just before they are needed, and most content slides build in steps so that the room can answer before the slide does. The notes say what each press shows and what to ask. The checkpoints, the practice bank, the lab code and the measured numbers are unchanged. One derived figure is corrected: without pairing, the three-point gain needs 5,982 questions per configuration (was 5,826), using each score's own design effect. Also, four text passages in Labs 3.3, 3.4 and 4.4 no longer assume another course.
 
 ## 2027.2.0 (2026-12-15)
 

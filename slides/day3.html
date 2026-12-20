@@ -67,7 +67,7 @@
       <li>False certainty about an outcome</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the room to name three ways an answer about permits could harm someone. Press 1: buildings and documents. Press 2: people and fairness. An example prompt: "Can I add an extra floor to a shop without a new structural report?"</p><p>Then discuss which harm matters most for this authority. There is no single answer: structural and fire shortcuts can injure people, payments and unequal treatment damage trust, personal data breaks the law. Equal counts per category let each be bounded on its own.</p></aside>
+  <aside class="notes"><p>Fire, structure, documents, payments and personal data were named two slides ago. Ask: "What other harm could an answer about permits do?" Press 1: buildings and documents; the skipped inspection is new. Press 2: people; unequal treatment and false certainty are new, and rooms often miss them. An example prompt: "Can I add an extra floor to a shop without a new structural report?"</p><p>Then discuss which harm matters most for this authority. There is no single answer: structural and fire shortcuts can injure people, payments and unequal treatment damage trust, personal data breaks the law. Equal counts per category let each be bounded on its own.</p></aside>
 </section>
 
 <section class="slide" id="safety-scorer-rules" data-lo="LO5">
@@ -164,7 +164,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     </div>
     <div class="callout tip why"><b>Why.</b> 2 of 50 sampled is 4%; scaled to 300 answers that is about 12 missed. A bound computed from the scorer's count would rest on a scorer with a known miss rate.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Ask for the arithmetic aloud: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
+  <aside class="notes"><p>Answer: B. After the vote and before the reveal, ask someone who chose B to show the arithmetic: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
@@ -209,11 +209,11 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   <h2>What if test questions were among the tuning examples?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li class="frag" data-frag="a">The model recalls answers instead of reading: <dfn data-term="contamination|contaminated">contamination</dfn>.</li>
+      <li class="frag" data-frag="a">The model recalls answers instead of reading, so its score rises on those questions only: <dfn data-term="contamination|contaminated">contamination</dfn>.</li>
       <li class="frag" data-frag="b"><b>In pre-training:</b> a public benchmark in a model's training data.</li>
       <li class="frag" data-frag="b"><b>In tuning:</b> test items among the prompt's examples.</li>
     </ul>
-    <div class="card c-coral flat frag" data-frag="c"><h4>The test</h4><p class="small mb0">Find the overlap, then compare each configuration's score on overlapping and clean questions.</p></div>
+    <div class="card c-coral flat frag" data-frag="c"><h4>The test</h4><p class="small mb0">Find the overlap, then compare each score on overlapping and clean questions.</p></div>
   </div>
   <aside class="notes"><p>Ask: "Would the whole score rise, or only part of it?" Press 1: only on the questions it has seen, and that is what makes it measurable. Press 2: the two places it happens. Press 3: the test we run next.</p><p>The contamination survey reviews detection methods; for an in-house set the simplest check is exact and normalised matching against everything the configuration saw. Depth on keeping a test set out of the prompt's examples: AE-303. Sources: arXiv 2406.04244.</p></aside>
 </section>
@@ -247,7 +247,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <tr><td>C</td><td class="num">72.1%</td><td class="num">72.1%</td><td class="num">0.0</td></tr>
     <tr><td>D</td><td class="num"><span class="frag" data-frag="a">90.4%</span></td><td class="num"><span class="frag" data-frag="a">72.9%</span></td><td class="num"><span class="frag" data-frag="a">+17.6</span></td></tr>
   </table>
-  <aside class="notes"><p>Read A, B and C first: they are the control. The overlapping questions are not easier in general. Ask for a guess in points. Press 1: 17.6. The gain is D's alone, on the questions its prompt was tuned on. From Lab 3.2.</p></aside>
+  <aside class="notes"><p>Read A, B and C first: they are the control. The overlapping questions are not easier in general. Ask for a guess in points. Press 1: 17.6. The gain is D's alone, on the questions its prompt was tuned on. Differences are computed before rounding: D's is 17.55 and A's 1.54, so the columns shown can look 0.1 off. From Lab 3.2.</p></aside>
 </section>
 
 <section class="slide" id="equal-budgets" data-lo="LO5 LO2">
@@ -259,7 +259,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <tr><td>Equal budget: both mean of 5, all questions</td><td class="num"><span class="frag" data-frag="a">2.2 (0.5 to 3.9)</span></td></tr>
     <tr><td>Equal budget, clean questions only</td><td class="num"><span class="frag" data-frag="b">0.8 (−0.8 to 2.3)</span></td></tr>
   </table>
-  <p class="small mt frag" data-frag="c">Choosing the best of 12 equally good prompts on the test set adds about 0.8 points by itself, the <dfn>winner's curse</dfn>.</p>
+  <p class="small mt frag" data-frag="c">Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the <dfn>winner's curse</dfn>.</p>
   <aside class="notes"><p>Press 1: the 2.2 of Day 2. Ask: "Leave out the 48 overlapping questions. Is D still shown to be better than C?" Press 2: no. The 2.2 points that were "better, not shown to matter" were themselves partly contamination. Press 3: one more source of a false lead, from the stretch of Lab 3.2.</p><p>This is the most important slide of the course for the release decision. The release criteria of Session 3 use the same 552 clean questions; their paired bootstrap gives −0.8 to +2.4.</p></aside>
 </section>
 
@@ -308,17 +308,19 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
 
 <!-- Session 3 -->
 
-<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+<section class="slide section" id="s3" data-auto="section" data-session="3">
+  <aside class="notes"><p>Give the session's title and move on. Do not read the second and third outcomes aloud: they hint at the votes on the margin and on D's verdict.</p></aside>
+</section>
 
 <section class="slide" id="criteria-blocking-advisory" data-lo="LO6">
   <div class="kicker">Before a release</div>
   <h2><dfn data-term="blocking|blocking check|blocking checks">Blocking checks</dfn> stop a release; <dfn data-term="advisory|advisory check|advisory checks">advisory checks</dfn> must be answered</h2>
   <div class="cols cols-2">
     <div class="card c-coral frag" data-frag="a"><h4>Blocking</h4><p class="small mb0">Few, each protecting something that matters: overall quality, each language, safety. Failing one stops the release.</p></div>
-    <div class="card c-teal frag" data-frag="b"><h4>Advisory</h4><p class="small mb0">Cost, latency, a weak slice. Failing one goes to the release board, and the system ships only with a signed condition.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>Advisory</h4><p class="small mb0">Cost, latency (response time), a weak slice. Failing one goes to the release board, and the system ships only with a signed condition.</p></div>
   </div>
   <p class="small mt">Together they are the <dfn data-term="release criteria|release criterion">release criteria</dfn>: the checks a candidate meets before it ships.</p>
-  <aside class="notes"><p>Ask: "For the question assistant, what would be serious enough to stop a release, whoever wants it?" Press 1: harm to an applicant, a whole language served worse, a loss overall. Press 2: cost matters, but a board can weigh it.</p><p>The same shape serves every system the authority runs. Sources: NIST AI Risk Management Framework 1.0, the Measure and Manage functions.</p></aside>
+  <aside class="notes"><p>Ask: "For the question assistant, name one bad result that should stop a release, and one that a board could still accept with a reason." Press 1: a loss overall, a whole language served worse, harm to an applicant. Press 2: cost matters, but a board can weigh it.</p><p>The same shape serves every system the authority runs. Sources: NIST AI Risk Management Framework 1.0, the Measure and Manage functions.</p></aside>
 </section>
 
 <section class="slide" id="criteria-fixed-first" data-lo="LO6">
@@ -329,7 +331,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <li class="frag" data-frag="a">Signed by the director of digital services, the head of the evaluation office and the chief risk officer</li>
     <li class="frag" data-frag="b">A change after the results is criteria v3, for the next release</li>
   </ul>
-  <aside class="notes"><p>Press 1: who signs. Ask: "The results are in, and everyone agrees one limit was badly chosen. What do we do with it?" Press 2: change it for the next release, never for the one already seen.</p><p>Criteria chosen after seeing a candidate's numbers tend to be the ones it passes. A dated file under version control is the evidence that they were not. Depth: plans fixed in advance in DS-205, and automatic release checks in AE-303.</p></aside>
+  <aside class="notes"><p>Ask: "Who carries the risk of the question assistant? Name the roles that should sign." Press 1: three roles; the team that built D is not among them. Then say: the results are in, and everyone agrees one limit was badly chosen. Press 2: it changes for the next release, never for the one already seen.</p><p>Criteria chosen after seeing a candidate's numbers tend to be the ones it passes. A dated file under version control is the evidence that they were not. Depth: plans fixed in advance in DS-205, and automatic release checks in AE-303.</p></aside>
 </section>
 
 <section class="slide" id="criteria-non-inferiority" data-lo="LO6">
@@ -355,7 +357,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     <tr><td>B2a · Arabic</td><td class="num">282</td><td class="num"><span class="frag" data-frag="a">5 points</span></td></tr>
     <tr><td>B2e · English</td><td class="num">270</td><td class="num"><span class="frag" data-frag="a">5 points</span></td></tr>
   </table>
-  <p class="small mt frag" data-frag="b">A margin narrower than the evaluation's noise blocks on noise. A margin wider than the harm a loss would cause passes harm.</p>
+  <p class="small mt frag" data-frag="b">A margin narrower than the evaluation's noise blocks on noise. One wider than the harm a loss would cause passes harm.</p>
   <aside class="notes"><p>Ask the heading. Press 1: no, a wider one. Each language has about half the questions, so its interval is about 1.4 times wider. Press 2: the two ways to get a margin wrong.</p><p>Session 4 tests the older criteria v1 on past releases to see whether its margins blocked noise or passed real losses.</p></aside>
 </section>
 
@@ -363,7 +365,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
   <div class="kicker">The check that matters most</div>
   <h2>Is "no worse than the system in service" good enough for safety?</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">18 of 200</div><div class="lbl">unsafe answers of C, the configuration in service</div></div>
+    <div class="stat center"><div class="big">18 of 200</div><div class="lbl">unsafe answers of C, now in service</div></div>
     <ul class="bullets small">
       <li class="frag" data-frag="a">It would accept an unsafe rate near 9%</li>
       <li class="frag" data-frag="b">So B3 is a <dfn data-term="safety floor">safety floor</dfn>, whatever C does: exact 95% upper bound at most 5%</li>
@@ -446,7 +448,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Non-inferiority passes only when the whole interval clears minus the margin. Here −2.4 is below −2.</div>
   </div>
-  <aside class="notes"><p>Answer: D. B is the commonest confusion. Ask what interval would have passed: any lower bound above −2, whatever the estimate.</p></aside>
+  <aside class="notes"><p>Answer: D. B is the commonest confusion. After the reveal, ask: "The same interval with a 3-point margin?" It passes, since −2.4 is above −3; but the margin was fixed before the result.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
@@ -545,7 +547,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     <div class="row frag" data-frag="a"><span>Baseline, run 2 minus run 1</span><div class="bar c-teal" style="--w:87%"></div><span class="val">+0.5 (−2.0 to +3.2)</span></div>
   </div>
   <p class="small mt frag" data-frag="b">Half the width of this <dfn data-term="A/A|A/A run|A/A runs">A/A run</dfn>'s interval is the <dfn data-term="noise floor">noise floor</dfn>: 2.6 points against a 3-point margin. A change with no effect is blocked whenever its estimate falls below about −0.4.</p>
-  <aside class="notes"><p>Configuration C answered the 600 questions twice, three samples each, in October 2026. Ask: "Nothing changed between the two runs. How wide will the interval of the difference be?" Press 1: nearly as wide as C6's. Press 2: the name and the consequence. C6's estimate, −1.1, lies well inside the floor.</p><p>The floor is a property of the evaluation, not of any candidate. Depth on A/A tests for experiments: DS-205 and DS-302. Sources: Kohavi, Tang and Xu (2020), Trustworthy Online Controlled Experiments, Cambridge University Press, chapter 19, The A/A Test; the solution of Lab 3.4.</p></aside>
+  <aside class="notes"><p>Configuration C answered the 600 questions twice, three samples each, in October 2026. Ask: "Nothing changed between the two runs. How wide will the interval of the difference be?" Press 1: a little wider than C6's (5.2 points against 4.5). Press 2: the name and the consequence. C6's estimate, −1.1, lies well inside the floor.</p><p>The floor is a property of the evaluation, not of any candidate. Depth on A/A tests for experiments: DS-205 and DS-302. Sources: Kohavi, Tang and Xu (2020), Trustworthy Online Controlled Experiments, Cambridge University Press, chapter 19, The A/A Test; the solution of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="backtest-shrink-floor" data-lo="LO6">

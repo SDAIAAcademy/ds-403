@@ -268,7 +268,7 @@
     <div class="card c-coral"><h4><dfn data-term="within-item variance|within-item">Within-item variance</dfn></h4><p class="small mb0">Asked twice, the model may answer differently. <span class="frag" data-frag="a">More samples per question reduce this part.</span></p></div>
   </div>
   <p class="small mt frag" data-frag="b"><code>Var(question mean) = between + within / K</code> for the mean of K samples per question.</p>
-  <aside class="notes"><p>Ask: "We ask each question five times instead of once. Which of the two parts gets smaller?" Press 1: only the second. Press 2: the same thing as a formula.</p><p>Miller's paper recommends resampling each question several times when the model is sampled with a nonzero temperature: it removes part of the noise for free compared with writing questions. Today's lab measures how big that part is. Sources: arXiv 2411.00640.</p></aside>
+  <aside class="notes"><p>Press 1: what reduces each part; more samples touch only the second. Ask: "We ask each question five times instead of once. How much smaller does the second part get?" Press 2: the formula divides it by K, so to a fifth; the first part does not move.</p><p>Miller's paper recommends resampling each question several times when the model is sampled with a nonzero temperature: it removes part of the noise for free compared with writing questions. Today's lab measures how big that part is. Sources: arXiv 2411.00640.</p></aside>
 </section>
 
 <section class="slide" id="within-between-split" data-lo="LO1">
@@ -333,7 +333,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> More samples reduce only the within / K term; the between-item term, 0.123 here, stays, so the SE goes from 0.0151 to 0.0145.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Ask a participant to compute the two SEs aloud from the table on the previous slides.</p></aside>
+  <aside class="notes"><p>Answer: A. After the reveal, ask a participant to show on the board where 0.0145 comes from: 0.123 plus 0.068 over 20 is 0.1264; divide by 600 and take the square root.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
