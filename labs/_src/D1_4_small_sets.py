@@ -45,7 +45,7 @@ REF = U.reference("d1_4")
 # ## 1 · Wald and Wilson as functions
 #
 # - **Wald**: $\hat p \pm z\sqrt{\hat p(1-\hat p)/n}$, the formula of Lab 1.1.
-# - **Wilson**: inverts the score test; its centre is pulled toward 0.5.
+# - **Wilson**: inverts the score test; its centre is pulled toward 0.5: $\dfrac{\hat p + z^2/2n}{1 + z^2/n} \pm \dfrac{z}{1 + z^2/n}\sqrt{\dfrac{\hat p(1-\hat p)}{n} + \dfrac{z^2}{4n^2}}$.
 # - **Clopper-Pearson** ("exact"): from Beta quantiles; never covers less than 95%. Given as `U.clopper_pearson`.
 # - **Jeffreys**: the Beta(0.5, 0.5)-prior posterior interval. Given as `U.beta_interval(k, n, 0.5, 0.5)`.
 #

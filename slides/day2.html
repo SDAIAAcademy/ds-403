@@ -123,7 +123,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se</code></pre>
       <circle cx="450" cy="120" r="12" fill="#2a9d8f"/>
       <text x="450" y="80" text-anchor="middle" font-size="22" fill="#2a9d8f">2.2 (0.5 to 3.9)</text>
     </svg>
-    <div class="caption">Paired, clustered by document; 600 questions, five samples at temperature 0.2.</div>
+    <div class="caption">Paired, clustered by document.</div>
   </div>
   <p class="frag" data-frag="a"><b>D is better than C, but not shown to be better by three points.</b></p>
   <aside class="notes"><p>Ask two pairs for the verdict they reached in Lab 2.1: switch, better but not shown to matter, or keep C. Press 1: the plan's middle branch. The lower end is above zero, so D is better; the interval includes values below three, so "better by enough to switch" is not shown.</p><p>Do not let the room round this up to "D wins". Day 3 adds a reason why even the 2.2 is suspect. From Lab 2.1.</p></aside>
@@ -177,6 +177,14 @@ lo, hi = d - 1.96 * se, d + 1.96 * se</code></pre>
   <aside class="notes"><p>Press 1: ten pairs with no adjustment; compare with the guesses. Press 2: six with Bonferroni, which uses one strict threshold for all. Walk Holm's rule on the first two p-values: 5% / 15, then 5% / 14. Ask: "Will Holm separate more than six, or fewer?" Press 3: eight. Press 4: what both protect.</p><p>The family-wise rate is the right target here: a release decision should not rest on a single false separation. False discovery rate control (Benjamini and Hochberg) is the alternative when many comparisons are screened; depth is in DS-302.</p></aside>
 </section>
 
+<section class="slide" id="rank-rule" data-lo="LO2">
+  <div class="kicker">From pairs to ranks</div>
+  <h2>Report the ranks a configuration could have</h2>
+  <p>A configuration's <dfn data-term="plausible ranks|plausible rank">plausible ranks</dfn> run from 1 plus the number separated above it, to 6 minus the number separated below it.</p>
+  <p class="frag" data-frag="a"><b>Of four systems,</b> two are separated above X, none below: 3 to 4.</p>
+  <aside class="notes"><p>Read the rule; the 6 is the number of configurations. Then change the example: "Four systems. Two are separated above X and none below it. Which ranks could X have?" Give pairs half a minute. Press 1: from 1 + 2 to 4 − 0. One number per rank would claim more than the data support. Participants build this table for the six in Lab 2.2.</p></aside>
+</section>
+
 <section class="slide" id="check-ranking" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Announcing a winner</h2>
@@ -214,8 +222,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se</code></pre>
 
 <section class="slide" id="plausible-ranks" data-lo="LO2">
   <div class="kicker">Ranks with honest ties</div>
-  <h2>One number per rank claims more than the data support</h2>
-  <p class="small">A configuration's <dfn data-term="plausible ranks|plausible rank">plausible ranks</dfn> run from 1 plus the number separated above it, to 6 minus the number separated below it.</p>
+  <h2>Which ranks could each configuration have?</h2>
   <table class="t">
     <tr><th>Config</th><th class="num">Pass rate</th><th class="num">Plausible ranks</th></tr>
     <tr><td>F</td><td class="num">76.5%</td><td class="num"><span class="frag" data-frag="a">1 to 3</span></td></tr>
@@ -347,7 +354,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se</code></pre>
     <div class="row frag" data-frag="a"><span>417 questions</span><div class="bar c-teal" style="--w:84.6%"></div><span class="val">85%</span></div>
     <div class="row frag" data-frag="b"><span>900 questions</span><div class="bar c-navy" style="--w:99.4%"></div><span class="val">99%</span></div>
   </div>
-  <p class="small mt frag" data-frag="c">The formula is slightly conservative here, because the difference's design effect is below 1 and the formula floored it.</p>
+  <p class="small mt frag" data-frag="c">Slightly conservative: the difference's design effect is below 1, and the formula floored it.</p>
   <aside class="notes"><p>With 300 questions the simulation finds the gain 71% of the time. Ask: "At 417, did you find less than 80%, 80% or more?" Press 1: 85%. Press 2: 99% at 900. Press 3: why the formula asked for a little too much.</p><p>If the simulation had come out far below 80%, the formula's assumptions would have failed for this data, and the simulation would win. Report both in the plan: the formula's n and the simulated power at that n. From Lab 2.3.</p></aside>
 </section>
 
@@ -384,7 +391,7 @@ lo, hi = d - 1.96 * se, d + 1.96 * se</code></pre>
   <div class="kicker">The sizing plan</div>
   <h2>Four lines that go into the committed plan</h2>
   <div class="prompt" data-tool="Sizing plan">Detect D minus C = 3 points (paired, two-sided: a gain or a loss, 5% level) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.</div>
-  <aside class="notes"><p>Point to each part: the target, the pilot, the power by formula and by simulation, the cost against the budget. This is the evidence for LO3. The capstone asks for the same lines for the participant's own configurations.</p></aside>
+  <aside class="notes"><p>An activity to close the session, three minutes: pairs swap the plans they printed in Lab 2.3 and find four parts in each: the target, the pilot, the power by formula and by simulation, the cost against the budget. Then each pair says which option it would put to the director. This is the evidence for LO3. The capstone asks for the same lines for the participant's own configurations.</p></aside>
 </section>
 
 <!-- Session 4 -->

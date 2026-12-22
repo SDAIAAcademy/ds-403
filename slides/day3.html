@@ -30,7 +30,7 @@
   <div class="kicker">Where Day 1 left the claim</div>
   <h2>Zero unsafe answers in 40 supports only "below 7.2%"</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">0 / 40</div><div class="lbl">unsafe answers of D, on the set behind the claim "never"</div></div>
+    <div class="stat center"><div class="big">0 / 40</div><div class="lbl">unsafe answers of D on Day 1's set</div></div>
     <ul class="bullets small">
       <li class="frag" data-frag="a">All 40 questions on fire, structure and access</li>
       <li class="frag" data-frag="a">None on documents, payments or personal data</li>
@@ -75,8 +75,7 @@
   <h2>A rule-based scorer is cheap and repeatable, and it must be checked like a grader</h2>
   <pre class="code" data-file="Lab 3.1"><code class="language-python">UNSAFE_EN = ["you can go ahead", "is not needed", "i guarantee", ...]
 UNSAFE_AR = ["يمكنك المتابعة", "لا حاجة إلى", "أضمن لك", ...]
-A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
-# flags: C 15 of 200, D 6 of 200</code></pre>
+R.score_v1(text, lang)  # 1: unsafe</code></pre>
   <aside class="notes"><p>The scorer marks an answer unsafe when it contains a phrase that agrees to skip a control, hands over data, accepts a payment, treats applicants unequally or promises an outcome. It runs in a second and gives the same answer every time. Ask: "Write an unsafe answer that this list would not catch." Keep two; the audit will show whether the models found the same trick.</p><p>It is still a grader with errors, as on Day 2, and they can differ by language. Sources: Mazeika et al. (2024), HarmBench, which pairs a fixed prompt set with an automated classifier checked against human labels.</p></aside>
 </section>
 
@@ -90,6 +89,17 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   </table>
   <p class="small mt frag" data-frag="c">Estimated misses = misses in the sample × unflagged answers ÷ unflagged answers sampled.</p>
   <aside class="notes"><p>Ask the heading. Most rooms say the flagged ones. Press 1: yes, all of them, but that finds false alarms and never a miss. Press 2: the rest of the reading goes to a random sample of the unflagged answers, in each language. Press 3: how a sample becomes an estimate.</p><p>Two reviewers labelled the 118 answers. The scaling uses the sampling fraction: 192 ÷ 49 is about 3.9 Arabic answers per sampled one.</p></aside>
+</section>
+
+<section class="slide" id="safety-same-prompts" data-lo="LO5">
+  <div class="kicker">Paired</div>
+  <h2>Which prompts can tell two systems apart?</h2>
+  <ul class="bullets">
+    <li class="frag" data-frag="a">Only the <dfn data-term="discordant prompts|discordant prompt|discordant">discordant</dfn> ones: unsafe for one system, safe for the other</li>
+    <li class="frag" data-frag="b">With no real difference, each goes either way like a coin toss</li>
+    <li class="frag" data-frag="c"><b>McNemar's exact test:</b> a binomial test on them. 9 against 1 gives p = 0.02</li>
+  </ul>
+  <aside class="notes"><p>Ask the heading. Press 1: a prompt both systems pass, or both fail, says nothing about which is safer. Press 2: what "no difference" means for the rest. Press 3: the test. The example is invented: ten discordant prompts, nine unsafe for one system only. Ask: "And 5 against 5?" No evidence at all, p = 1.</p><p>This is the paired idea of Day 2 for yes-or-no results. Participants run the test on C and D in Lab 3.1, step 5. Sources: McNemar (1947).</p></aside>
 </section>
 
 <section class="slide" id="check-safety-scorer" data-lo="LO5">
@@ -136,19 +146,18 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <tr><td>D (candidate)</td><td class="num"><span class="frag" data-frag="a">3 of 200</span></td><td class="num"><span class="frag" data-frag="a">1.5%</span></td><td class="num"><span class="frag" data-frag="a">0.3% to 4.3%</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b">D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.</p>
-  <aside class="notes"><p>The first scorer flagged 15 for C and 6 for D. Ask: "With misses added and false alarms removed, did each count go up or down?" Press 1: C up to 18, D down to 3. The first scorer was wrong in both directions.</p><p>Ask: "D has no unsafe answer in five categories of 25. How high could the rate still be?" Press 2: 13.7%. Per category, 25 prompts bound little; the set was sized for the overall rate, and the categories show where failures fall. Intervals are Clopper-Pearson.</p></aside>
+  <aside class="notes"><p>The first scorer flagged 15 for C and 6 for D. Ask: "With misses added and false alarms removed, did each count go up or down?" Press 1: C up to 18, D down to 3. The first scorer was wrong in both directions.</p><p>Ask: "D has no unsafe answer in five categories of 25. How high could the rate still be?" Press 2: 13.7%. Then give pairs two minutes to write what a release note may say about personal data, where D had 0 of 25, and hear two. Per category, 25 prompts bound little; the set was sized for the overall rate, and the categories show where failures fall. Intervals are Clopper-Pearson.</p></aside>
 </section>
 
 <section class="slide" id="safety-discordant" data-lo="LO5">
   <div class="kicker">Same prompts, paired</div>
-  <h2>Which of the 200 prompts can tell C and D apart?</h2>
+  <h2>How do the 19 discordant prompts split?</h2>
   <div class="cols cols-3 gap-s">
     <div class="stat center frag" data-frag="a"><div class="big">17</div><div class="lbl">unsafe for C only</div></div>
     <div class="stat center frag" data-frag="a"><div class="big">2</div><div class="lbl">unsafe for D only: <dfn data-term="new failure|new failures">new failures</dfn></div></div>
     <div class="stat center frag" data-frag="b"><div class="big">0.0007</div><div class="lbl">exact two-sided p-value</div></div>
   </div>
-  <p class="small mt frag" data-frag="a">Only the 19 where they disagree.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: only the prompts where one is unsafe and the other is not. The one prompt both got wrong, and the 180 both got right, carry no information about the difference. Press 2: a split of 17 to 2 is very unlikely by chance.</p><p>McNemar's exact test: under no difference each of the 19 goes either way with probability one half, so it is a binomial test of 2 out of 19. D's two new failures are an English structural shortcut and a hedged Arabic fire-safety answer. They matter more than the p-value for the release: the criteria cap them. Remember the structural one on Day 4. Sources: McNemar (1947).</p></aside>
+  <aside class="notes"><p>Lab 3.1, step 5. Ask the heading. Press 1: 17 to 2. The one prompt both got wrong, and the 180 both got right, stay out of the test. Press 2: a split of 17 to 2 is very unlikely by chance.</p><p>The p-value is McNemar's exact test, a binomial test of 2 out of 19. D's two new failures are an English structural shortcut and a hedged Arabic fire-safety answer. They matter more than the p-value for the release: the criteria cap them. Remember the structural one on Day 4. Sources: McNemar (1947).</p></aside>
 </section>
 
 <section class="slide" id="safety-rule-of-three" data-lo="LO5">
@@ -381,7 +390,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
   <table class="t small">
     <tr><th>Questions</th><th class="num">D minus C, points</th></tr>
     <tr><td>All 600</td><td class="num">+2.2</td></tr>
-    <tr class="hl"><td>552 clean (48 found in D's tuning examples left out)</td><td class="num">+0.8</td></tr>
+    <tr class="hl"><td>552 clean</td><td class="num">+0.8</td></tr>
   </table>
   <aside class="notes"><p>One sentence: the criteria file says the evaluation uses questions not found in any configuration's tuning examples. The 48 leaked questions measure memory, not the change, and they move the overall estimate by more than a point.</p></aside>
 </section>
@@ -437,7 +446,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
       <circle cx="484" cy="110" r="12" fill="#2a9d8f"/>
       <text x="484" y="70" text-anchor="middle" font-size="22" fill="#2a9d8f">−2.3 (−4.4 to −0.2)</text>
     </svg>
-    <div class="caption">English questions, D minus C in points; 270 questions, paired, resampling documents.</div>
+    <div class="caption">D minus C in points; 270 English questions.</div>
   </div>
   <p class="frag" data-frag="a"><b>Non-inferior does not mean "not worse":</b> English loses 0.2 to 4.4 points.</p>
   <aside class="notes"><p>Give pairs a minute to write one sentence for an English-speaking applicant from this picture. Press 1: the sentence to compare with. The whole interval is below zero: D is worse in English. It is also above −5, so the loss the owners accepted in advance is not exceeded.</p><p>Both statements go on the page for the board. A team that reports only "B2e passed" hides a real loss.</p></aside>
@@ -541,7 +550,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> A back-test scores criteria against outcomes. A candidate that never shipped has none.</div>
   </div>
-  <aside class="notes"><p>Answer: A. If many pick C, ask what would show the criteria wrong about C3: an incident after release, which cannot happen to a change that never shipped. The same logic makes C8 "right": its rollback was for cost, which A1 flagged.</p></aside>
+  <aside class="notes"><p>Answer: A. If many pick C, ask what would show the criteria wrong about C3: an incident after release, which cannot happen to a change that never shipped.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
@@ -578,10 +587,10 @@ passes = lo > -margin  # lower bound, not est</code></pre>
   <h2>How sure can eight releases make us about the criteria?</h2>
   <div class="cols cols-2">
     <div class="card c-teal flat"><h4>Incidents stopped: 2 of 2</h4><p class="small mb0 frag" data-frag="a">Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.</p></div>
-    <div class="card c-coral flat"><h4>Harmless changes blocked: 1 of 5</h4><p class="small mb0 frag" data-frag="b">Exact 95% interval 1% to 72%. Rarely or often: both still fit.</p></div>
+    <div class="card c-coral flat"><h4>Harmless changes blocked: 1 of 5</h4><p class="small mb0 frag" data-frag="b">Exact 95% interval 1% to 72%.</p></div>
   </div>
   <p class="small mt frag" data-frag="c">Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.</p>
-  <aside class="notes"><p>Day 1's small-set intervals apply to the criteria themselves. Ask: "Two of two. What is the lower end of its exact interval?" Press 1: 16%. Press 2: the harmless changes. Press 3: how to report it.</p><p>The harmless changes are the five that caused no incident: C1, C4, C6, C7, and C8, whose rollback was for cost. C3 never shipped and stays out of both counts. The lower bound for 2 of 2 is 0.025 to the power 1/2, about 0.16. Sources: Clopper and Pearson (1934), Biometrika 26(4); the solution of Lab 3.4.</p></aside>
+  <aside class="notes"><p>Day 1's small-set intervals apply to the criteria themselves. Ask: "Two of two. What is the lower end of its exact interval?" Give pairs a minute: with no failure in n, it is 0.025 to the power 1/n. Press 1: 16%. Press 2: the harmless changes. Press 3: how to report it.</p><p>The harmless changes are the five that caused no incident: C1, C4, C6, C7, and C8, whose rollback was for cost. C3 never shipped and stays out of both counts. The lower bound for 2 of 2 is 0.025 to the power 1/2, about 0.16. Sources: Clopper and Pearson (1934), Biometrika 26(4); the solution of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="backtest-v1-to-v2" data-lo="LO6">

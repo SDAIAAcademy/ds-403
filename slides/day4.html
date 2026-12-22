@@ -232,12 +232,12 @@
   <h2>Why would a change of provider need any gate?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li class="frag" data-frag="a">Served elsewhere, the same model can differ in version, number precision and limits: one <b>regression run</b></li>
+      <li class="frag" data-frag="a">Served elsewhere, the same model can differ in version, number precision and limits</li>
       <li class="frag" data-frag="b">Applicants' reports would be processed outside the Kingdom: that transfer has <b>its own legal conditions</b></li>
     </ul>
     <div class="card c-purple flat frag" data-frag="c"><h4>Not the office's call</h4><p class="small mb0">The data protection officer decides whether the transfer is lawful, and signs.</p></div>
   </div>
-  <aside class="notes"><p>One change in the queue moves the triage classifier to a host outside the Kingdom, with the same model and prompt. Ask why it would need any gate. Press 1: the served model may not be quite the same; lower number precision is called quantisation. Press 2: the data. Press 3: who decides. The office reports what it measured.</p><p>Do not turn this into a legal lesson. A gate list includes checks that are not evaluations, each with its own owner. Under the Personal Data Protection Law, a transfer outside the Kingdom has its own conditions; the programme routes the change to whoever decides them.</p><p>Sources: Personal Data Protection Law, Article 29; Regulation on Personal Data Transfer outside the Kingdom (SDAIA, version 2.0, August 2024).</p></aside>
+  <aside class="notes"><p>One change in the queue moves the triage classifier to a host outside the Kingdom, with the same model and prompt. Ask why it would need any gate. Press 1: the served model may not be quite the same; lower number precision is called quantisation. One regression run shows whether anything moved. Press 2: the data. Press 3: who decides. The office reports what it measured.</p><p>Do not turn this into a legal lesson. A gate list includes checks that are not evaluations, each with its own owner. Under the Personal Data Protection Law, a transfer outside the Kingdom has its own conditions; the programme routes the change to whoever decides them.</p><p>Sources: Personal Data Protection Law, Article 29; Regulation on Personal Data Transfer outside the Kingdom (SDAIA, version 2.0, August 2024).</p></aside>
 </section>
 
 <section class="slide" id="check-change-gates" data-lo="LO7">
@@ -499,7 +499,7 @@
 <section class="slide" id="board-number-trace" data-lo="LO8">
   <div class="kicker">Numbers the board can find</div>
   <h2>Every number said must be on the page the board holds</h2>
-  <pre class="code" data-file="Lab 4.4"><code class="language-python">untraced(draft, card)</code></pre>
+  <pre class="code" data-file="Lab 4.4"><code class="language-python">untraced(draft, card)  # not on card</code></pre>
   <aside class="notes"><p>The board reads the card while you talk. A number they cannot find, they cannot check, and a number said in a board meeting goes into the minutes. The check is crude on purpose: numbers without signs, compared as written. Participants write it in Lab 4.4 and run it on the draft; do not say how many numbers it finds.</p></aside>
 </section>
 
