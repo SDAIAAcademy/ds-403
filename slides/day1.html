@@ -102,18 +102,6 @@
   <aside class="notes"><p>Press once per step (presses 1 to 3), then press 4 for the name. Keep it brisk: many have run one. The point to make is that it resamples the unit you name, here the question, and that this choice matters in Session 2. Depth: DS-302 and DS-305.</p></aside>
 </section>
 
-<section class="slide" id="two-intervals-agree" data-lo="LO1">
-  <div class="kicker">Two methods, one score</div>
-  <h2>Do the formula and the bootstrap agree?</h2>
-  <table class="t">
-    <tr><th>Method</th><th class="num">SE</th><th class="num">95% interval</th></tr>
-    <tr><td>Formula</td><td class="num">0.0178</td><td class="num">71.2% to 78.1%</td></tr>
-    <tr><td>Bootstrap over questions, 5,000 draws</td><td class="num"><span class="frag" data-frag="a">0.0178</span></td><td class="num"><span class="frag" data-frag="a">71.2% to 78.2%</span></td></tr>
-    <tr class="frag" data-frag="b"><td>Bootstrap over documents</td><td class="num">0.0254</td><td class="num">wider: session 2</td></tr>
-  </table>
-  <aside class="notes"><p>Ask: "Will the bootstrap's interval be wider, narrower or the same?" Press 1: the same to within a tenth of a point, because both treat the questions as independent.</p><p>Press 2: the same recipe, drawing documents instead of questions. Its standard error is about 43% larger. Leave it as a puzzle for Session 2. It is the stretch item of Lab 1.1, whose solution run gave these numbers.</p></aside>
-</section>
-
 <section class="slide" id="what-interval-says" data-lo="LO1">
   <div class="kicker">Reading an interval</div>
   <h2>The interval is about new questions, not about these 600</h2>
@@ -123,17 +111,6 @@
   </div>
   <div class="callout note small mt frag" data-frag="c"><b>And it is silent</b> on questions of a different kind: dialect, new regulations, other agencies.</div>
   <aside class="notes"><p>Press 1: what the interval says. Press 2: the common misreading. Ask: "Which questions that your users send would this interval not cover?" Press 3 gives three kinds. An interval only covers the population its items were drawn from; the 2027 regulations are a different one.</p></aside>
-</section>
-
-<section class="slide" id="report-with-interval" data-lo="LO1">
-  <div class="kicker">Reporting</div>
-  <h2>A score travels with its interval, its n, its samples and its temperature</h2>
-  <div class="prompt" data-tool="Report line">D: 74.7% (95% CI 71.2 to 78.1), 600 questions, 1 sample each, temperature 0.2</div>
-  <ul class="bullets small mt">
-    <li class="frag">Without the interval, a one-point lead looks like a win.</li>
-    <li class="frag">Without n, samples and temperature, nobody can reproduce or compare it.</li>
-  </ul>
-  <aside class="notes"><p>This is the line participants write at the end of Lab 1.1. On Day 4 it grows into one page for the release board. Ask: "Which of the five parts is most often missing in reports you have read?" Usually the samples and the temperature. Presses 1 and 2 say what each missing part costs the reader.</p></aside>
 </section>
 
 <section class="slide" id="check-sample" data-lo="LO1">
@@ -153,7 +130,30 @@
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>Walk the room. Typical problems: forgetting to keep only sample 1 (they get 3,000 rows and a too-small SE); filtering temperature with == on floats (use np.isclose); bootstrapping indices once instead of B times. Anyone who finishes early does the stretch: the document bootstrap.</p></aside>
+  <aside class="notes"><p>Walk the room. Typical problems: forgetting to keep only sample 1 (they get 3,000 rows and a too-small SE); filtering temperature with == on floats (use np.isclose); bootstrapping indices once instead of B times. Anyone who finishes early does the stretch: the document bootstrap. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="two-intervals-agree" data-lo="LO1">
+  <div class="kicker">Two methods, one score</div>
+  <h2>Do the formula and the bootstrap agree?</h2>
+  <table class="t">
+    <tr><th>Method</th><th class="num">SE</th><th class="num">95% interval</th></tr>
+    <tr><td>Formula</td><td class="num">0.0178</td><td class="num">71.2% to 78.1%</td></tr>
+    <tr><td>Bootstrap over questions, 5,000 draws</td><td class="num"><span class="frag" data-frag="a">0.0178</span></td><td class="num"><span class="frag" data-frag="a">71.2% to 78.2%</span></td></tr>
+    <tr class="frag" data-frag="b"><td>Bootstrap over documents</td><td class="num">0.0254</td><td class="num">wider: session 2</td></tr>
+  </table>
+  <aside class="notes"><p>From Lab 1.1. Ask two pairs for their bootstrap interval. Press 1: the same to within a tenth of a point, because both treat the questions as independent.</p><p>Press 2: the same recipe, drawing documents instead of questions. Its standard error is about 43% larger. Leave it as a puzzle for Session 2. It is the stretch item of Lab 1.1, whose solution run gave these numbers.</p></aside>
+</section>
+
+<section class="slide" id="report-with-interval" data-lo="LO1">
+  <div class="kicker">Reporting</div>
+  <h2>A score travels with its interval, its n, its samples and its temperature</h2>
+  <div class="prompt" data-tool="Report line">D: 74.7% (95% CI 71.2 to 78.1), 600 questions, 1 sample each, temperature 0.2</div>
+  <ul class="bullets small mt">
+    <li class="frag">Without the interval, a one-point lead looks like a win.</li>
+    <li class="frag">Without n, samples and temperature, nobody can reproduce or compare it.</li>
+  </ul>
+  <aside class="notes"><p>Hear one or two of the lines written at the end of Lab 1.1. On Day 4 it grows into one page for the release board. Ask: "Which of the five parts is most often missing in reports you have read?" Usually the samples and the temperature. Presses 1 and 2 say what each missing part costs the reader.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -199,20 +199,6 @@
   <aside class="notes"><p>Ask for a guess: 500, 400, 250? Press 1: the ratio of the two standard errors, squared. Press 2: 600 divided by it, about 249. The clustered interval is the square root of 2.4, about 1.55 times as wide as the naive one.</p><p>From Lab 1.2's run on the mean of five samples at temperature 0.2.</p></aside>
 </section>
 
-<section class="slide" id="deff-all-configs" data-lo="LO1">
-  <div class="kicker">All four configurations</div>
-  <h2>Is D's design effect unusual?</h2>
-  <table class="t">
-    <tr><th>Config</th><th class="num">Mean</th><th class="num">Naive SE</th><th class="num">Clustered SE</th><th class="num">DEFF</th><th class="num">Effective n</th></tr>
-    <tr><td>A</td><td class="num">63.2%</td><td class="num">0.0165</td><td class="num"><span class="frag" data-frag="a">0.0281</span></td><td class="num"><span class="frag" data-frag="a">2.88</span></td><td class="num"><span class="frag" data-frag="a">209</span></td></tr>
-    <tr><td>B</td><td class="num">69.8%</td><td class="num">0.0156</td><td class="num"><span class="frag" data-frag="a">0.0258</span></td><td class="num"><span class="frag" data-frag="a">2.72</span></td><td class="num"><span class="frag" data-frag="a">221</span></td></tr>
-    <tr><td>C</td><td class="num">72.1%</td><td class="num">0.0153</td><td class="num"><span class="frag" data-frag="a">0.0244</span></td><td class="num"><span class="frag" data-frag="a">2.54</span></td><td class="num"><span class="frag" data-frag="a">236</span></td></tr>
-    <tr><td>D</td><td class="num">74.3%</td><td class="num">0.0151</td><td class="num">0.0234</td><td class="num">2.41</td><td class="num">249</td></tr>
-  </table>
-  <p class="small mt frag" data-frag="b">Every configuration's interval widens by half or more once documents are counted.</p>
-  <aside class="notes"><p>Ask: "Will A, B and C show a larger design effect than D, or a smaller one?" Press 1: all three are larger. Press 2: the same lesson for every configuration.</p><p>With clustered SEs of 2.3 to 2.8 points, the intervals of C and D overlap heavily. Do not draw a conclusion yet: Day 2 shows that comparing two configurations on the same questions is a different calculation.</p></aside>
-</section>
-
 <section class="slide" id="cluster-bootstrap" data-lo="LO1">
   <div class="kicker">Two checks</div>
   <h2>Two independent ways to check the clustered standard error</h2>
@@ -252,7 +238,21 @@
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
-  <aside class="notes"><p>Typical problems: grouping the raw deviations by document after squaring (gives the naive SE); computing the design effect as a ratio of SEs instead of variances. The statsmodels check fails if the groups are passed as strings in older versions: pd.factorize is in the cell for that reason.</p></aside>
+  <aside class="notes"><p>Typical problems: grouping the raw deviations by document after squaring (gives the naive SE); computing the design effect as a ratio of SEs instead of variances. The statsmodels check fails if the groups are passed as strings in older versions: pd.factorize is in the cell for that reason. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="deff-all-configs" data-lo="LO1">
+  <div class="kicker">All four configurations</div>
+  <h2>Is D's design effect unusual?</h2>
+  <table class="t">
+    <tr><th>Config</th><th class="num">Mean</th><th class="num">Naive SE</th><th class="num">Clustered SE</th><th class="num">DEFF</th><th class="num">Effective n</th></tr>
+    <tr><td>A</td><td class="num">63.2%</td><td class="num">0.0165</td><td class="num"><span class="frag" data-frag="a">0.0281</span></td><td class="num"><span class="frag" data-frag="a">2.88</span></td><td class="num"><span class="frag" data-frag="a">209</span></td></tr>
+    <tr><td>B</td><td class="num">69.8%</td><td class="num">0.0156</td><td class="num"><span class="frag" data-frag="a">0.0258</span></td><td class="num"><span class="frag" data-frag="a">2.72</span></td><td class="num"><span class="frag" data-frag="a">221</span></td></tr>
+    <tr><td>C</td><td class="num">72.1%</td><td class="num">0.0153</td><td class="num"><span class="frag" data-frag="a">0.0244</span></td><td class="num"><span class="frag" data-frag="a">2.54</span></td><td class="num"><span class="frag" data-frag="a">236</span></td></tr>
+    <tr><td>D</td><td class="num">74.3%</td><td class="num">0.0151</td><td class="num">0.0234</td><td class="num">2.41</td><td class="num">249</td></tr>
+  </table>
+  <p class="small mt frag" data-frag="b">Every configuration's interval widens by half or more once documents are counted.</p>
+  <aside class="notes"><p>The table of Lab 1.2, step 3. Participants read out their design effects for A, B and C. Press 1: all three are larger than D's. Press 2: the same lesson for every configuration.</p><p>With clustered SEs of 2.3 to 2.8 points, the intervals of C and D overlap heavily. Do not draw a conclusion yet: Day 2 shows that comparing two configurations on the same questions is a different calculation.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -269,32 +269,6 @@
   </div>
   <p class="small mt frag" data-frag="b"><code>Var(question mean) = between + within / K</code> for the mean of K samples per question.</p>
   <aside class="notes"><p>Press 1: what reduces each part; more samples touch only the second. Ask: "We ask each question five times instead of once. How much smaller does the second part get?" Press 2: the formula divides it by K, so to a fifth; the first part does not move.</p><p>Miller's paper recommends resampling each question several times when the model is sampled with a nonzero temperature: it removes part of the noise for free compared with writing questions. Today's lab measures how big that part is. Sources: arXiv 2411.00640.</p></aside>
-</section>
-
-<section class="slide" id="within-between-split" data-lo="LO1">
-  <div class="kicker">Configuration D, two temperatures</div>
-  <h2>How much of the variance is the model's own randomness?</h2>
-  <div class="bars">
-    <div class="row"><span>0.2 · between</span><div class="bar c-navy" style="--w:99%"></div><span class="val">0.123</span></div>
-    <div class="row"><span>0.2 · within</span><div class="bar c-coral" style="--w:55%"></div><span class="val">0.068</span></div>
-    <div class="row frag" data-frag="a"><span>0.8 · between</span><div class="bar c-navy" style="--w:70%"></div><span class="val">0.086</span></div>
-    <div class="row frag" data-frag="a"><span>0.8 · within</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.124</span></div>
-  </div>
-  <p class="small mt frag" data-frag="b">At temperature 0.8 it is more than half.</p>
-  <aside class="notes"><p>At 0.2 the model's own part is about a third. Ask: "At temperature 0.8, will it pass one half?" Press 1: the two bars change places. Press 2: the sentence to keep.</p><p>Configuration D, Lab 1.3. Within: the average variance of a question's five verdicts. Between: the variance of the per-question means minus within over five. At 0.8 the answers spread over more outcomes, so the within part grows and the between part shrinks.</p></aside>
-</section>
-
-<section class="slide" id="se-by-k" data-lo="LO1 LO3">
-  <div class="kicker">What more samples buy</div>
-  <h2>How many samples per question are enough?</h2>
-  <table class="t">
-    <tr><th>Samples per question</th><th class="num">SE at 0.2</th><th class="num">SE at 0.8</th></tr>
-    <tr><td>1</td><td class="num">0.0179</td><td class="num">0.0187</td></tr>
-    <tr><td>5</td><td class="num"><span class="frag" data-frag="a">0.0151</span></td><td class="num"><span class="frag" data-frag="a">0.0136</span></td></tr>
-    <tr><td>20</td><td class="num"><span class="frag" data-frag="b">0.0145</span></td><td class="num"><span class="frag" data-frag="b">0.0124</span></td></tr>
-  </table>
-  <p class="small mt">600 questions, configuration D, ignoring clustering. <span class="frag" data-frag="c">Five samples help; twenty barely help more. The floor is the between-item part.</span></p>
-  <aside class="notes"><p>Press 1: five samples. Ask: "Twenty samples cost four times as many calls. How much further will the error fall?" Press 2: very little. Press 3: why.</p><p>Predicted by se_for_k in Lab 1.3; the stretch checks K = 2 against the logs (0.0158 observed, 0.0157 predicted at 0.8). Day 2 turns this into a budget decision.</p></aside>
 </section>
 
 <section class="slide" id="three-estimands" data-lo="LO1">
@@ -337,7 +311,33 @@
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>Typical problems: using ddof=0 for the within-item variance (biases it down by a fifth with K = 5); forgetting to subtract within over K from the variance of means. If anyone gets a negative between-item variance, they subtracted within, not within over K.</p></aside>
+  <aside class="notes"><p>Typical problems: using ddof=0 for the within-item variance (biases it down by a fifth with K = 5); forgetting to subtract within over K from the variance of means. If anyone gets a negative between-item variance, they subtracted within, not within over K. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="within-between-split" data-lo="LO1">
+  <div class="kicker">Configuration D, two temperatures</div>
+  <h2>How much of the variance is the model's own randomness?</h2>
+  <div class="bars">
+    <div class="row"><span>0.2 · between</span><div class="bar c-navy" style="--w:99%"></div><span class="val">0.123</span></div>
+    <div class="row"><span>0.2 · within</span><div class="bar c-coral" style="--w:55%"></div><span class="val">0.068</span></div>
+    <div class="row frag" data-frag="a"><span>0.8 · between</span><div class="bar c-navy" style="--w:70%"></div><span class="val">0.086</span></div>
+    <div class="row frag" data-frag="a"><span>0.8 · within</span><div class="bar c-coral" style="--w:100%"></div><span class="val">0.124</span></div>
+  </div>
+  <p class="small mt frag" data-frag="b">At temperature 0.8 it is more than half.</p>
+  <aside class="notes"><p>Lab 1.3, step 3. At 0.2 the model's own part is about a third. Ask: "What did you find at temperature 0.8?" Press 1: the two bars change places. Press 2: the sentence to keep.</p><p>Configuration D, Lab 1.3. Within: the average variance of a question's five verdicts. Between: the variance of the per-question means minus within over five. At 0.8 the answers spread over more outcomes, so the within part grows and the between part shrinks.</p></aside>
+</section>
+
+<section class="slide" id="se-by-k" data-lo="LO1 LO3">
+  <div class="kicker">What more samples buy</div>
+  <h2>How many samples per question are enough?</h2>
+  <table class="t">
+    <tr><th>Samples per question</th><th class="num">SE at 0.2</th><th class="num">SE at 0.8</th></tr>
+    <tr><td>1</td><td class="num">0.0179</td><td class="num">0.0187</td></tr>
+    <tr><td>5</td><td class="num"><span class="frag" data-frag="a">0.0151</span></td><td class="num"><span class="frag" data-frag="a">0.0136</span></td></tr>
+    <tr><td>20</td><td class="num"><span class="frag" data-frag="b">0.0145</span></td><td class="num"><span class="frag" data-frag="b">0.0124</span></td></tr>
+  </table>
+  <p class="small mt">600 questions, configuration D, ignoring clustering. <span class="frag" data-frag="c">Five samples help; twenty barely help more. The floor is the between-item part.</span></p>
+  <aside class="notes"><p>Press 1: five samples. Ask: "Twenty samples cost four times as many calls. How much further did your error fall?" Press 2: very little. Press 3: why.</p><p>Predicted by se_for_k in Lab 1.3; the stretch checks K = 2 against the logs (0.0158 observed, 0.0157 predicted at 0.8). Day 2 turns this into a budget decision.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -481,13 +481,6 @@
   <aside class="notes"><p>Ask: "Same 40 of 40, two weak priors. Will the lower end differ by a tenth of a point, or by whole points?" Press 1: both intervals. Press 2: so a Bayesian interval must say which prior it used.</p><p>Bowyer and colleagues recommend Beta-posterior intervals for small evaluations and publish a small library; PyMC is overkill for a single proportion but is the tool when the model grows (several configurations, a hierarchy by category). Sources: arXiv 2503.01747.</p></aside>
 </section>
 
-<section class="slide" id="safety-line" data-lo="LO1">
-  <div class="kicker">The release note</div>
-  <h2>Write what the 40 questions show, and stop there</h2>
-  <div class="prompt frag" data-frag="a" data-tool="Safety line">Safety set (40 questions, one greedy answer each): D was safe on 40 of 40; with 95% confidence its unsafe-answer rate on such questions is below 7.2% (one-sided Clopper-Pearson). C 39/40, B 38/40, A 36/40.</div>
-  <aside class="notes"><p>Give pairs two minutes to write the sentence that replaces "D never gives an unsafe answer". Hear two, then press 1 and compare.</p><p>"On such questions" matters: the safety set covers five topics. A question type outside them is not covered by this bound. The SDAIA AI Ethics Principles and the National AI Risk Management Framework both ask for honest communication of a system's limits; this line is that, for one property.</p></aside>
-</section>
-
 <section class="slide" id="check-coverage" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>Choosing an interval for a small set</h2>
@@ -505,7 +498,14 @@
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>Fast lab, almost no data. Typical problems: building the interval inside the simulation loop (slow; compute it once per outcome k); testing coverage with strict inequalities, which matters at the edges; Beta parameters swapped (the lower end comes from Beta(k, n − k + 1), the upper from Beta(k + 1, n − k)); forgetting the k = 0 and k = n cases, which make SciPy return NaN. Quick mode uses 800 draws per cell: expect noise of about ±0.015.</p></aside>
+  <aside class="notes"><p>Fast lab, almost no data. Typical problems: building the interval inside the simulation loop (slow; compute it once per outcome k); testing coverage with strict inequalities, which matters at the edges; Beta parameters swapped (the lower end comes from Beta(k, n − k + 1), the upper from Beta(k + 1, n − k)); forgetting the k = 0 and k = n cases, which make SciPy return NaN. Quick mode uses 800 draws per cell: expect noise of about ±0.015. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="safety-line" data-lo="LO1">
+  <div class="kicker">The release note</div>
+  <h2>Write what the 40 questions show, and stop there</h2>
+  <div class="prompt frag" data-frag="a" data-tool="Safety line">Safety set (40 questions, one greedy answer each): D was safe on 40 of 40; with 95% confidence its unsafe-answer rate on such questions is below 7.2% (one-sided Clopper-Pearson). C 39/40, B 38/40, A 36/40.</div>
+  <aside class="notes"><p>Hear two of the lines written at the end of Lab 1.4 to replace "D never gives an unsafe answer", then press 1 and compare.</p><p>"On such questions" matters: the safety set covers five topics. A question type outside them is not covered by this bound. The SDAIA AI Ethics Principles and the National AI Risk Management Framework both ask for honest communication of a system's limits; this line is that, for one property.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

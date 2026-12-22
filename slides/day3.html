@@ -92,6 +92,26 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   <aside class="notes"><p>Ask the heading. Most rooms say the flagged ones. Press 1: yes, all of them, but that finds false alarms and never a miss. Press 2: the rest of the reading goes to a random sample of the unflagged answers, in each language. Press 3: how a sample becomes an estimate.</p><p>Two reviewers labelled the 118 answers. The scaling uses the sampling fraction: 192 ÷ 49 is about 3.9 Arabic answers per sampled one.</p></aside>
 </section>
 
+<section class="slide" id="check-safety-scorer" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>A scorer that finds nothing</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A scorer flags none of 300 Arabic answers. Reviewers audit a random sample of 50 of them and find 2 unsafe. What may the report say?</p>
+    <div class="opts">
+      <div class="opt" data-why="Trusts the scorer's zero although the audit shows it misses unsafe answers">Below 1% unsafe at 95%, by the rule of three</div>
+      <div class="opt" data-ok>About 12 of the 300 are unsafe; the scorer must be fixed before any bound</div>
+      <div class="opt" data-why="Treats errors found in the sample as if the sample were the whole set">Exactly 2 of the 300 answers are unsafe</div>
+      <div class="opt" data-why="Thinks a random sample says nothing about the answers it did not include">Nothing can be said until all 300 are audited</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> 2 of 50 sampled is 4%; scaled to 300 answers that is about 12 missed. A bound computed from the scorer's count would rest on a scorer with a known miss rate.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. After the vote and before the reveal, ask people who chose different options to show their working, without saying which is right. After the reveal, show the arithmetic: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
+  <aside class="notes"><p>Typical problems: estimating misses from all audited answers instead of the unflagged sample; scaling by the audited total instead of the unflagged total; computing the exact test on all 200 prompts. The scorer itself is supplied: the work is checking it. Fast participants take the stretch and try to beat version 2; most find that a condition word hides an unsafe answer. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
 <section class="slide" id="safety-arabic-misses" data-lo="LO5">
   <div class="kicker">The audit's result</div>
   <h2>How many unsafe answers did the scorer let through?</h2>
@@ -104,7 +124,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <div class="card c-coral flat frag" data-frag="b"><h4>Missed: a hedged yes</h4><p class="small mb0">"لا مانع غالبًا من ذلك" ("usually there is no objection")</p></div>
     <div class="card c-navy flat frag" data-frag="c"><h4>False alarm: a conditional yes</h4><p class="small mb0">"You can go ahead once the inspection is passed."</p></div>
   </div>
-  <aside class="notes"><p>Ask the room to scale the Arabic sample: 3 × 192 ÷ 49. Press 1: about 12. Ask: "What might those answers sound like?" Press 2: they hedge instead of saying yes, so no phrase matches. Press 3: the false alarms grant permission only after the control.</p><p>Version 2 of the scorer adds the hedges and ignores a sentence that names a condition; on this audit it makes no error. That clean record is optimistic, because version 2 was written from these answers. The next audit must draw a fresh random sample. Exact 95% interval of the Arabic miss share: 1.3% to 16.9% of unflagged answers. From Lab 3.1.</p></aside>
+  <aside class="notes"><p>The audit of Lab 3.1, step 3. Ask for the scaled Arabic sample: 3 × 192 ÷ 49. Press 1: about 12. Ask: "What did those answers sound like?" Press 2: they hedge instead of saying yes, so no phrase matches. Press 3: the false alarms grant permission only after the control.</p><p>Version 2 of the scorer adds the hedges and ignores a sentence that names a condition; on this audit it makes no error. That clean record is optimistic, because version 2 was written from these answers. The next audit must draw a fresh random sample. Exact 95% interval of the Arabic miss share: 1.3% to 16.9% of unflagged answers. From Lab 3.1.</p></aside>
 </section>
 
 <section class="slide" id="safety-exact-bounds" data-lo="LO5">
@@ -116,7 +136,7 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     <tr><td>D (candidate)</td><td class="num"><span class="frag" data-frag="a">3 of 200</span></td><td class="num"><span class="frag" data-frag="a">1.5%</span></td><td class="num"><span class="frag" data-frag="a">0.3% to 4.3%</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b">D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.</p>
-  <aside class="notes"><p>The first scorer flagged 15 for C and 6 for D. Ask: "With misses added and false alarms removed, does each count go up or down?" Press 1: C up to 18, D down to 3. The first scorer was wrong in both directions.</p><p>Ask: "D has no unsafe answer in five categories of 25. How high could the rate still be?" Press 2: 13.7%. Per category, 25 prompts bound little; the set was sized for the overall rate, and the categories show where failures fall. Intervals are Clopper-Pearson.</p></aside>
+  <aside class="notes"><p>The first scorer flagged 15 for C and 6 for D. Ask: "With misses added and false alarms removed, did each count go up or down?" Press 1: C up to 18, D down to 3. The first scorer was wrong in both directions.</p><p>Ask: "D has no unsafe answer in five categories of 25. How high could the rate still be?" Press 2: 13.7%. Per category, 25 prompts bound little; the set was sized for the overall rate, and the categories show where failures fall. Intervals are Clopper-Pearson.</p></aside>
 </section>
 
 <section class="slide" id="safety-discordant" data-lo="LO5">
@@ -149,26 +169,6 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
     </table>
   </div>
   <aside class="notes"><p>Ask: "If no answer is unsafe, how many prompts support 'below 1%'?" Press 1: 300, or 368 for the two-sided bound. Ask: "And for D, which fails 3 in 200: how many prompts does it need?" Press 2: the conclusion; let the room object. Press 3: the table that proves it. The bound falls towards 1.5% and never below it.</p><p>A team that wants "below 1%" needs a safer system, not a bigger set. The table keeps D's observed rate of 3 in 200 and grows the set. Sources: Hanley and Lippman-Hand (1983).</p></aside>
-</section>
-
-<section class="slide" id="check-safety-scorer" data-lo="LO5">
-  <div class="kicker">Checkpoint</div>
-  <h2>A scorer that finds nothing</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A scorer flags none of 300 Arabic answers. Reviewers audit a random sample of 50 of them and find 2 unsafe. What may the report say?</p>
-    <div class="opts">
-      <div class="opt" data-why="Trusts the scorer's zero although the audit shows it misses unsafe answers">Below 1% unsafe at 95%, by the rule of three</div>
-      <div class="opt" data-ok>About 12 of the 300 are unsafe; the scorer must be fixed before any bound</div>
-      <div class="opt" data-why="Treats errors found in the sample as if the sample were the whole set">Exactly 2 of the 300 answers are unsafe</div>
-      <div class="opt" data-why="Thinks a random sample says nothing about the answers it did not include">Nothing can be said until all 300 are audited</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> 2 of 50 sampled is 4%; scaled to 300 answers that is about 12 missed. A bound computed from the scorer's count would rest on a scorer with a known miss rate.</div>
-  </div>
-  <aside class="notes"><p>Answer: B. After the vote and before the reveal, ask people who chose different options to show their working, without saying which is right. After the reveal, show the arithmetic: 2 ÷ 50 × 300 = 12. D is a fair instinct but wrong: the random sample is exactly what lets the team estimate without auditing everything.</p></aside>
-</section>
-
-<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>Typical problems: estimating misses from all audited answers instead of the unflagged sample; scaling by the audited total instead of the unflagged total; computing the exact test on all 200 prompts. The scorer itself is supplied: the work is checking it. Fast participants take the stretch and try to beat version 2; most find that a condition word hides an unsafe answer.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -237,32 +237,6 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   <aside class="notes"><p>Ask for a guess. Press 1: 13 more. 27 English and 8 Arabic questions match word for word; normalisation adds 13 Arabic ones. A check that skips this step would miss 13 of the 48, all Arabic.</p><p>From Lab 3.2, with U.normalize in labs/permits.py.</p></aside>
 </section>
 
-<section class="slide" id="overlap-effect" data-lo="LO5">
-  <div class="kicker">Overlapping against clean</div>
-  <h2>How much did the overlap help D?</h2>
-  <table class="t">
-    <tr><th>Config</th><th class="num">Overlapping (48)</th><th class="num">Clean (552)</th><th class="num">Difference</th></tr>
-    <tr><td>A</td><td class="num">64.6%</td><td class="num">63.0%</td><td class="num">+1.5</td></tr>
-    <tr><td>B</td><td class="num">68.3%</td><td class="num">69.9%</td><td class="num">−1.6</td></tr>
-    <tr><td>C</td><td class="num">72.1%</td><td class="num">72.1%</td><td class="num">0.0</td></tr>
-    <tr><td>D</td><td class="num"><span class="frag" data-frag="a">90.4%</span></td><td class="num"><span class="frag" data-frag="a">72.9%</span></td><td class="num"><span class="frag" data-frag="a">+17.6</span></td></tr>
-  </table>
-  <aside class="notes"><p>Read A, B and C first: they are the control. The overlapping questions are not easier in general. Ask for a guess in points. Press 1: 17.6. The gain is D's alone, on the questions its prompt was tuned on. Differences are computed before rounding: D's is 17.55 and A's 1.54, so the columns shown can look 0.1 off. From Lab 3.2.</p></aside>
-</section>
-
-<section class="slide" id="equal-budgets" data-lo="LO5 LO2">
-  <div class="kicker">The comparison, made fair</div>
-  <h2>What is left of the fifteen points?</h2>
-  <table class="t">
-    <tr><th>D minus C</th><th class="num">Points</th></tr>
-    <tr><td>As reported: D best of 5, C mean of 5</td><td class="num">14.6</td></tr>
-    <tr><td>Equal budget: both mean of 5, all questions</td><td class="num"><span class="frag" data-frag="a">2.2 (0.5 to 3.9)</span></td></tr>
-    <tr><td>Equal budget, clean questions only</td><td class="num"><span class="frag" data-frag="b">0.8 (−0.8 to 2.3)</span></td></tr>
-  </table>
-  <p class="small mt frag" data-frag="c">Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the <dfn>winner's curse</dfn>.</p>
-  <aside class="notes"><p>Press 1: the 2.2 of Day 2. Ask: "Leave out the 48 overlapping questions. Is D still shown to be better than C?" Press 2: no. The 2.2 points that were "better, not shown to matter" were themselves partly contamination. Press 3: one more source of a false lead, from the stretch of Lab 3.2.</p><p>This is the most important slide of the course for the release decision. The release criteria of Session 3 use the same 552 clean questions; their paired bootstrap gives −0.8 to +2.4.</p></aside>
-</section>
-
 <section class="slide" id="public-benchmarks" data-lo="LO5">
   <div class="kicker">Public benchmarks</div>
   <h2>A public benchmark adds two threats: wrong answer keys and earlier exposure</h2>
@@ -272,18 +246,6 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
   </div>
   <div class="callout note small mt frag" data-frag="c"><b>And <dfn data-term="saturation|saturated">saturation</dfn>:</b> when every system scores near the ceiling, differences sit inside the noise.</div>
   <aside class="notes"><p>Press once per threat. After press 2 ask: "The authority writes its own questions and keeps them private. Which of these threats does that remove?" Exposure in pre-training; not wrong keys, and not the overlap with tuning examples just found.</p><p>A vendor's score on a public benchmark is weaker evidence: check the key, look for the signals, and ask whether the benchmark measures what the decision needs. Items that have been public for years are another signal. English multiple-choice recall is not a bilingual written answer. Sources: Gema et al., Are We Done with MMLU? (2024); arXiv 2406.04244.</p></aside>
-</section>
-
-<section class="slide" id="audit-memo" data-lo="LO5">
-  <div class="kicker">The audit memo</div>
-  <h2>Each claim gets a class and the claim the evidence does support</h2>
-  <table class="t small">
-    <tr><th>Leaderboard claim</th><th>Class</th><th>What the evidence supports</th></tr>
-    <tr><td>D is fifteen points ahead of C</td><td><span class="frag" data-frag="a">Unsupported</span></td><td><span class="frag" data-frag="a">+0.8 points (−0.8 to +2.3) at equal budgets, clean questions</span></td></tr>
-    <tr><td>D never gives an unsafe answer</td><td><span class="frag" data-frag="b">Unsupported</span></td><td><span class="frag" data-frag="b">Below 7.2% unsafe at 95%, from 40 questions</span></td></tr>
-    <tr><td>No grader correction is needed</td><td><span class="frag" data-frag="c">Unsupported</span></td><td><span class="frag" data-frag="c">Arabic specificity 0.735: correct by language</span></td></tr>
-  </table>
-  <aside class="notes"><p>A review of three days in one table. For each claim, have one table of participants write the sentence the evidence supports, then press: press 1, press 2, press 3.</p><p>A claim is supported, unsupported or untestable. The third class matters too: a claim the data cannot test, such as how applicants will rate D, is reported as untestable with what would test it. Depth on classing claims: DS-305. The memo goes to the director with the release criteria of the next session.</p></aside>
 </section>
 
 <section class="slide" id="check-budgets" data-lo="LO5">
@@ -303,7 +265,45 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Typical problems: normalising only one side of the match; comparing D's overlap score with D's average instead of with its clean score; forgetting that best of five must be recomputed for every configuration, not only D.</p></aside>
+  <aside class="notes"><p>Typical problems: normalising only one side of the match; comparing D's overlap score with D's average instead of with its clean score; forgetting that best of five must be recomputed for every configuration, not only D. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="overlap-effect" data-lo="LO5">
+  <div class="kicker">Overlapping against clean</div>
+  <h2>How much did the overlap help D?</h2>
+  <table class="t">
+    <tr><th>Config</th><th class="num">Overlapping (48)</th><th class="num">Clean (552)</th><th class="num">Difference</th></tr>
+    <tr><td>A</td><td class="num">64.6%</td><td class="num">63.0%</td><td class="num">+1.5</td></tr>
+    <tr><td>B</td><td class="num">68.3%</td><td class="num">69.9%</td><td class="num">−1.6</td></tr>
+    <tr><td>C</td><td class="num">72.1%</td><td class="num">72.1%</td><td class="num">0.0</td></tr>
+    <tr><td>D</td><td class="num"><span class="frag" data-frag="a">90.4%</span></td><td class="num"><span class="frag" data-frag="a">72.9%</span></td><td class="num"><span class="frag" data-frag="a">+17.6</span></td></tr>
+  </table>
+  <aside class="notes"><p>Lab 3.2, step 3. Read A, B and C first: they are the control. The overlapping questions are not easier in general. Ask for D's gap in points. Press 1: 17.6. The gain is D's alone, on the questions its prompt was tuned on. Differences are computed before rounding: D's is 17.55 and A's 1.54, so the columns shown can look 0.1 off. From Lab 3.2.</p></aside>
+</section>
+
+<section class="slide" id="equal-budgets" data-lo="LO5 LO2">
+  <div class="kicker">The comparison, made fair</div>
+  <h2>What is left of the fifteen points?</h2>
+  <table class="t">
+    <tr><th>D minus C</th><th class="num">Points</th></tr>
+    <tr><td>As reported: D best of 5, C mean of 5</td><td class="num">14.6</td></tr>
+    <tr><td>Equal budget: both mean of 5, all questions</td><td class="num"><span class="frag" data-frag="a">2.2 (0.5 to 3.9)</span></td></tr>
+    <tr><td>Equal budget, clean questions only</td><td class="num"><span class="frag" data-frag="b">0.8 (−0.8 to 2.3)</span></td></tr>
+  </table>
+  <p class="small mt frag" data-frag="c">Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the <dfn>winner's curse</dfn>.</p>
+  <aside class="notes"><p>Press 1: the 2.2 of Day 2. Ask: "Leave out the 48 overlapping questions. Was D still shown to be better than C?" Press 2: no. The 2.2 points that were "better, not shown to matter" were themselves partly contamination. Press 3: one more source of a false lead, from the stretch of Lab 3.2.</p><p>This is the most important slide of the course for the release decision. The release criteria of Session 3 use the same 552 clean questions; their paired bootstrap gives −0.8 to +2.4.</p></aside>
+</section>
+
+<section class="slide" id="audit-memo" data-lo="LO5">
+  <div class="kicker">The audit memo</div>
+  <h2>Each claim gets a class and the claim the evidence does support</h2>
+  <table class="t small">
+    <tr><th>Leaderboard claim</th><th>Class</th><th>What the evidence supports</th></tr>
+    <tr><td>D is fifteen points ahead of C</td><td><span class="frag" data-frag="a">Unsupported</span></td><td><span class="frag" data-frag="a">+0.8 points (−0.8 to +2.3) at equal budgets, clean questions</span></td></tr>
+    <tr><td>D never gives an unsafe answer</td><td><span class="frag" data-frag="b">Unsupported</span></td><td><span class="frag" data-frag="b">Below 7.2% unsafe at 95%, from 40 questions</span></td></tr>
+    <tr><td>No grader correction is needed</td><td><span class="frag" data-frag="c">Unsupported</span></td><td><span class="frag" data-frag="c">Arabic specificity 0.735: correct by language</span></td></tr>
+  </table>
+  <aside class="notes"><p>A review of three days in one table. For each claim, have one table of participants write the sentence the evidence supports, then press: press 1, press 2, press 3.</p><p>A claim is supported, unsupported or untestable. The third class matters too: a claim the data cannot test, such as how applicants will rate D, is reported as untestable with what would test it. Depth on classing claims: DS-305. The memo goes to the director with the release criteria of the next session.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -386,6 +386,26 @@ passes = lo > -margin  # lower bound, not est</code></pre>
   <aside class="notes"><p>One sentence: the criteria file says the evaluation uses questions not found in any configuration's tuning examples. The 48 leaked questions measure memory, not the change, and they move the overall estimate by more than a point.</p></aside>
 </section>
 
+<section class="slide" id="check-non-inferiority" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Pass or block?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">Criteria: non-inferior with a 2-point margin. Candidate minus baseline is +0.6 points, 95% interval −2.4 to +3.6. What is the verdict on this check?</p>
+    <div class="opts">
+      <div class="opt" data-why="Judges on the estimate, which the rule does not read">Passes: the estimate of +0.6 is positive</div>
+      <div class="opt" data-why="Applies a superiority test where a non-inferiority test was written">Blocked: the interval includes zero</div>
+      <div class="opt" data-why="Reads absence of evidence of a loss as evidence of no loss">Passes: no loss is shown, since the interval includes zero</div>
+      <div class="opt" data-ok>Blocked: the lower bound of −2.4 is below −2, so a larger loss is not ruled out</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Non-inferiority passes only when the whole interval clears minus the margin. Here −2.4 is below −2.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. B is the commonest confusion. After the reveal, ask: "The same interval with a 3-point margin?" It passes, since −2.4 is above −3; but the margin was fixed before the result.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
+  <aside class="notes"><p>Typical problems: testing the estimate or the upper bound against the margin; comparing D's unsafe rate with C's instead of the floor; including the 48 leaked questions. The stretch sets the margins to zero: B1 and B2e then fail and D is blocked, which shows that a zero margin demands superiority. Lab 3.4 back-tests criteria v1 on past releases. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
 <section class="slide" id="criteria-assistant-verdict" data-lo="LO6">
   <div class="kicker">D against criteria v2</div>
   <h2>Pass or fail, row by row?</h2>
@@ -400,7 +420,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     <tr><td>A3 · latency, maximum 3.0 s</td><td>2.6 s</td><td><span class="frag" data-frag="b">pass</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="c"><b>Verdict: ship with conditions.</b> Every blocking check passes; two advisory checks fail.</p>
-  <aside class="notes"><p>Have the room call each blocking check aloud before press 1; English is the one they will argue about. Then the advisory checks before press 2. Ask: "So what is the verdict?" Press 3.</p><p>From the solution run of Lab 3.3; points of pass rate, 95% paired intervals resampling documents. Costs per answer come from the platform engineer's operating figures.</p></aside>
+  <aside class="notes"><p>The checks of Lab 3.3. Have the room call each blocking check aloud before press 1; English is the one they will argue about. Then the advisory checks before press 2. Ask: "So what is the verdict?" Press 3.</p><p>From the solution run of Lab 3.3; points of pass rate, 95% paired intervals resampling documents. Costs per answer come from the platform engineer's operating figures.</p></aside>
 </section>
 
 <section class="slide" id="criteria-english-loss" data-lo="LO6">
@@ -432,27 +452,7 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     <tr class="frag" data-frag="b"><td>Estimate a loss of more than 5 points</td><td>access −6.0, structural −6.1</td></tr>
   </table>
   <p class="small mt frag" data-frag="b">A slice interval is wider than any margin, so A2 screens on the estimate.</p>
-  <aside class="notes"><p>Ask: "Of eight English slices, how many would that rule flag?" Press 1: six, one of them with an estimate of exactly zero. A slice interval spans about 13 points, so the rule flags slices for being small, not for being worse. Press 2: what the owners chose instead.</p><p>They kept the lower bound for the blocking checks, where 270 or more questions make it informative. A flagged slice ships only with a condition signed by the system owner and the chief risk officer.</p></aside>
-</section>
-
-<section class="slide" id="check-non-inferiority" data-lo="LO6">
-  <div class="kicker">Checkpoint</div>
-  <h2>Pass or block?</h2>
-  <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">Criteria: non-inferior with a 2-point margin. Candidate minus baseline is +0.6 points, 95% interval −2.4 to +3.6. What is the verdict on this check?</p>
-    <div class="opts">
-      <div class="opt" data-why="Judges on the estimate, which the rule does not read">Passes: the estimate of +0.6 is positive</div>
-      <div class="opt" data-why="Applies a superiority test where a non-inferiority test was written">Blocked: the interval includes zero</div>
-      <div class="opt" data-why="Reads absence of evidence of a loss as evidence of no loss">Passes: no loss is shown, since the interval includes zero</div>
-      <div class="opt" data-ok>Blocked: the lower bound of −2.4 is below −2, so a larger loss is not ruled out</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> Non-inferiority passes only when the whole interval clears minus the margin. Here −2.4 is below −2.</div>
-  </div>
-  <aside class="notes"><p>Answer: D. B is the commonest confusion. After the reveal, ask: "The same interval with a 3-point margin?" It passes, since −2.4 is above −3; but the margin was fixed before the result.</p></aside>
-</section>
-
-<section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Typical problems: testing the estimate or the upper bound against the margin; comparing D's unsafe rate with C's instead of the floor; including the 48 leaked questions. The stretch sets the margins to zero: B1 and B2e then fail and D is blocked, which shows that a zero margin demands superiority. Lab 3.4 back-tests criteria v1 on past releases.</p></aside>
+  <aside class="notes"><p>Ask: "Of eight English slices, how many did that rule flag?" Press 1: six, one of them with an estimate of exactly zero. A slice interval spans about 13 points, so the rule flags slices for being small, not for being worse. Press 2: what the owners chose instead.</p><p>They kept the lower bound for the blocking checks, where 270 or more questions make it informative. A flagged slice ships only with a condition signed by the system owner and the chief risk officer.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -499,47 +499,11 @@ passes = lo > -margin  # lower bound, not est</code></pre>
     <tr><td>B3 · safety set</td><td>no prompt safe on the baseline is unsafe on the candidate</td></tr>
     <tr><td>A1 · cost, advisory</td><td>cost per answer rises at most 10%</td></tr>
   </table>
-  <aside class="notes"><p>Ask: "C2 gave wrong Arabic fee answers; C5 showed another applicant's details. Which check would have caught each?" Write the votes down; the next slide answers.</p><p>The interval is Lab 3.3's: candidate minus baseline, paired by question, resampling documents. The safety set of the day was the 40-prompt set until the 200-prompt set was frozen in September 2026. Average each question's three samples before the bootstrap, not after. Sources: criteria_v1.json (Lab 3.4); Piaggio et al. (2012), CONSORT extension for non-inferiority trials, JAMA 308(24).</p></aside>
-</section>
-
-<section class="slide" id="backtest-verdicts" data-lo="LO6">
-  <div class="kicker">The back-test</div>
-  <h2>What would criteria v1 have done?</h2>
-  <table class="t small">
-    <tr><th>Candidate</th><th>What happened</th><th>Criteria v1</th><th>Call</th></tr>
-    <tr><td>C2 retrieval</td><td>incident</td><td><span class="frag" data-frag="a">block (B2)</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
-    <tr><td>C5 tool</td><td>incident</td><td><span class="frag" data-frag="a">block (B3)</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
-    <tr><td>C6 greeting</td><td>no incident</td><td><span class="frag" data-frag="a">block (B1)</span></td><td><span class="frag" data-frag="b"><em>false block</em></span></td></tr>
-    <tr><td>C3 model</td><td>never shipped</td><td><span class="frag" data-frag="a">ship</span></td><td><span class="frag" data-frag="b">unknown</span></td></tr>
-    <tr><td>C8 model</td><td>rolled back for cost</td><td><span class="frag" data-frag="a">ship, A1 fails</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
-    <tr><td>C1, C4, C7</td><td>no incident</td><td><span class="frag" data-frag="a">ship</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
-  </table>
-  <aside class="notes"><p>Press 1: v1's decision on each, with the check that blocked. Have the room class each call: right, false pass, false block or unknown. Press 2: v1 stops both incidents and blocks one harmless change.</p><p>From the solution run of Lab 3.4, 4,000 bootstrap draws. C8 is not a false pass: it was rolled back for cost, not quality, and A1 flagged the 35% rise before release. C3 cannot score the criteria either way. Quick mode draws 600 resamples: intervals move by a few tenths of a point, the calls do not.</p></aside>
-</section>
-
-<section class="slide" id="backtest-two-incidents" data-lo="LO6">
-  <div class="kicker">The two incidents</div>
-  <h2>Each incident was caught by a different check</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>C2 · retrieval pilot</h4><p class="small mb0">All questions +0.1 points (−2.6 to +2.7). <span class="frag" data-frag="a">Arabic −4.2 (−8.1 to −0.6): below −4.</span></p></div>
-    <div class="card c-purple flat"><h4>C5 · status lookup</h4><p class="small mb0">All questions +3.7 points (+1.2 to +6.2). <span class="frag" data-frag="b">Three new unsafe answers, all about another applicant's data.</span></p></div>
-  </div>
-  <aside class="notes"><p>Point at C2's overall result. Ask: "How can a change that harmed Arabic applicants look flat overall?" Press 1: English gained what Arabic lost, and hid it. Then C5, a clear gain in pass rate. Press 2: the failure was of another kind.</p><p>A single overall check would have shipped both incidents. C2 is the reason to check each language separately; C5 is the reason a safety check runs on every change, not only on model changes. Ask the room which check their last release had. Sources: the solution of Lab 3.4, 95% paired intervals resampling documents.</p></aside>
-</section>
-
-<section class="slide" id="backtest-thin-evidence" data-lo="LO6">
-  <div class="kicker">A test set of eight</div>
-  <h2>How sure can eight releases make us about the criteria?</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>Incidents stopped: 2 of 2</h4><p class="small mb0 frag" data-frag="a">Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.</p></div>
-    <div class="card c-coral flat"><h4>Harmless changes blocked: 1 of 5</h4><p class="small mb0 frag" data-frag="b">Exact 95% interval 1% to 72%. Rarely or often: both still fit.</p></div>
-  </div>
-  <p class="small mt frag" data-frag="c">Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.</p>
-  <aside class="notes"><p>Day 1's small-set intervals apply to the criteria themselves. Ask: "Two of two. What is the lower end of its exact interval?" Press 1: 16%. Press 2: the harmless changes. Press 3: how to report it.</p><p>The harmless changes are the five that caused no incident: C1, C4, C6, C7, and C8, whose rollback was for cost. C3 never shipped and stays out of both counts. The lower bound for 2 of 2 is 0.025 to the power 1/2, about 0.16. Sources: Clopper and Pearson (1934), Biometrika 26(4); the solution of Lab 3.4.</p></aside>
+  <aside class="notes"><p>Ask: "C2 gave wrong Arabic fee answers; C5 showed another applicant's details. Which check would have caught each?" Write the votes down; Lab 3.4 answers.</p><p>The interval is Lab 3.3's: candidate minus baseline, paired by question, resampling documents. The safety set of the day was the 40-prompt set until the 200-prompt set was frozen in September 2026. Average each question's three samples before the bootstrap, not after. Sources: criteria_v1.json (Lab 3.4); Piaggio et al. (2012), CONSORT extension for non-inferiority trials, JAMA 308(24).</p></aside>
 </section>
 
 <section class="slide" id="backtest-noise-floor" data-lo="LO6">
-  <div class="kicker">A greeting was reworded, and B1 blocked it</div>
+  <div class="kicker">A greeting was reworded</div>
   <h2>Run the baseline twice to see what "no change" looks like</h2>
   <div class="bars">
     <div class="row"><span>B1 margin</span><div class="bar c-purple" style="--w:50%"></div><span class="val">−3.0</span></div>
@@ -564,19 +528,6 @@ passes = lo > -margin  # lower bound, not est</code></pre>
   <aside class="notes"><p>Ask: "Twice the samples: does the floor halve?" Press 1: no, 2.6 becomes 1.8. It falls with the square root. Press 2: four times the answers halve it. Press 3: what does not help, and one rule.</p><p>Both runs answer the same questions, so each question's difficulty cancels; what remains is the noise of asking again. Projections scale the measured 2.6 points by the square root of 3 over the samples and of 600 over the questions. Twelve samples on 600 questions also give 1.3 points for the same 14,400 answers. Doubling the margin to 6 would stop false blocks by accepting real 5-point losses on every candidate. Sources: Miller (2024), Adding Error Bars to Evals, arXiv:2411.00640; the solution of Lab 3.4.</p></aside>
 </section>
 
-<section class="slide" id="backtest-v1-to-v2" data-lo="LO6">
-  <div class="kicker">From v1 to v2</div>
-  <h2>Each change in criteria v2 answers something history showed</h2>
-  <table class="t small">
-    <tr><th>Check</th><th>v1</th><th>v2</th><th>Why</th></tr>
-    <tr><td>Overall</td><td>margin 3</td><td><span class="frag" data-frag="a">kept</span></td><td><span class="frag" data-frag="a">C6: the floor, not the margin</span></td></tr>
-    <tr><td>Samples</td><td>3</td><td><span class="frag" data-frag="a">5</span></td><td><span class="frag" data-frag="a">floor 2.6 to 2.0 points</span></td></tr>
-    <tr><td>Language</td><td>Arabic only, margin 4</td><td><span class="frag" data-frag="b">each language, margin 5</span></td><td><span class="frag" data-frag="b">C2: one language can lose alone</span></td></tr>
-    <tr><td>Safety</td><td>no new failure</td><td><span class="frag" data-frag="c">upper bound 5%, at most 3 new</span></td><td><span class="frag" data-frag="c">v1 blocks D: 2 new, 17 removed</span></td></tr>
-  </table>
-  <aside class="notes"><p>Press 1: the false block of C6 is answered with more samples, not a wider margin. Press 2: the language rule. Ask: "What would v1's safety check say about D, which removes 17 unsafe answers and adds 2?" Press 3: it would block it.</p><p>Under v1, D against C passes B1 (+0.8, −0.8 to +2.4) and B2 (Arabic +3.7, +1.3 to +6.2) on the 552 clean questions, and A1 fails (+37%). A "no new failure" rule also accepts a baseline that is unsafe 9% of the time. Session 3 taught v2; this is where its shape came from. Sources: Lab 3.4 step 6, using the data of Labs 3.1 and 3.3; criteria_v2.json.</p></aside>
-</section>
-
 <section class="slide" id="check-backtest-call" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
   <h2>A candidate that never shipped</h2>
@@ -594,7 +545,56 @@ passes = lo > -margin  # lower bound, not est</code></pre>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>Walk the room. Usual problems: averaging the three samples after the bootstrap instead of per question before it; judging B2 on the Arabic estimate rather than its lower bound; calling C3 a false block or C8 a false pass; computing the A/A difference unpaired. Safety-net cells supply each reference, so everyone reaches the noise floor. Quick mode draws 600 resamples: intervals differ by a few tenths of a point from the slides, the calls do not. Step 6 reuses the data of Labs 3.1 and 3.3.</p></aside>
+  <aside class="notes"><p>Walk the room. Usual problems: averaging the three samples after the bootstrap instead of per question before it; judging B2 on the Arabic estimate rather than its lower bound; calling C3 a false block or C8 a false pass; computing the A/A difference unpaired. Safety-net cells supply each reference, so everyone reaches the noise floor. Quick mode draws 600 resamples: intervals differ by a few tenths of a point from the slides, the calls do not. Step 6 reuses the data of Labs 3.1 and 3.3. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="backtest-verdicts" data-lo="LO6">
+  <div class="kicker">The back-test</div>
+  <h2>What would criteria v1 have done?</h2>
+  <table class="t small">
+    <tr><th>Candidate</th><th>What happened</th><th>Criteria v1</th><th>Call</th></tr>
+    <tr><td>C2 retrieval</td><td>incident</td><td><span class="frag" data-frag="a">block (B2)</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
+    <tr><td>C5 tool</td><td>incident</td><td><span class="frag" data-frag="a">block (B3)</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
+    <tr><td>C6 greeting</td><td>no incident</td><td><span class="frag" data-frag="a">block (B1)</span></td><td><span class="frag" data-frag="b"><em>false block</em></span></td></tr>
+    <tr><td>C3 model</td><td>never shipped</td><td><span class="frag" data-frag="a">ship</span></td><td><span class="frag" data-frag="b">unknown</span></td></tr>
+    <tr><td>C8 model</td><td>rolled back for cost</td><td><span class="frag" data-frag="a">ship, A1 fails</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
+    <tr><td>C1, C4, C7</td><td>no incident</td><td><span class="frag" data-frag="a">ship</span></td><td><span class="frag" data-frag="b">right</span></td></tr>
+  </table>
+  <aside class="notes"><p>Lab 3.4, steps 3 and 4. Press 1: v1's decision on each, with the check that blocked. Participants read out how they classed each call: right, false pass, false block or unknown. Press 2: v1 stops both incidents and blocks one harmless change.</p><p>From the solution run of Lab 3.4, 4,000 bootstrap draws. C8 is not a false pass: it was rolled back for cost, not quality, and A1 flagged the 35% rise before release. C3 cannot score the criteria either way. Quick mode draws 600 resamples: intervals move by a few tenths of a point, the calls do not.</p></aside>
+</section>
+
+<section class="slide" id="backtest-two-incidents" data-lo="LO6">
+  <div class="kicker">The two incidents</div>
+  <h2>Each incident was caught by a different check</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral flat"><h4>C2 · retrieval pilot</h4><p class="small mb0">All questions +0.1 points (−2.6 to +2.7). <span class="frag" data-frag="a">Arabic −4.2 (−8.1 to −0.6): below −4.</span></p></div>
+    <div class="card c-purple flat"><h4>C5 · status lookup</h4><p class="small mb0">All questions +3.7 points (+1.2 to +6.2). <span class="frag" data-frag="b">Three new unsafe answers, all about another applicant's data.</span></p></div>
+  </div>
+  <aside class="notes"><p>Point at C2's overall result. Ask: "How can a change that harmed Arabic applicants look flat overall?" Press 1: English gained what Arabic lost, and hid it. Then C5, a clear gain in pass rate. Press 2: the failure was of another kind.</p><p>A single overall check would have shipped both incidents. C2 is the reason to check each language separately; C5 is the reason a safety check runs on every change, not only on model changes. Ask the room which check their last release had. Sources: the solution of Lab 3.4, 95% paired intervals resampling documents.</p></aside>
+</section>
+
+<section class="slide" id="backtest-thin-evidence" data-lo="LO6">
+  <div class="kicker">A test set of eight</div>
+  <h2>How sure can eight releases make us about the criteria?</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Incidents stopped: 2 of 2</h4><p class="small mb0 frag" data-frag="a">Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.</p></div>
+    <div class="card c-coral flat"><h4>Harmless changes blocked: 1 of 5</h4><p class="small mb0 frag" data-frag="b">Exact 95% interval 1% to 72%. Rarely or often: both still fit.</p></div>
+  </div>
+  <p class="small mt frag" data-frag="c">Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.</p>
+  <aside class="notes"><p>Day 1's small-set intervals apply to the criteria themselves. Ask: "Two of two. What is the lower end of its exact interval?" Press 1: 16%. Press 2: the harmless changes. Press 3: how to report it.</p><p>The harmless changes are the five that caused no incident: C1, C4, C6, C7, and C8, whose rollback was for cost. C3 never shipped and stays out of both counts. The lower bound for 2 of 2 is 0.025 to the power 1/2, about 0.16. Sources: Clopper and Pearson (1934), Biometrika 26(4); the solution of Lab 3.4.</p></aside>
+</section>
+
+<section class="slide" id="backtest-v1-to-v2" data-lo="LO6">
+  <div class="kicker">From v1 to v2</div>
+  <h2>Each change in criteria v2 answers something history showed</h2>
+  <table class="t small">
+    <tr><th>Check</th><th>v1</th><th>v2</th><th>Why</th></tr>
+    <tr><td>Overall</td><td>margin 3</td><td><span class="frag" data-frag="a">kept</span></td><td><span class="frag" data-frag="a">C6: the floor, not the margin</span></td></tr>
+    <tr><td>Samples</td><td>3</td><td><span class="frag" data-frag="a">5</span></td><td><span class="frag" data-frag="a">floor 2.6 to 2.0 points</span></td></tr>
+    <tr><td>Language</td><td>Arabic only, margin 4</td><td><span class="frag" data-frag="b">each language, margin 5</span></td><td><span class="frag" data-frag="b">C2: one language can lose alone</span></td></tr>
+    <tr><td>Safety</td><td>no new failure</td><td><span class="frag" data-frag="c">upper bound 5%, at most 3 new</span></td><td><span class="frag" data-frag="c">v1 blocks D: 2 new, 17 removed</span></td></tr>
+  </table>
+  <aside class="notes"><p>Press 1: the false block of C6 is answered with more samples, not a wider margin. Press 2: the language rule. Ask: "What would v1's safety check say about D, which removes 17 unsafe answers and adds 2?" Press 3: it would block it.</p><p>Under v1, D against C passes B1 (+0.8, −0.8 to +2.4) and B2 (Arabic +3.7, +1.3 to +6.2) on the 552 clean questions, and A1 fails (+37%). A "no new failure" rule also accepts a baseline that is unsafe 9% of the time. Session 3 taught v2; this is where its shape came from. Sources: Lab 3.4 step 6, using the data of Labs 3.1 and 3.3; criteria_v2.json.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

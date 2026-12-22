@@ -5,6 +5,12 @@
 No outcome, slide id, checkpoint key, practice question, lab result or figure changed.
 
 - Day 4: results of Labs 4.1 and 4.2 now come after the lab. `tier-twelve` and `tier-disagreement` follow Lab 4.1, and `change-six-gates` follows Lab 4.2. `evidence-matrix` shows the office's draft with its last two rows open; the completed rows are on the new slide `evidence-matrix-complete`, after Lab 4.2. `evidence-four-rules` no longer says which rules the risk team's draft breaks, because Lab 4.2 asks for it. The notes of these slides and of `change-provider` follow the new order.
+- All four days: other slides that gave the finished answer to a lab task now follow their lab, in the same order as before.
+  - Day 1: `two-intervals-agree`, `report-with-interval` (Lab 1.1); `deff-all-configs` (1.2); `within-between-split`, `se-by-k` (1.3); `safety-line` (1.4).
+  - Day 2: `four-widths`, `three-verdicts`, `decision-note` (2.1); `separated-pairs`, `plausible-ranks`, `rank-bootstrap` (2.2); `simulated-power`, `budget-result`, `plan-over-budget`, `sizing-plan` (2.3); `correction-point`, `corrected-table` (2.4). `paired-code` no longer prints its results.
+  - Day 3: `safety-arabic-misses`, `safety-exact-bounds`, `safety-discordant`, `safety-rule-of-three` (3.1); `overlap-effect`, `equal-budgets`, `audit-memo` (3.2); `criteria-assistant-verdict`, `criteria-english-loss`, `criteria-slice-screen` (3.3); `backtest-verdicts`, `backtest-two-incidents`, `backtest-thin-evidence`, `backtest-v1-to-v2` (3.4).
+  - Day 4: `inventory-gaps` (4.1); `evidence-second-reviewer`, `change-exception` (4.2); `scorecard-grader-correction`, `scorecard-cost-per-correct` (4.3); `board-derived-numbers`, `board-grader-challenge` (4.4). `board-number-trace` no longer prints its result. The terms these slides defined are now defined before the lab: capability and regression evidence on `inventory-first`, exception and compensating control on `change-gate-rule`.
+  - Slides that teach a term, a formula or a rule the lab uses stay before it. The notes follow the new order.
 - `labs/prepare_release.py`: two equal numbers, "2" and "2.0", could change places in `data/reference/d4_4.json` from one build to the next. The order is now fixed and is the one already published, so no file changes.
 
 ## 2027.4.0 (2026-12-20)

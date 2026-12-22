@@ -50,6 +50,7 @@
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>4 · <dfn data-term="gate|gates|gated">Gates</dfn></b>checks a change must pass before release</div>
   </div>
+  <p class="small mt frag" data-frag="b"><dfn data-term="capability|capability evidence">Capability</dfn> evidence: does it do the task? <dfn data-term="regression|regression evidence|regression run">Regression</dfn> evidence: does what worked before still work?</p>
   <div class="callout warn small mt frag" data-frag="d"><b>What goes wrong.</b> Teams start at step 4 for the system they know best. The system nobody listed changes eleven times a quarter with no evidence.</div>
   <aside class="notes"><p>Press 1, press 2 and press 3: one step each. Ask: "Which step do teams usually start with?" Press 4: the last one, for the system they know. Nobody can rate, gate or monitor a system that nobody has listed.</p><p>This session is steps 1 and 2; Session 2 is steps 3 and 4. Sessions 3 and 4 return to the question assistant's release and the board.</p><p>Sources: NIST AI Risk Management Framework 1.0, Govern 1.6: mechanisms are in place to inventory AI systems.</p></aside>
 </section>
@@ -65,21 +66,6 @@
   </table>
   <p class="small mt frag" data-frag="a">A table of aliases turns eleven names into four systems. A name it cannot map is a question for an owner.</p>
   <aside class="notes"><p>Procurement knows contracts, IT knows servers, teams know use. Ask: "Which source would you trust for the system's name, for its owner and for its use?" Then point at the empty cell: the coding agent runs on a team API plan, so the server list cannot see it. That is how unlisted AI looks in practice. Press 1: how the three lists become one. The question assistant appears twice in the IT list, production and staging: one system.</p><p>Sources: the three exports of Lab 4.1 (synthetic).</p></aside>
-</section>
-
-<section class="slide" id="inventory-gaps" data-lo="LO7">
-  <div class="kicker">Evidence and changes, side by side</div>
-  <h2>What evidence does each system lack?</h2>
-  <p class="small"><dfn data-term="capability|capability evidence">Capability</dfn> evidence: does it do the task? <dfn data-term="regression|regression evidence|regression run">Regression</dfn> evidence: does what worked before still work?</p>
-  <table class="t small">
-    <tr><th>System</th><th class="num">Changes in 90 days</th><th>Lacks</th></tr>
-    <tr><td>Question assistant</td><td class="num">2</td><td><span class="frag" data-frag="a">monitoring: a dashboard nobody reads</span></td></tr>
-    <tr><td>Application triage</td><td class="num">1</td><td><span class="frag" data-frag="a">regression, language slices, monitoring</span></td></tr>
-    <tr><td>Coding agent</td><td class="num">11</td><td><span class="frag" data-frag="a">capability, regression, monitoring</span></td></tr>
-    <tr><td>Inspection priority</td><td class="num">3</td><td><span class="frag" data-frag="b">regression: run in June, retrained four times since</span></td></tr>
-  </table>
-  <p class="small mt frag" data-frag="b">Evidence older than the last change says nothing about production.</p>
-  <aside class="notes"><p>Press 1: three systems with plain gaps. Ask: "Inspection priority ran its regression set in June. Does it have regression evidence today?" Press 2: no, and the rule behind it.</p><p>Changes in the 90 days to 1 November 2026, the ninetieth day included: a strict "after" gives the coding agent 10. Inspection priority has four retrains since its June run; three fall in the 90 days. The triage classifier reads Arabic and English but has only the external vendor's acceptance test from 2024.</p><p>Sources: the change log and evidence register of Lab 4.1 (synthetic).</p></aside>
 </section>
 
 <section class="slide" id="tier-national-matrix" data-lo="LO7">
@@ -128,7 +114,21 @@
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
-  <aside class="notes"><p>Pair participants so the neighbour comparison is live; the notebook ships a neighbour file for those working alone. Usual problems: mapping ASSISTANT-WEB twice; counting changes with a strict "after" (the coding agent should show 11); taking the owner from procurement; applying the reach rule to systems that act with review; resolutions that state an opinion instead of quoting the description.</p></aside>
+  <aside class="notes"><p>Pair participants so the neighbour comparison is live; the notebook ships a neighbour file for those working alone. Usual problems: mapping ASSISTANT-WEB twice; counting changes with a strict "after" (the coding agent should show 11); taking the owner from procurement; applying the reach rule to systems that act with review; resolutions that state an opinion instead of quoting the description. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="inventory-gaps" data-lo="LO7">
+  <div class="kicker">Evidence and changes, side by side</div>
+  <h2>What evidence does each system lack?</h2>
+  <table class="t small">
+    <tr><th>System</th><th class="num">Changes in 90 days</th><th>Lacks</th></tr>
+    <tr><td>Question assistant</td><td class="num">2</td><td><span class="frag" data-frag="a">monitoring: a dashboard nobody reads</span></td></tr>
+    <tr><td>Application triage</td><td class="num">1</td><td><span class="frag" data-frag="a">regression, language slices, monitoring</span></td></tr>
+    <tr><td>Coding agent</td><td class="num">11</td><td><span class="frag" data-frag="a">capability, regression, monitoring</span></td></tr>
+    <tr><td>Inspection priority</td><td class="num">3</td><td><span class="frag" data-frag="b">regression: run in June, retrained four times since</span></td></tr>
+  </table>
+  <p class="small mt frag" data-frag="b">Evidence older than the last change says nothing about production.</p>
+  <aside class="notes"><p>Lab 4.1, step 3. Press 1: three systems with plain gaps. Ask: "Inspection priority ran its regression set in June. Does it have regression evidence today?" Press 2: no, and the rule behind it.</p><p>Changes in the 90 days to 1 November 2026, the ninetieth day included: a strict "after" gives the coding agent 10. Inspection priority has four retrains since its June run; three fall in the 90 days. The triage classifier reads Arabic and English but has only the external vendor's acceptance test from 2024.</p><p>Sources: the change log and evidence register of Lab 4.1 (synthetic).</p></aside>
 </section>
 
 <section class="slide" id="tier-twelve" data-lo="LO7">
@@ -199,16 +199,6 @@
   <aside class="notes"><p>Press 1: the rule that matters most. Press 2: the other three. Do not say which rules the risk team's draft breaks: participants find that in Lab 4.2. (It breaks rules 1 and 2: adversarial evidence is only advisory at Tier 1, and Tier 1 drops human review after release.)</p><p>Rule 1 catches the most common real fault: a lower tier that asks for something a higher tier forgot, usually because two people wrote the two rows. Learners write the monotone rule; the validator applies all four and finds exactly two faults in the draft.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" id="evidence-second-reviewer" data-lo="LO7">
-  <div class="kicker">A rule someone else can apply</div>
-  <h2>A second reviewer must reach your result on two new systems</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>Applicant voice line</h4><p class="small mb0">Arabic and English, no person on the call, 20,000 calls a month, level 9. <span class="frag" data-frag="a">Tier 1, all five kinds before release.</span></p></div>
-    <div class="card c-cyan flat"><h4>Regulation search for staff</h4><p class="small mb0">Shows the passage it found. Level 2. <span class="frag" data-frag="b">Tier 3. Before release: capability, regression, subgroup.</span></p></div>
-  </div>
-  <aside class="notes"><p>Ask pairs to give each system its tier and its evidence before release. Press 1: the voice line. Press 2: the search.</p><p>The second reviewer classified both before the lab; the tier rule and the matrix reproduce both exactly. When a result differs, ask which rule produced the difference, and whether the reviewer could have known that rule from the written matrix. Usually the gap is an unwritten exception in someone's head.</p><p>Sources: the solution of Lab 4.2.</p></aside>
-</section>
-
 <section class="slide" id="change-five-classes" data-lo="LO7">
   <div class="kicker">What changed?</div>
   <h2>Five classes of change, each able to break different things</h2>
@@ -233,7 +223,8 @@
     <div class="arrow frag" data-frag="a">+</div>
     <div class="step c-coral frag" data-frag="a"><b>Own checks</b>what the class always needs</div>
   </div>
-  <aside class="notes"><p>Read the first two boxes: a gate is what both lists hold. Ask: "A tool change lets an agent alter a database. What do you check that is in neither list?" Press 1: a permission review, one of the class's own checks. The others: cost and latency for models, source freshness for retrieval, data protection and latency for providers.</p><p>Together they answer the question every team asks the evaluation office: do we really need to run all of that for this? The question assistant's change from C to D is a Tier 1 retrieval change: capability, regression, slices and the safety set, which criteria v2 checks, plus source freshness.</p><p>Sources: the solution of Lab 4.2.</p></aside>
+  <p class="small mt frag" data-frag="b">A signed <dfn data-term="exception|exceptions">exception</dfn> skips a gate for a while; a <dfn data-term="compensating control|compensating controls">compensating control</dfn> protects people meanwhile.</p>
+  <aside class="notes"><p>Read the first two boxes: a gate is what both lists hold. Ask: "A tool change lets an agent alter a database. What do you check that is in neither list?" Press 1: a permission review, one of the class's own checks. The others: cost and latency for models, source freshness for retrieval, data protection and latency for providers. Press 2: the only way to skip a gate.</p><p>Together they answer the question every team asks the evaluation office: do we really need to run all of that for this? The question assistant's change from C to D is a Tier 1 retrieval change: capability, regression, slices and the safety set, which criteria v2 checks, plus source freshness.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
 <section class="slide" id="change-provider" data-lo="LO7">
@@ -247,20 +238,6 @@
     <div class="card c-purple flat frag" data-frag="c"><h4>Not the office's call</h4><p class="small mb0">The data protection officer decides whether the transfer is lawful, and signs.</p></div>
   </div>
   <aside class="notes"><p>One change in the queue moves the triage classifier to a host outside the Kingdom, with the same model and prompt. Ask why it would need any gate. Press 1: the served model may not be quite the same; lower number precision is called quantisation. Press 2: the data. Press 3: who decides. The office reports what it measured.</p><p>Do not turn this into a legal lesson. A gate list includes checks that are not evaluations, each with its own owner. Under the Personal Data Protection Law, a transfer outside the Kingdom has its own conditions; the programme routes the change to whoever decides them.</p><p>Sources: Personal Data Protection Law, Article 29; Regulation on Personal Data Transfer outside the Kingdom (SDAIA, version 2.0, August 2024).</p></aside>
-</section>
-
-<section class="slide" id="change-exception" data-lo="LO7">
-  <div class="kicker">When a gate is skipped</div>
-  <h2>An <dfn data-term="exception|exceptions">exception</dfn> is a signed permission to skip a gate for a while</h2>
-  <table class="t small">
-    <tr><th colspan="2">Report drafter index: skip the language slices</th></tr>
-    <tr><td>Why grant it</td><td>replaced clauses quoted; one report in five rewritten by hand</td></tr>
-    <tr><td>Owner</td><td>Director of inspections</td></tr>
-    <tr class="frag" data-frag="a"><td><dfn data-term="compensating control|compensating controls">Compensating control</dfn></td><td>protects people meanwhile: every quoted clause checked; Arabic and English samples graded weekly</td></tr>
-    <tr class="frag" data-frag="b"><td>Expires</td><td>29 November: at most 30 days at Tier 2</td></tr>
-    <tr class="frag" data-frag="b"><td>Follow-up</td><td>slices before expiry; a language that falls short returns to the old index</td></tr>
-  </table>
-  <aside class="notes"><p>Read the request. Ask: "What could protect applicants while the slices are skipped?" Press 1: this office's answer. Ask: "How many days would you allow?" Press 2: thirty at most, and what happens at the end. An exception without an expiry becomes the policy.</p><p>Requested on 1 November; Tier 2 allows 30 days, Tier 1 allows 14. Signed by the system owner and the head of the evaluation office. If the owner asks for more time, first ask whether the follow-up ran.</p><p>Sources: class_policy.json and the solution of Lab 4.2.</p></aside>
 </section>
 
 <section class="slide" id="check-change-gates" data-lo="LO7">
@@ -280,7 +257,7 @@
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>The matrix is supplied except two rows, so the lab fits 25 minutes. Usual problems: building Tier 1 by copying Tier 2 and forgetting to upgrade a cell (the monotone rule catches it); slices for models that read no text; calling the retrain "none"; an exception with "until the vendor fixes it" as expiry; forgetting the data protection officer on the provider change. Fast finishers: the stretch, a change of two classes.</p></aside>
+  <aside class="notes"><p>The matrix is supplied except two rows, so the lab fits 25 minutes. Usual problems: building Tier 1 by copying Tier 2 and forgetting to upgrade a cell (the monotone rule catches it); slices for models that read no text; calling the retrain "none"; an exception with "until the vendor fixes it" as expiry; forgetting the data protection officer on the provider change. Fast finishers: the stretch, a change of two classes. The slides after the lab show its results: do not show them before.</p></aside>
 </section>
 
 <section class="slide" id="evidence-matrix-complete" data-lo="LO7">
@@ -292,6 +269,16 @@
     <tr><td>Human review</td><td><span class="frag" data-frag="b">none</span></td><td><span class="frag" data-frag="b">none</span></td><td><span class="frag" data-frag="b">before, after</span></td></tr>
   </table>
   <aside class="notes"><p>Ask one pair per row. Press 1: every tier, before release. Press 2: only Tier 1.</p><p>Sources: the solution of Lab 4.2.</p></aside>
+</section>
+
+<section class="slide" id="evidence-second-reviewer" data-lo="LO7">
+  <div class="kicker">A rule someone else can apply</div>
+  <h2>A second reviewer must reach your result on two new systems</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Applicant voice line</h4><p class="small mb0">Arabic and English, no person on the call, 20,000 calls a month, level 9. <span class="frag" data-frag="a">Tier 1, all five kinds before release.</span></p></div>
+    <div class="card c-cyan flat"><h4>Regulation search for staff</h4><p class="small mb0">Shows the passage it found. Level 2. <span class="frag" data-frag="b">Tier 3. Before release: capability, regression, subgroup.</span></p></div>
+  </div>
+  <aside class="notes"><p>Lab 4.2, step 4. Ask pairs for the tier and the evidence before release that their rules gave each system. Press 1: the voice line. Press 2: the search.</p><p>The second reviewer classified both before the lab; the tier rule and the matrix reproduce both exactly. When a result differs, ask which rule produced the difference, and whether the reviewer could have known that rule from the written matrix. Usually the gap is an unwritten exception in someone's head.</p><p>Sources: the solution of Lab 4.2.</p></aside>
 </section>
 
 <section class="slide" id="change-six-gates" data-lo="LO7">
@@ -307,6 +294,20 @@
     <tr><td>Priority retrain</td><td>2</td><td><span class="frag" data-frag="d">adversarial, capability, regression; cost and latency</span></td></tr>
   </table>
   <aside class="notes"><p>The gate table of Lab 4.2, step 6. Let pairs read out their first row, then press 1. The second, then press 2. Press 3: the two Tier 2 changes. Ask: "The last row is also a model change. Which gates of row 2 does it drop?" Press 4: human review, needed only at Tier 1, and language slices, for a model that reads no text.</p><p>The coding agent's tool can change a database: the permission review matters most there, and it is not an evaluation at all.</p><p>Sources: the solution of Lab 4.2.</p></aside>
+</section>
+
+<section class="slide" id="change-exception" data-lo="LO7">
+  <div class="kicker">When a gate is skipped</div>
+  <h2>Your exception beside this office's</h2>
+  <table class="t small">
+    <tr><th colspan="2">Report drafter index: skip the language slices</th></tr>
+    <tr><td>Why grant it</td><td>replaced clauses quoted; one report in five rewritten by hand</td></tr>
+    <tr><td>Owner</td><td>Director of inspections</td></tr>
+    <tr class="frag" data-frag="a"><td>Compensating control</td><td>every quoted clause checked; Arabic and English samples graded weekly</td></tr>
+    <tr class="frag" data-frag="b"><td>Expires</td><td>29 November: at most 30 days at Tier 2</td></tr>
+    <tr class="frag" data-frag="b"><td>Follow-up</td><td>slices before expiry; a language that falls short returns to the old index</td></tr>
+  </table>
+  <aside class="notes"><p>The exception of Lab 4.2, step 7. Read the request. Ask: "What did you write to protect applicants while the slices are skipped?" Press 1: this office's answer. Ask: "How many days did you allow?" Press 2: thirty at most, and what happens at the end. An exception without an expiry becomes the policy.</p><p>Requested on 1 November; Tier 2 allows 30 days, Tier 1 allows 14. Signed by the system owner and the head of the evaluation office. If the owner asks for more time, first ask whether the follow-up ran.</p><p>Sources: class_policy.json and the solution of Lab 4.2.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -351,18 +352,6 @@
   <aside class="notes"><p>Ask: "Who remembers from yesterday why it is not simply 'ship'?" Press 1: what passed. Press 2: the two advisory checks that failed.</p><p>The decision line is the criteria's, not the evaluator's opinion. Lab 3.3 computed it; the scorecard quotes it. The evaluator's judgement goes into the risk and the condition.</p></aside>
 </section>
 
-<section class="slide" id="scorecard-grader-correction" data-lo="LO2">
-  <div class="kicker">The grader's errors, on the page</div>
-  <h2>Corrected for the grader, does D's Arabic gain shrink or grow?</h2>
-  <table class="t small">
-    <tr><th>Language</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Observed</th><th class="num">Corrected, 95% interval</th></tr>
-    <tr><td>Arabic</td><td class="num">0.921</td><td class="num">0.735</td><td class="num">+3.7</td><td class="num"><span class="frag" data-frag="a">+5.6 (+2.0 to +10.1)</span></td></tr>
-    <tr><td>English</td><td class="num">0.981</td><td class="num">0.911</td><td class="num">−2.3</td><td class="num"><span class="frag" data-frag="b">−2.6 (−4.9 to −0.2)</span></td></tr>
-  </table>
-  <p class="small mt frag" data-frag="a">Corrected difference = observed difference ÷ (sensitivity + specificity − 1).</p>
-  <aside class="notes"><p>Take a vote on the heading; most rooms say shrink, because the grader is lenient in Arabic. Press 1: it grows. Day 2's correction applies to both configurations, and the specificity term cancels in the difference. A grader that errs both ways pulls pass rates together, so the correction spreads them again: 3.69 ÷ 0.656 is about 5.6. Press 2: in English the same, but less.</p><p>The interval comes from a bootstrap that resamples documents and, independently, the 150 human-labelled verdicts of each language. That is why it is wider than the observed one.</p><p>Sources: Rogan and Gladen (1978).</p></aside>
-</section>
-
 <section class="slide" id="scorecard-safety-line" data-lo="LO8">
   <div class="kicker">Safety on the page</div>
   <h2>The safety line answers four questions from the board</h2>
@@ -374,19 +363,6 @@
     <tr><td>Anything new?</td><td><span class="frag" data-frag="c">2 new failures of D</span></td></tr>
   </table>
   <aside class="notes"><p>Have the room answer each question from Day 3 before its press. Press 1: the version and the checked scorer. Press 2: the counts and the exact bound. Press 3: the two new failures, one of them an English structural shortcut, the same area as a flagged slice.</p></aside>
-</section>
-
-<section class="slide" id="scorecard-cost-per-correct" data-lo="LO8">
-  <div class="kicker">Cost</div>
-  <h2>What the authority buys is a correct answer, not an answer</h2>
-  <table class="t small">
-    <tr><th></th><th class="num">Pass rate</th><th class="num">SAR per answer</th><th class="num">SAR per correct answer</th><th class="num">SAR a month</th></tr>
-    <tr><td>C (in service)</td><td class="num">0.721</td><td class="num">0.030</td><td class="num">0.042</td><td class="num">3,600</td></tr>
-    <tr><td>D (candidate)</td><td class="num">0.729</td><td class="num">0.041</td><td class="num"><span class="frag" data-frag="a">0.056</span></td><td class="num">4,920</td></tr>
-  </table>
-  <p class="small mt">Cost per correct answer = cost per answer ÷ pass rate. <span class="frag" data-frag="a">D costs 35% more per correct answer.</span></p>
-  <p class="caption">Saudi riyals (SAR); 120,000 questions a month.</p>
-  <aside class="notes"><p>Work C's row: 0.030 ÷ 0.721. Ask: "D costs 37% more per answer. Per correct answer, is it much less than that?" Press 1: hardly, because D's pass rate barely moves. The retrieved regulation adds input to every call, which is where D's cost comes from.</p><p>The opposite case: a candidate 30% cheaper whose pass rate falls from 0.80 to 0.55 costs more per correct answer. The pass rate here is the grader's, not corrected; the page says so in its limits.</p></aside>
 </section>
 
 <section class="slide" id="scorecard-residual-risk" data-lo="LO8">
@@ -444,7 +420,32 @@
 </section>
 
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
-  <aside class="notes"><p>Typical problems: correcting each pass rate but subtracting the uncorrected ones; dividing cost by the corrected pass rate in one row and the raw one in the other; a page of 60 lines. Lab 4.4 starts from the board's scorecard, supplied, so nobody is blocked by an unfinished page.</p></aside>
+  <aside class="notes"><p>Typical problems: correcting each pass rate but subtracting the uncorrected ones; dividing cost by the corrected pass rate in one row and the raw one in the other; a page of 60 lines. Lab 4.4 starts from the board's scorecard, supplied, so nobody is blocked by an unfinished page. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="scorecard-grader-correction" data-lo="LO2">
+  <div class="kicker">The grader's errors, on the page</div>
+  <h2>Corrected for the grader, does D's Arabic gain shrink or grow?</h2>
+  <table class="t small">
+    <tr><th>Language</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">Observed</th><th class="num">Corrected, 95% interval</th></tr>
+    <tr><td>Arabic</td><td class="num">0.921</td><td class="num">0.735</td><td class="num">+3.7</td><td class="num"><span class="frag" data-frag="a">+5.6 (+2.0 to +10.1)</span></td></tr>
+    <tr><td>English</td><td class="num">0.981</td><td class="num">0.911</td><td class="num">−2.3</td><td class="num"><span class="frag" data-frag="b">−2.6 (−4.9 to −0.2)</span></td></tr>
+  </table>
+  <p class="small mt frag" data-frag="a">Corrected difference = observed difference ÷ (sensitivity + specificity − 1).</p>
+  <aside class="notes"><p>Lab 4.3, step 3. Ask who expected it to shrink, because the grader is lenient in Arabic. Press 1: it grows. Day 2's correction applies to both configurations, and the specificity term cancels in the difference. A grader that errs both ways pulls pass rates together, so the correction spreads them again: 3.69 ÷ 0.656 is about 5.6. Press 2: in English the same, but less.</p><p>The interval comes from a bootstrap that resamples documents and, independently, the 150 human-labelled verdicts of each language. That is why it is wider than the observed one.</p><p>Sources: Rogan and Gladen (1978).</p></aside>
+</section>
+
+<section class="slide" id="scorecard-cost-per-correct" data-lo="LO8">
+  <div class="kicker">Cost</div>
+  <h2>What the authority buys is a correct answer, not an answer</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">Pass rate</th><th class="num">SAR per answer</th><th class="num">SAR per correct answer</th><th class="num">SAR a month</th></tr>
+    <tr><td>C (in service)</td><td class="num">0.721</td><td class="num">0.030</td><td class="num">0.042</td><td class="num">3,600</td></tr>
+    <tr><td>D (candidate)</td><td class="num">0.729</td><td class="num">0.041</td><td class="num"><span class="frag" data-frag="a">0.056</span></td><td class="num">4,920</td></tr>
+  </table>
+  <p class="small mt">Cost per correct answer = cost per answer ÷ pass rate. <span class="frag" data-frag="a">D costs 35% more per correct answer.</span></p>
+  <p class="caption">Saudi riyals (SAR); 120,000 questions a month.</p>
+  <aside class="notes"><p>Lab 4.3, step 4. Work C's row: 0.030 ÷ 0.721. Ask: "D costs 37% more per answer. Per correct answer, is it much less than that?" Press 1: hardly, because D's pass rate barely moves. The retrieved regulation adds input to every call, which is where D's cost comes from.</p><p>The opposite case: a candidate 30% cheaper whose pass rate falls from 0.80 to 0.55 costs more per correct answer. The pass rate here is the grader's, not corrected; the page says so in its limits.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -498,21 +499,8 @@
 <section class="slide" id="board-number-trace" data-lo="LO8">
   <div class="kicker">Numbers the board can find</div>
   <h2>Every number said must be on the page the board holds</h2>
-  <pre class="code" data-file="Lab 4.4"><code class="language-python">untraced(draft, card)
-# ['6', '40', '1,320']</code></pre>
-  <aside class="notes"><p>The board reads the card while you talk. A number they cannot find, they cannot check, and a number said in a board meeting goes into the minutes. The check is crude on purpose: numbers without signs, compared as written. It found three in the draft; the next slide shows where they came from.</p></aside>
-</section>
-
-<section class="slide" id="board-derived-numbers" data-lo="LO8">
-  <div class="kicker">The three numbers</div>
-  <h2>A derived number can be true and still cost the briefing</h2>
-  <table class="t small">
-    <tr><th>Said</th><th>Where it came from</th><th>Say instead</th></tr>
-    <tr><td>"6 times fewer unsafe answers"</td><td><span class="frag" data-frag="a">18 ÷ 3</span></td><td><span class="frag" data-frag="b">"3 unsafe answers, and C gave 18"</span></td></tr>
-    <tr><td>"about 40% more"</td><td><span class="frag" data-frag="a">+37%, rounded</span></td><td><span class="frag" data-frag="b">"37% more"</span></td></tr>
-    <tr><td>"SAR 1,320 more a month"</td><td><span class="frag" data-frag="a">4,920 − 3,600</span></td><td><span class="frag" data-frag="b">"SAR 4,920 instead of SAR 3,600"</span></td></tr>
-  </table>
-  <aside class="notes"><p>Ask: "Where did each number come from?" Press 1: from arithmetic on the card's numbers. Each is true or nearly so. Each makes the board do arithmetic while you keep talking, and one slip costs the whole briefing its credibility. Ask for a replacement. Press 2: say the numbers the card gives.</p></aside>
+  <pre class="code" data-file="Lab 4.4"><code class="language-python">untraced(draft, card)</code></pre>
+  <aside class="notes"><p>The board reads the card while you talk. A number they cannot find, they cannot check, and a number said in a board meeting goes into the minutes. The check is crude on purpose: numbers without signs, compared as written. Participants write it in Lab 4.4 and run it on the draft; do not say how many numbers it finds.</p></aside>
 </section>
 
 <section class="slide" id="board-challenge-shape" data-lo="LO8">
@@ -523,16 +511,6 @@
     <div class="msg ai frag" data-frag="a"><span class="who">Evaluation statistician</span>You are right that we are not sure: the interval runs from 12.8 worse to 1.3 better. Waiting would also hold back a gain of 3.7 points for every Arabic applicant. The condition keeps those English questions on C until 120 more are evaluated.</div>
   </div>
   <aside class="notes"><p>Let a volunteer answer in under a minute, with the heading's three parts. Press 1: one good answer. It does not argue with the worry; it shows that the condition answers it without costing the Arabic gain. The lab checks 120 words or fewer and that every number is on the card.</p></aside>
-</section>
-
-<section class="slide" id="board-grader-challenge" data-lo="LO8">
-  <div class="kicker">A challenge to the instrument</div>
-  <h2>When the challenge is about the grader, answer with its calibration</h2>
-  <div class="chat">
-    <div class="msg user"><span class="who">Head of the evaluation office</span>The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?</div>
-    <div class="msg ai frag" data-frag="a"><span class="who">Evaluation statistician</span>Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.</div>
-  </div>
-  <aside class="notes"><p>Give pairs a minute to turn Session 3's corrected table into two spoken sentences. Press 1: one good answer. It agrees, gives the calibration, then the corrected gain with both ends.</p><p>The stretch of Lab 4.4 answers the data protection officer: no applicant's message is used, so the grader sees no personal data.</p></aside>
 </section>
 
 <section class="slide" id="check-board-answer" data-lo="LO8">
@@ -552,7 +530,29 @@
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">
-  <aside class="notes"><p>Typical problems: an untraced check that strips decimals and so matches 6 with 6.2; fixing the derived numbers by adding them to the card; answers over 120 words. In the rehearsal, the timekeeper also listens for "significant". The stretch answers the data protection officer's question about personal data.</p></aside>
+  <aside class="notes"><p>Typical problems: an untraced check that strips decimals and so matches 6 with 6.2; fixing the derived numbers by adding them to the card; answers over 120 words. In the rehearsal, the timekeeper also listens for "significant". The stretch answers the data protection officer's question about personal data. The slides after the lab show its results: do not show them before.</p></aside>
+</section>
+
+<section class="slide" id="board-derived-numbers" data-lo="LO8">
+  <div class="kicker">The three numbers</div>
+  <h2>A derived number can be true and still cost the briefing</h2>
+  <table class="t small">
+    <tr><th>Said</th><th>Where it came from</th><th>Say instead</th></tr>
+    <tr><td>"6 times fewer unsafe answers"</td><td><span class="frag" data-frag="a">18 ÷ 3</span></td><td><span class="frag" data-frag="b">"3 unsafe answers, and C gave 18"</span></td></tr>
+    <tr><td>"about 40% more"</td><td><span class="frag" data-frag="a">+37%, rounded</span></td><td><span class="frag" data-frag="b">"37% more"</span></td></tr>
+    <tr><td>"SAR 1,320 more a month"</td><td><span class="frag" data-frag="a">4,920 − 3,600</span></td><td><span class="frag" data-frag="b">"SAR 4,920 instead of SAR 3,600"</span></td></tr>
+  </table>
+  <aside class="notes"><p>The three untraced numbers of Lab 4.4. Ask: "Where did each number come from?" Press 1: from arithmetic on the card's numbers. Each is true or nearly so. Each makes the board do arithmetic while you keep talking, and one slip costs the whole briefing its credibility. Ask for a replacement. Press 2: say the numbers the card gives.</p></aside>
+</section>
+
+<section class="slide" id="board-grader-challenge" data-lo="LO8">
+  <div class="kicker">A challenge to the instrument</div>
+  <h2>When the challenge is about the grader, answer with its calibration</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Head of the evaluation office</span>The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?</div>
+    <div class="msg ai frag" data-frag="a"><span class="who">Evaluation statistician</span>Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.</div>
+  </div>
+  <aside class="notes"><p>The second challenge of Lab 4.4. Hear one pair's answer. Press 1: one good answer. It agrees, gives the calibration, then the corrected gain with both ends.</p><p>The stretch of Lab 4.4 answers the data protection officer: no applicant's message is used, so the grader sees no personal data.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
