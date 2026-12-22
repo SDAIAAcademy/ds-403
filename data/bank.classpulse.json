@@ -71,9 +71,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 14
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 12
     },
     {
       "id": "check-clusters-q1",
@@ -107,9 +107,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 23
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 22
     },
     {
       "id": "check-samples-q1",
@@ -143,9 +143,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 31
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 29
     },
     {
       "id": "check-coverage-q1",
@@ -179,9 +179,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 45
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 44
     },
     {
       "id": "review-day1-q1",
@@ -215,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
       "slide": 3
     },
     {
@@ -251,9 +251,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 12
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 9
     },
     {
       "id": "check-ranking-q1",
@@ -287,9 +287,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 20
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 18
     },
     {
       "id": "check-sizing-q1",
@@ -323,9 +323,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 33
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 30
     },
     {
       "id": "check-correction-q1",
@@ -359,9 +359,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 46
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 45
     },
     {
       "id": "review-day2-q1",
@@ -395,8 +395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
       "slide": 3
     },
     {
@@ -431,9 +431,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 14
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 11
     },
     {
       "id": "check-budgets-q1",
@@ -467,9 +467,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 25
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 23
     },
     {
       "id": "check-non-inferiority-q1",
@@ -503,9 +503,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 37
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 35
     },
     {
       "id": "check-backtest-call-q1",
@@ -539,9 +539,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 49
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 46
     },
     {
       "id": "review-day3-q1",
@@ -575,8 +575,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
       "slide": 3
     },
     {
@@ -611,9 +611,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 13
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 10
     },
     {
       "id": "check-change-gates-q1",
@@ -647,9 +647,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 25
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 22
     },
     {
       "id": "check-scorecard-row-q1",
@@ -683,9 +683,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 37
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 36
     },
     {
       "id": "check-board-answer-q1",
@@ -719,9 +719,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 48
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 47
     },
     {
       "id": "d1-population",
@@ -755,8 +755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d1-se-by-hand",
@@ -790,8 +790,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d1-deff",
@@ -825,8 +825,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d1-more-docs",
@@ -861,8 +861,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d1-samples",
@@ -896,8 +896,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d1-pass-at-k",
@@ -931,8 +931,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-wald-edge",
@@ -966,8 +966,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-coverage",
@@ -1001,8 +1001,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-zero-fail",
@@ -1036,8 +1036,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-paired-why",
@@ -1071,8 +1071,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-verdict",
@@ -1106,8 +1106,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-holm",
@@ -1141,8 +1141,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-ranks",
@@ -1176,8 +1176,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-size",
@@ -1211,8 +1211,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d2-budget",
@@ -1246,8 +1246,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-spec",
@@ -1281,8 +1281,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-agreement",
@@ -1316,8 +1316,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-correct",
@@ -1351,8 +1351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-carry",
@@ -1386,8 +1386,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-safety-scorer-audit",
@@ -1421,8 +1421,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
       "slide": 9
     },
     {
@@ -1458,9 +1458,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 12
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 15
     },
     {
       "id": "d4-overlap",
@@ -1494,8 +1494,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d4-normalise",
@@ -1529,8 +1529,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d4-budget",
@@ -1564,8 +1564,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000
     },
     {
       "id": "d3-criteria-lower-bound",
@@ -1599,9 +1599,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 30
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 31
     },
     {
       "id": "d3-criteria-safety-floor",
@@ -1635,9 +1635,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 32
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 33
     },
     {
       "id": "d3-backtest-false-block",
@@ -1671,9 +1671,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 43
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 48
     },
     {
       "id": "d3-backtest-noise-floor",
@@ -1708,9 +1708,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 47
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 45
     },
     {
       "id": "d4-tier-reach-rule",
@@ -1744,9 +1744,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 10
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 9
     },
     {
       "id": "d4-inventory-gaps",
@@ -1780,9 +1780,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 8
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 12
     },
     {
       "id": "d4-gates-tool-change",
@@ -1816,9 +1816,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 21
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 20
     },
     {
       "id": "d4-exception-index-rebuild",
@@ -1852,9 +1852,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 24
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 27
     },
     {
       "id": "d4-scorecard-corrected-difference",
@@ -1889,9 +1889,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 31
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 38
     },
     {
       "id": "d4-scorecard-cost-per-correct",
@@ -1925,9 +1925,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 33
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 39
     },
     {
       "id": "d4-board-derived-number",
@@ -1961,9 +1961,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
-      "slide": 45
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
+      "slide": 49
     },
     {
       "id": "d4-board-wait-challenge",
@@ -1997,8 +1997,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797773515000,
-      "updatedAt": 1797773515000,
+      "createdAt": 1797945075000,
+      "updatedAt": 1797945075000,
       "slide": 46
     }
   ]

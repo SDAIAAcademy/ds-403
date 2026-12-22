@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -118,16 +118,6 @@ Course map: Day 1 of 4, session 1 of 4
 
 > **This is the bootstrap.** The same recipe works for medians, differences and corrected rates later in the course.
 
-#### [day1#two-intervals-agree] Do the formula and the bootstrap agree?
-
-*Two methods, one score*
-
-| Method | SE | 95% interval |
-| --- | --- | --- |
-| Formula | 0.0178 | 71.2% to 78.1% |
-| Bootstrap over questions, 5,000 draws | 0.0178 | 71.2% to 78.2% |
-| Bootstrap over documents | 0.0254 | wider: session 2 |
-
 #### [day1#what-interval-says] The interval is about new questions, not about these 600
 
 *Reading an interval*
@@ -136,19 +126,6 @@ Course map: Day 1 of 4, session 1 of 4
 - **It does not say.** That D passes between 71.2% and 78.1% of these 600 questions: on these, the rate is known exactly.
 
 > **And it is silent** on questions of a different kind: dialect, new regulations, other agencies.
-
-#### [day1#report-with-interval] A score travels with its interval, its n, its samples and its temperature
-
-*Reporting*
-
-Prompt for Report line:
-
-```text
-D: 74.7% (95% CI 71.2 to 78.1), 600 questions, 1 sample each, temperature 0.2
-```
-
-- Without the interval, a one-point lead looks like a win.
-- Without n, samples and temperature, nobody can reproduce or compare it.
 
 #### [day1#check-sample] What does the interval describe?
 
@@ -175,6 +152,29 @@ Bootstrap configuration D's pass rate on the 600 questions and compare the inter
 - [ ] Compare the two intervals and the two distributions (5 min)
 - [ ] Write the score as a reader should see it (3 min)
 - [ ] ✱ Stretch: Bootstrap over documents and say why the interval widens
+
+#### [day1#two-intervals-agree] Do the formula and the bootstrap agree?
+
+*Two methods, one score*
+
+| Method | SE | 95% interval |
+| --- | --- | --- |
+| Formula | 0.0178 | 71.2% to 78.1% |
+| Bootstrap over questions, 5,000 draws | 0.0178 | 71.2% to 78.2% |
+| Bootstrap over documents | 0.0254 | wider: session 2 |
+
+#### [day1#report-with-interval] A score travels with its interval, its n, its samples and its temperature
+
+*Reporting*
+
+Prompt for Report line:
+
+```text
+D: 74.7% (95% CI 71.2 to 78.1), 600 questions, 1 sample each, temperature 0.2
+```
+
+- Without the interval, a one-point lead looks like a win.
+- Without n, samples and temperature, nobody can reproduce or compare it.
 
 ### Session 2: Clustered items
 
@@ -222,19 +222,6 @@ This is the clustered standard error. Deviations of the same sign add up inside 
 
 **249** D's 600 questions are worth about this many independent ones
 
-#### [day1#deff-all-configs] Is D's design effect unusual?
-
-*All four configurations*
-
-| Config | Mean | Naive SE | Clustered SE | DEFF | Effective n |
-| --- | --- | --- | --- | --- | --- |
-| A | 63.2% | 0.0165 | 0.0281 | 2.88 | 209 |
-| B | 69.8% | 0.0156 | 0.0258 | 2.72 | 221 |
-| C | 72.1% | 0.0153 | 0.0244 | 2.54 | 236 |
-| D | 74.3% | 0.0151 | 0.0234 | 2.41 | 249 |
-
-Every configuration's interval widens by half or more once documents are counted.
-
 #### [day1#cluster-bootstrap] Two independent ways to check the clustered standard error
 
 *Two checks*
@@ -279,6 +266,19 @@ Compute standard errors clustered by source document for four configurations, th
 - [ ] statsmodels with cluster covariance as a second check (4 min)
 - [ ] ✱ Stretch: Cluster by category instead and explain why eight clusters are too few
 
+#### [day1#deff-all-configs] Is D's design effect unusual?
+
+*All four configurations*
+
+| Config | Mean | Naive SE | Clustered SE | DEFF | Effective n |
+| --- | --- | --- | --- | --- | --- |
+| A | 63.2% | 0.0165 | 0.0281 | 2.88 | 209 |
+| B | 69.8% | 0.0156 | 0.0258 | 2.72 | 221 |
+| C | 72.1% | 0.0153 | 0.0244 | 2.54 | 236 |
+| D | 74.3% | 0.0151 | 0.0234 | 2.41 | 249 |
+
+Every configuration's interval widens by half or more once documents are counted.
+
 ### Session 3: Repeated samples
 
 #### [day1#s3] Repeated samples
@@ -301,31 +301,6 @@ Course map: Day 1 of 4, session 3 of 4
 - **Within-item variance.** Asked twice, the model may answer differently. More samples per question reduce this part.
 
 `Var(question mean) = between + within / K` for the mean of K samples per question.
-
-#### [day1#within-between-split] How much of the variance is the model's own randomness?
-
-*Configuration D, two temperatures*
-
-| Item | Value |
-| --- | --- |
-| 0.2 · between | 0.123 |
-| 0.2 · within | 0.068 |
-| 0.8 · between | 0.086 |
-| 0.8 · within | 0.124 |
-
-At temperature 0.8 it is more than half.
-
-#### [day1#se-by-k] How many samples per question are enough?
-
-*What more samples buy*
-
-| Samples per question | SE at 0.2 | SE at 0.8 |
-| --- | --- | --- |
-| 1 | 0.0179 | 0.0187 |
-| 5 | 0.0151 | 0.0136 |
-| 20 | 0.0145 | 0.0124 |
-
-600 questions, configuration D, ignoring clustering. Five samples help; twenty barely help more. The floor is the between-item part.
 
 #### [day1#three-estimands] Five tries at every question give three different pass rates
 
@@ -370,6 +345,31 @@ Split the variance of the pass rate into item and sampling parts at temperatures
 - [ ] The standard error for 1, 5 and 20 samples (5 min)
 - [ ] pass@5 and pass^5 next to the mean (4 min)
 - [ ] ✱ Stretch: Check the predicted standard error for K = 2 by subsampling the logs
+
+#### [day1#within-between-split] How much of the variance is the model's own randomness?
+
+*Configuration D, two temperatures*
+
+| Item | Value |
+| --- | --- |
+| 0.2 · between | 0.123 |
+| 0.2 · within | 0.068 |
+| 0.8 · between | 0.086 |
+| 0.8 · within | 0.124 |
+
+At temperature 0.8 it is more than half.
+
+#### [day1#se-by-k] How many samples per question are enough?
+
+*What more samples buy*
+
+| Samples per question | SE at 0.2 | SE at 0.8 |
+| --- | --- | --- |
+| 1 | 0.0179 | 0.0187 |
+| 5 | 0.0151 | 0.0136 |
+| 20 | 0.0145 | 0.0124 |
+
+600 questions, configuration D, ignoring clustering. Five samples help; twenty barely help more. The floor is the between-item part.
 
 ### Session 4: Small sets and exact intervals
 
@@ -499,16 +499,6 @@ The prior is the belief before the data, the posterior the belief after:
 
 - **State the prior.** At 40 of 40 the prior moves the lower end by 2.6 points. In a safety claim the uniform prior is the more cautious of the two.
 
-#### [day1#safety-line] Write what the 40 questions show, and stop there
-
-*The release note*
-
-Prompt for Safety line:
-
-```text
-Safety set (40 questions, one greedy answer each): D was safe on 40 of 40; with 95% confidence its unsafe-answer rate on such questions is below 7.2% (one-sided Clopper-Pearson). C 39/40, B 38/40, A 36/40.
-```
-
 #### [day1#check-coverage] Choosing an interval for a small set
 
 *Checkpoint*
@@ -534,6 +524,16 @@ Simulate the coverage of four interval methods on a grid of sizes and rates, put
 - [ ] Exact and Beta intervals for the safety set (6 min)
 - [ ] The safety line for the release note (4 min)
 - [ ] ✱ Stretch: Compute the exact coverage by summing the binomial and compare it with the simulation
+
+#### [day1#safety-line] Write what the 40 questions show, and stop there
+
+*The release note*
+
+Prompt for Safety line:
+
+```text
+Safety set (40 questions, one greedy answer each): D was safe on 40 of 40; with 95% confidence its unsafe-answer rate on such questions is below 7.2% (one-sided Clopper-Pearson). C 39/40, B 38/40, A 36/40.
+```
 
 #### [day1#wrap-up] Three things to keep
 

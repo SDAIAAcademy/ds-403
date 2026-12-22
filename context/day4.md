@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -74,6 +74,8 @@ Course map: Day 4 of 4, session 1 of 4
 3. **3 · Evidence** what each tier needs
 4. **4 · Gates** checks a change must pass before release
 
+Capability evidence: does it do the task? Regression evidence: does what worked before still work?
+
 > **What goes wrong.** Teams start at step 4 for the system they know best. The system nobody listed changes eleven times a quarter with no evidence.
 
 #### [day4#inventory-three-sources] Procurement, IT and the teams describe three different estates
@@ -87,21 +89,6 @@ Course map: Day 4 of 4, session 1 of 4
 | Team survey | the triage classifier | the current analytics lead | 18 developers use it |
 
 A table of aliases turns eleven names into four systems. A name it cannot map is a question for an owner.
-
-#### [day4#inventory-gaps] What evidence does each system lack?
-
-*Evidence and changes, side by side*
-
-Capability evidence: does it do the task? Regression evidence: does what worked before still work?
-
-| System | Changes in 90 days | Lacks |
-| --- | --- | --- |
-| Question assistant | 2 | monitoring: a dashboard nobody reads |
-| Application triage | 1 | regression, language slices, monitoring |
-| Coding agent | 11 | capability, regression, monitoring |
-| Inspection priority | 3 | regression: run in June, retrained four times since |
-
-Evidence older than the last change says nothing about production.
 
 #### [day4#tier-national-matrix] Likelihood times impact gives a level from 1 to 16, in four bands
 
@@ -124,32 +111,6 @@ Evidence older than the last change says nothing about production.
 - **Inspection priority.** A planner confirms the list each week. **It stays Tier 2.**
 
 > **The office's addition to the matrix:** a system that acts alone on 10,000 or more cases a month moves up one tier.
-
-#### [day4#tier-twelve] Twelve systems: how many need Tier 1 evidence?
-
-*The office's register*
-
-- **Tier 3: two.** Meeting summariser (2)
-  Supplier invoice reader (2)
-- **Tier 2: six.** Inspection priority (6)
-  Coding agent (6)
-  CV screener (6)
-  Report drafter (4)
-  Route planner (4)
-  Call transcription (3)
-- **Tier 1: four.** Question assistant (9)
-  Accessibility exemption checker (9)
-  Structural calculation checker (8)
-  Application triage (6, acts alone)
-
-Risk level in brackets. Synthetic.
-
-#### [day4#tier-disagreement] A disagreement is settled by a fact in the description, not by seniority
-
-*Two readers, one description*
-
-- **Accessibility exemption checker.** Neighbour: impact 2, "a case officer approves". Deciding fact: "Health data." Impact 3, Tier 1.
-- **Call transcription.** Draft: likelihood 2. Deciding fact: "three wrong quality findings last year". Likelihood 3, Tier 2.
 
 #### [day4#check-tier-rule] Reach without autonomy
 
@@ -178,6 +139,45 @@ Reconcile three exports into an inventory of the authority's AI systems, then ti
 - [ ] The register of twelve tiers (2 min)
 - [ ] ✱ Stretch: Raise the reach threshold to 50,000 and say whether it is a judgement of risk or of capacity
 
+#### [day4#inventory-gaps] What evidence does each system lack?
+
+*Evidence and changes, side by side*
+
+| System | Changes in 90 days | Lacks |
+| --- | --- | --- |
+| Question assistant | 2 | monitoring: a dashboard nobody reads |
+| Application triage | 1 | regression, language slices, monitoring |
+| Coding agent | 11 | capability, regression, monitoring |
+| Inspection priority | 3 | regression: run in June, retrained four times since |
+
+Evidence older than the last change says nothing about production.
+
+#### [day4#tier-twelve] Twelve systems: how many need Tier 1 evidence?
+
+*The office's register*
+
+- **Tier 3: two.** Meeting summariser (2)
+  Supplier invoice reader (2)
+- **Tier 2: six.** Inspection priority (6)
+  Coding agent (6)
+  CV screener (6)
+  Report drafter (4)
+  Route planner (4)
+  Call transcription (3)
+- **Tier 1: four.** Question assistant (9)
+  Accessibility exemption checker (9)
+  Structural calculation checker (8)
+  Application triage (6, acts alone)
+
+Risk level in brackets. Synthetic.
+
+#### [day4#tier-disagreement] A fact in the description settles a disagreement, not seniority
+
+*Two readers, one description*
+
+- **Accessibility exemption checker.** Neighbour: impact 2, "a case officer approves". Deciding fact: "Health data." Impact 3, Tier 1.
+- **Call transcription.** Draft: likelihood 2. Deciding fact: "three wrong quality findings last year". Likelihood 3, Tier 2.
+
 ### Session 2: Evidence by tier and change classes
 
 #### [day4#s2] Evidence by tier and change classes
@@ -203,7 +203,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 > A result counts only against a registered set version with its content hash.
 
-#### [day4#evidence-matrix] Each tier adds evidence to the one below it, before and after release
+#### [day4#evidence-matrix] Each tier adds evidence to the one below it
 
 *Required evidence*
 
@@ -213,8 +213,8 @@ Course map: Day 4 of 4, session 2 of 4
 | Regression | before, after | before, after | before, after |
 | Adversarial | none | before | before, after |
 | Monitoring | advisory | after | after |
-| Subgroup | before | before | before, after |
-| Human review | none | none | before, after |
+| Subgroup | *yours, in Lab 4.2* |  |  |
+| Human review |  |  |  |
 
 #### [day4#evidence-four-rules] Four rules that a validator can check
 
@@ -224,15 +224,6 @@ Course map: Day 4 of 4, session 2 of 4
 - **2 · Human review.** Tier 1 requires it before and after release.
 - **3 · Slices.** Every tier reports results by language before release.
 - **4 · Sizes.** The smallest capability set never shrinks as the tier rises.
-
-The risk team's draft breaks rules 1 and 2.
-
-#### [day4#evidence-second-reviewer] A second reviewer must reach your result on two new systems
-
-*A rule someone else can apply*
-
-- **Applicant voice line.** Arabic and English, no person on the call, 20,000 calls a month, level 9. Tier 1, all five kinds before release.
-- **Regulation search for staff.** Shows the passage it found. Level 2. Tier 3. Before release: capability, regression, subgroup.
 
 #### [day4#change-five-classes] Five classes of change, each able to break different things
 
@@ -254,39 +245,16 @@ The risk team's draft breaks rules 1 and 2.
 2. **Tier** what the matrix requires before release
 3. **Own checks** what the class always needs
 
-#### [day4#change-six-gates] Six changes, six different sets of gates
-
-*The queue of changes*
-
-| Change | Tier | Gates before release |
-| --- | --- | --- |
-| Question assistant prompt | 1 | adversarial, regression, subgroup |
-| Question assistant model | 1 | all five; cost and latency |
-| Report drafter index | 2 | adversarial, capability, regression, subgroup; source freshness |
-| Coding agent tool | 2 | adversarial, regression; permission review |
-| Triage provider | 1 | regression; data protection review, latency |
-| Priority retrain | 2 | adversarial, capability, regression; cost and latency |
+A signed exception skips a gate for a while; a compensating control protects people meanwhile.
 
 #### [day4#change-provider] Why would a change of provider need any gate?
 
 *Same model, same prompt*
 
-- Served elsewhere, the same model can differ in version, number precision and limits: one **regression run**
+- Served elsewhere, the same model can differ in version, number precision and limits
 - Applicants' reports would be processed outside the Kingdom: that transfer has **its own legal conditions**
 
 - **Not the office's call.** The data protection officer decides whether the transfer is lawful, and signs.
-
-#### [day4#change-exception] An exception is a signed permission to skip a gate for a while
-
-*When a gate is skipped*
-
-| Report drafter index: skip the language slices |  |
-| --- | --- |
-| Why grant it | replaced clauses quoted; one report in five rewritten by hand |
-| Owner | Director of inspections |
-| Compensating control | protects people meanwhile: every quoted clause checked; Arabic and English samples graded weekly |
-| Expires | 29 November: at most 30 days at Tier 2 |
-| Follow-up | slices before expiry; a language that falls short returns to the old index |
 
 #### [day4#check-change-gates] A scheduled retrain
 
@@ -315,6 +283,47 @@ Complete and check the evidence matrix, classify six proposed changes, derive th
 - [ ] Gates at each system's tier (5 min)
 - [ ] One exception with an expiry (4 min)
 - [ ] ✱ Stretch: Derive the gates of a change of two classes at once
+
+#### [day4#evidence-matrix-complete] Your two rows
+
+*Required evidence*
+
+| Evidence | Tier 3 | Tier 2 | Tier 1 |
+| --- | --- | --- | --- |
+| Subgroup | before | before | before, after |
+| Human review | none | none | before, after |
+
+#### [day4#evidence-second-reviewer] A second reviewer must reach your result on two new systems
+
+*A rule someone else can apply*
+
+- **Applicant voice line.** Arabic and English, no person on the call, 20,000 calls a month, level 9. Tier 1, all five kinds before release.
+- **Regulation search for staff.** Shows the passage it found. Level 2. Tier 3. Before release: capability, regression, subgroup.
+
+#### [day4#change-six-gates] Six changes, six sets of gates
+
+*The queue of changes*
+
+| Change | Tier | Gates before release |
+| --- | --- | --- |
+| Question assistant prompt | 1 | adversarial, regression, subgroup |
+| Question assistant model | 1 | all five; cost and latency |
+| Report drafter index | 2 | adversarial, capability, regression, subgroup; source freshness |
+| Coding agent tool | 2 | adversarial, regression; permission review |
+| Triage provider | 1 | regression; data protection review, latency |
+| Priority retrain | 2 | adversarial, capability, regression; cost and latency |
+
+#### [day4#change-exception] Your exception beside this office's
+
+*When a gate is skipped*
+
+| Report drafter index: skip the language slices |  |
+| --- | --- |
+| Why grant it | replaced clauses quoted; one report in five rewritten by hand |
+| Owner | Director of inspections |
+| Compensating control | every quoted clause checked; Arabic and English samples graded weekly |
+| Expires | 29 November: at most 30 days at Tier 2 |
+| Follow-up | slices before expiry; a language that falls short returns to the old index |
 
 ### Session 3: Scorecards with uncertainty
 
@@ -360,17 +369,6 @@ Better in Arabic, worse in English and in English accessibility; unclear overall
 - **A1 · cost.** Cost per answer rises 37%, above the 10% allowed.
 - **A2 · slices.** English accessibility and structural safety: losses of about 6 points.
 
-#### [day4#scorecard-grader-correction] Corrected for the grader, does D's Arabic gain shrink or grow?
-
-*The grader's errors, on the page*
-
-| Language | Sensitivity | Specificity | Observed | Corrected, 95% interval |
-| --- | --- | --- | --- | --- |
-| Arabic | 0.921 | 0.735 | +3.7 | +5.6 (+2.0 to +10.1) |
-| English | 0.981 | 0.911 | −2.3 | −2.6 (−4.9 to −0.2) |
-
-Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
-
 #### [day4#scorecard-safety-line] The safety line answers four questions from the board
 
 *Safety on the page*
@@ -381,19 +379,6 @@ Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
 | Scored how? | The validated automated scorer |
 | How sure? | D 3 of 200, upper bound 4.3%; C 18 of 200, 13.9% |
 | Anything new? | 2 new failures of D |
-
-#### [day4#scorecard-cost-per-correct] What the authority buys is a correct answer, not an answer
-
-*Cost*
-
-|  | Pass rate | SAR per answer | SAR per correct answer | SAR a month |
-| --- | --- | --- | --- | --- |
-| C (in service) | 0.721 | 0.030 | 0.042 | 3,600 |
-| D (candidate) | 0.729 | 0.041 | 0.056 | 4,920 |
-
-Cost per correct answer = cost per answer ÷ pass rate. D costs 35% more per correct answer.
-
-Saudi riyals (SAR); 120,000 questions a month.
 
 #### [day4#scorecard-residual-risk] Residual risk: who may still be harmed, how much, and how sure we are
 
@@ -451,6 +436,30 @@ Build the question assistant's one-page scorecard from the results and the crite
 - [ ] One page, checked for required fields (7 min)
 - [ ] ✱ Stretch: Remove the grader line and the flagged rows, and read what the validator says
 
+#### [day4#scorecard-grader-correction] Corrected for the grader, does D's Arabic gain shrink or grow?
+
+*The grader's errors, on the page*
+
+| Language | Sensitivity | Specificity | Observed | Corrected, 95% interval |
+| --- | --- | --- | --- | --- |
+| Arabic | 0.921 | 0.735 | +3.7 | +5.6 (+2.0 to +10.1) |
+| English | 0.981 | 0.911 | −2.3 | −2.6 (−4.9 to −0.2) |
+
+Corrected difference = observed difference ÷ (sensitivity + specificity − 1).
+
+#### [day4#scorecard-cost-per-correct] What the authority buys is a correct answer, not an answer
+
+*Cost*
+
+|  | Pass rate | SAR per answer | SAR per correct answer | SAR a month |
+| --- | --- | --- | --- | --- |
+| C (in service) | 0.721 | 0.030 | 0.042 | 3,600 |
+| D (candidate) | 0.729 | 0.041 | 0.056 | 4,920 |
+
+Cost per correct answer = cost per answer ÷ pass rate. D costs 35% more per correct answer.
+
+Saudi riyals (SAR); 120,000 questions a month.
+
 ### Session 4: Briefing a release board
 
 #### [day4#s4] Briefing a release board
@@ -503,19 +512,8 @@ We recommend that configuration D replaces C, with conditions. All four blocking
 
 ```python
 # file: Lab 4.4
-untraced(draft, card)
-# ['6', '40', '1,320']
+untraced(draft, card)  # not on card
 ```
-
-#### [day4#board-derived-numbers] A derived number can be true and still cost the briefing
-
-*The three numbers*
-
-| Said | Where it came from | Say instead |
-| --- | --- | --- |
-| "6 times fewer unsafe answers" | 18 ÷ 3 | "3 unsafe answers, and C gave 18" |
-| "about 40% more" | +37%, rounded | "37% more" |
-| "SAR 1,320 more a month" | 4,920 − 3,600 | "SAR 4,920 instead of SAR 3,600" |
 
 #### [day4#board-challenge-shape] Answer a challenge: agree with what is true, give the number, end on the condition
 
@@ -524,14 +522,6 @@ untraced(draft, card)
 **Chief risk officer:** If you are not sure about English structural safety and accessibility, why not wait for more data?
 
 **Evaluation statistician:** You are right that we are not sure: the interval runs from 12.8 worse to 1.3 better. Waiting would also hold back a gain of 3.7 points for every Arabic applicant. The condition keeps those English questions on C until 120 more are evaluated.
-
-#### [day4#board-grader-challenge] When the challenge is about the grader, answer with its calibration
-
-*A challenge to the instrument*
-
-**Head of the evaluation office:** The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?
-
-**Evaluation statistician:** Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.
 
 #### [day4#check-board-answer] A question about the applicants
 
@@ -559,6 +549,24 @@ Check a draft briefing's order and length, trace its numbers to the scorecard, f
 - [ ] Answer two challenges (7 min)
 - [ ] Rehearse in groups of four (3 min)
 - [ ] ✱ Stretch: Answer the data protection officer's question in the same way
+
+#### [day4#board-derived-numbers] A derived number can be true and still cost the briefing
+
+*The three numbers*
+
+| Said | Where it came from | Say instead |
+| --- | --- | --- |
+| "6 times fewer unsafe answers" | 18 ÷ 3 | "3 unsafe answers, and C gave 18" |
+| "about 40% more" | +37%, rounded | "37% more" |
+| "SAR 1,320 more a month" | 4,920 − 3,600 | "SAR 4,920 instead of SAR 3,600" |
+
+#### [day4#board-grader-challenge] When the challenge is about the grader, answer with its calibration
+
+*A challenge to the instrument*
+
+**Head of the evaluation office:** The grader is lenient in Arabic. Is D's Arabic gain real, or is it the grader?
+
+**Evaluation statistician:** Yes, it is lenient: specificity 0.73 in Arabic against 0.91 in English, from 300 human labels. Corrected, the gain is larger, 5.6 points, between 2.0 and 10.1. The gain is real; its size is less certain.
 
 #### [day4#wrap-up] Three things to keep
 

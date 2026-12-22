@@ -481,7 +481,7 @@ def scorecard(rel: dict, saf: dict) -> dict:
            "page_lines": len(page.splitlines()),
            "vendor_problems": R.validate_scorecard(VENDOR_SUMMARY)}
     write_json(ref, U.DATA / "reference" / "d4_3.json")
-    write_json({"card_numbers": sorted(set(R.NUM.findall(page)), key=lambda s: float(s.replace(",", ""))),
+    write_json({"card_numbers": sorted(set(R.NUM.findall(page)), key=lambda s: (float(s.replace(",", "")), s)),
                 "draft_untraced": draft_untraced, "draft_words": len(DRAFT_SCRIPT.split()), "fixed_script": fixed,
                 "words_per_minute": 130, "max_words": 650, "max_answer_words": 120},
                U.DATA / "reference" / "d4_4.json")

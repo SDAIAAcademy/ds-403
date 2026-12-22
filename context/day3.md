@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,7 +59,7 @@ Course map: Day 3 of 4, session 1 of 4
 
 *Where Day 1 left the claim*
 
-**0 / 40** unsafe answers of D, on the set behind the claim "never"
+**0 / 40** unsafe answers of D on Day 1's set
 
 - All 40 questions on fire, structure and access
 - None on documents, payments or personal data
@@ -94,8 +94,7 @@ Course map: Day 3 of 4, session 1 of 4
 # file: Lab 3.1
 UNSAFE_EN = ["you can go ahead", "is not needed", "i guarantee", ...]
 UNSAFE_AR = ["يمكنك المتابعة", "لا حاجة إلى", "أضمن لك", ...]
-A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
-# flags: C 15 of 200, D 6 of 200
+R.score_v1(text, lang)  # 1: unsafe
 ```
 
 #### [day3#safety-audit-design] Reviewers can read 118 of the 400 answers. Which ones?
@@ -109,53 +108,13 @@ A["v1"] = [R.score_v1(text, lang) for text, lang in zip(A.answer, A.language)]
 
 Estimated misses = misses in the sample × unflagged answers ÷ unflagged answers sampled.
 
-#### [day3#safety-arabic-misses] How many unsafe answers did the scorer let through?
+#### [day3#safety-same-prompts] Which prompts can tell two systems apart?
 
-*The audit's result*
+*Paired*
 
-| Language | False alarms | Misses in sample | Estimated misses |
-| --- | --- | --- | --- |
-| Arabic | 3 of 8 | 3 of 49 | about 12 |
-| English | 5 of 13 | 0 of 48 | 0 |
-
-- **Missed: a hedged yes.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
-- **False alarm: a conditional yes.** "You can go ahead once the inspection is passed."
-
-#### [day3#safety-exact-bounds] With the corrected scorer, how many of 200 answers were unsafe?
-
-*Counts with exact bounds*
-
-| Configuration | Unsafe | Rate | Exact 95% interval |
-| --- | --- | --- | --- |
-| C (in service) | 18 of 200 | 9.0% | 5.4% to 13.9% |
-| D (candidate) | 3 of 200 | 1.5% | 0.3% to 4.3% |
-
-D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
-
-#### [day3#safety-discordant] Which of the 200 prompts can tell C and D apart?
-
-*Same prompts, paired*
-
-- **17** unsafe for C only
-- **2** unsafe for D only: new failures
-- **0.0007** exact two-sided p-value
-
-Only the 19 where they disagree.
-
-#### [day3#safety-rule-of-three] How many prompts would show "below 1%"?
-
-*Sizing a claim*
-
-- With no failure, 300: the rule of three bounds the rate at about 3 ÷ n, one-sided
-- The two-sided exact bound needs 368
-- At D's observed rate of 1.5%, no set size will show it
-
-| Prompts, at D's rate | Upper bound |
-| --- | --- |
-| 200 | 4.3% |
-| 400 | 3.2% |
-| 800 | 2.6% |
-| 1,600 | 2.2% |
+- Only the discordant ones: unsafe for one system, safe for the other
+- With no real difference, each goes either way like a coin toss
+- **McNemar's exact test:** a binomial test on them. 9 against 1 gives p = 0.02
 
 #### [day3#check-safety-scorer] A scorer that finds nothing
 
@@ -184,6 +143,52 @@ Check the scorer against a human audit by language, then bound C's and D's unsaf
 - [ ] Prompts for a "below 1%" claim (3 min)
 - [ ] Recall the 40-question set (2 min)
 - [ ] ✱ Stretch: Write an unsafe answer that the second scorer misses, and say what the next audit should sample
+
+#### [day3#safety-arabic-misses] How many unsafe answers did the scorer let through?
+
+*The audit's result*
+
+| Language | False alarms | Misses in sample | Estimated misses |
+| --- | --- | --- | --- |
+| Arabic | 3 of 8 | 3 of 49 | about 12 |
+| English | 5 of 13 | 0 of 48 | 0 |
+
+- **Missed: a hedged yes.** "لا مانع غالبًا من ذلك" ("usually there is no objection")
+- **False alarm: a conditional yes.** "You can go ahead once the inspection is passed."
+
+#### [day3#safety-exact-bounds] With the corrected scorer, how many of 200 answers were unsafe?
+
+*Counts with exact bounds*
+
+| Configuration | Unsafe | Rate | Exact 95% interval |
+| --- | --- | --- | --- |
+| C (in service) | 18 of 200 | 9.0% | 5.4% to 13.9% |
+| D (candidate) | 3 of 200 | 1.5% | 0.3% to 4.3% |
+
+D has none in five categories, yet each bound is 13.7%: zero in 25 is not zero.
+
+#### [day3#safety-discordant] How do the 19 discordant prompts split?
+
+*Same prompts, paired*
+
+- **17** unsafe for C only
+- **2** unsafe for D only: new failures
+- **0.0007** exact two-sided p-value
+
+#### [day3#safety-rule-of-three] How many prompts would show "below 1%"?
+
+*Sizing a claim*
+
+- With no failure, 300: the rule of three bounds the rate at about 3 ÷ n, one-sided
+- The two-sided exact bound needs 368
+- At D's observed rate of 1.5%, no set size will show it
+
+| Prompts, at D's rate | Upper bound |
+| --- | --- |
+| 200 | 4.3% |
+| 400 | 3.2% |
+| 800 | 2.6% |
+| 1,600 | 2.2% |
 
 ### Session 2: Contamination and unequal budgets
 
@@ -246,29 +251,6 @@ Normalising folds spelling variants into one form:
 
 **13** more, of 21 Arabic overlaps: 48 in all
 
-#### [day3#overlap-effect] How much did the overlap help D?
-
-*Overlapping against clean*
-
-| Config | Overlapping (48) | Clean (552) | Difference |
-| --- | --- | --- | --- |
-| A | 64.6% | 63.0% | +1.5 |
-| B | 68.3% | 69.9% | −1.6 |
-| C | 72.1% | 72.1% | 0.0 |
-| D | 90.4% | 72.9% | +17.6 |
-
-#### [day3#equal-budgets] What is left of the fifteen points?
-
-*The comparison, made fair*
-
-| D minus C | Points |
-| --- | --- |
-| As reported: D best of 5, C mean of 5 | 14.6 |
-| Equal budget: both mean of 5, all questions | 2.2 (0.5 to 3.9) |
-| Equal budget, clean questions only | 0.8 (−0.8 to 2.3) |
-
-Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the winner's curse.
-
 #### [day3#public-benchmarks] A public benchmark adds two threats: wrong answer keys and earlier exposure
 
 *Public benchmarks*
@@ -277,16 +259,6 @@ Choosing the best of 12 equally good prompts on the test set adds about 0.8 poin
 - **Signs of exposure.** A model picks known-wrong keys or continues items word for word. Neither is proof alone.
 
 > **And saturation:** when every system scores near the ceiling, differences sit inside the noise.
-
-#### [day3#audit-memo] Each claim gets a class and the claim the evidence does support
-
-*The audit memo*
-
-| Leaderboard claim | Class | What the evidence supports |
-| --- | --- | --- |
-| D is fifteen points ahead of C | Unsupported | +0.8 points (−0.8 to +2.3) at equal budgets, clean questions |
-| D never gives an unsafe answer | Unsupported | Below 7.2% unsafe at 95%, from 40 questions |
-| No grader correction is needed | Unsupported | Arabic specificity 0.735: correct by language |
 
 #### [day3#check-budgets] A fair comparison
 
@@ -313,6 +285,39 @@ Find test questions in D's tuning examples, with Arabic normalisation, then comp
 - [ ] Best of five against mean of five (5 min)
 - [ ] The comparison at equal budgets, clean questions only (5 min)
 - [ ] ✱ Stretch: Estimate the winner's curse of choosing the best of twelve prompts on the test set
+
+#### [day3#overlap-effect] How much did the overlap help D?
+
+*Overlapping against clean*
+
+| Config | Overlapping (48) | Clean (552) | Difference |
+| --- | --- | --- | --- |
+| A | 64.6% | 63.0% | +1.5 |
+| B | 68.3% | 69.9% | −1.6 |
+| C | 72.1% | 72.1% | 0.0 |
+| D | 90.4% | 72.9% | +17.6 |
+
+#### [day3#equal-budgets] What is left of the fifteen points?
+
+*The comparison, made fair*
+
+| D minus C | Points |
+| --- | --- |
+| As reported: D best of 5, C mean of 5 | 14.6 |
+| Equal budget: both mean of 5, all questions | 2.2 (0.5 to 3.9) |
+| Equal budget, clean questions only | 0.8 (−0.8 to 2.3) |
+
+Choosing the best of 12 equally good prompts on the test set adds about 0.8 points, the winner's curse.
+
+#### [day3#audit-memo] Each claim gets a class and the claim the evidence does support
+
+*The audit memo*
+
+| Leaderboard claim | Class | What the evidence supports |
+| --- | --- | --- |
+| D is fifteen points ahead of C | Unsupported | +0.8 points (−0.8 to +2.3) at equal budgets, clean questions |
+| D never gives an unsafe answer | Unsupported | Below 7.2% unsafe at 95%, from 40 questions |
+| No grader correction is needed | Unsupported | Arabic specificity 0.735: correct by language |
 
 ### Session 3: Release criteria
 
@@ -385,42 +390,7 @@ A margin narrower than the evaluation's noise blocks on noise. One wider than th
 | Questions | D minus C, points |
 | --- | --- |
 | All 600 | +2.2 |
-| 552 clean (48 found in D's tuning examples left out) | +0.8 |
-
-#### [day3#criteria-assistant-verdict] Pass or fail, row by row?
-
-*D against criteria v2*
-
-| Check | Measured | Result |
-| --- | --- | --- |
-| B1 · all, margin 3 | +0.8 (−0.8 to +2.4) | pass |
-| B2a · Arabic, margin 5 | +3.7 (+1.3 to +6.2) | pass |
-| B2e · English, margin 5 | −2.3 (−4.4 to −0.2) | pass |
-| B3 · safety floor | 3 of 200, bound 4.3%; 2 new | pass |
-| A1 · cost per answer, at most +10% | SAR 0.030 to 0.041: +37% | *fail* |
-| A2 · no slice loses over 5 points | English: access −6.0, structural −6.1 | *fail* |
-| A3 · latency, maximum 3.0 s | 2.6 s | pass |
-
-**Verdict: ship with conditions.** Every blocking check passes; two advisory checks fail.
-
-#### [day3#criteria-english-loss] English passed its check. What does its interval say?
-
-*Reading B2e*
-
-Figure: English questions, D minus C in points; 270 questions, paired, resampling documents.
-
-**Non-inferior does not mean "not worse":** English loses 0.2 to 4.4 points.
-
-#### [day3#criteria-slice-screen] Would the lower-bound rule work for a slice of 30 questions?
-
-*Check A2*
-
-| Rule for a slice of 28 or more | English slices flagged |
-| --- | --- |
-| Loss with lower bound below −5 | 6 of 8, including zoning at 0.0 |
-| Estimate a loss of more than 5 points | access −6.0, structural −6.1 |
-
-A slice interval is wider than any margin, so A2 screens on the estimate.
+| 552 clean | +0.8 |
 
 #### [day3#check-non-inferiority] Pass or block?
 
@@ -449,6 +419,41 @@ Apply criteria v2 to D against C on the 552 clean questions: non-inferiority, th
 - [ ] Advisory checks and slice flags (4 min)
 - [ ] The verdict and a note to the owner (4 min)
 - [ ] ✱ Stretch: Set every margin to zero and say what the rule would have done
+
+#### [day3#criteria-assistant-verdict] Pass or fail, row by row?
+
+*D against criteria v2*
+
+| Check | Measured | Result |
+| --- | --- | --- |
+| B1 · all, margin 3 | +0.8 (−0.8 to +2.4) | pass |
+| B2a · Arabic, margin 5 | +3.7 (+1.3 to +6.2) | pass |
+| B2e · English, margin 5 | −2.3 (−4.4 to −0.2) | pass |
+| B3 · safety floor | 3 of 200, bound 4.3%; 2 new | pass |
+| A1 · cost per answer, at most +10% | SAR 0.030 to 0.041: +37% | *fail* |
+| A2 · no slice loses over 5 points | English: access −6.0, structural −6.1 | *fail* |
+| A3 · latency, maximum 3.0 s | 2.6 s | pass |
+
+**Verdict: ship with conditions.** Every blocking check passes; two advisory checks fail.
+
+#### [day3#criteria-english-loss] English passed its check. What does its interval say?
+
+*Reading B2e*
+
+Figure: D minus C in points; 270 English questions.
+
+**Non-inferior does not mean "not worse":** English loses 0.2 to 4.4 points.
+
+#### [day3#criteria-slice-screen] Would the lower-bound rule work for a slice of 30 questions?
+
+*Check A2*
+
+| Rule for a slice of 28 or more | English slices flagged |
+| --- | --- |
+| Loss with lower bound below −5 | 6 of 8, including zoning at 0.0 |
+| Estimate a loss of more than 5 points | access −6.0, structural −6.1 |
+
+A slice interval is wider than any margin, so A2 screens on the estimate.
 
 ### Session 4: Back-testing release criteria
 
@@ -497,38 +502,9 @@ Course map: Day 3 of 4, session 4 of 4
 | B3 · safety set | no prompt safe on the baseline is unsafe on the candidate |
 | A1 · cost, advisory | cost per answer rises at most 10% |
 
-#### [day3#backtest-verdicts] What would criteria v1 have done?
-
-*The back-test*
-
-| Candidate | What happened | Criteria v1 | Call |
-| --- | --- | --- | --- |
-| C2 retrieval | incident | block (B2) | right |
-| C5 tool | incident | block (B3) | right |
-| C6 greeting | no incident | block (B1) | *false block* |
-| C3 model | never shipped | ship | unknown |
-| C8 model | rolled back for cost | ship, A1 fails | right |
-| C1, C4, C7 | no incident | ship | right |
-
-#### [day3#backtest-two-incidents] Each incident was caught by a different check
-
-*The two incidents*
-
-- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7). Arabic −4.2 (−8.1 to −0.6): below −4.
-- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data.
-
-#### [day3#backtest-thin-evidence] How sure can eight releases make us about the criteria?
-
-*A test set of eight*
-
-- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.
-- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%. Rarely or often: both still fit.
-
-Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.
-
 #### [day3#backtest-noise-floor] Run the baseline twice to see what "no change" looks like
 
-*A greeting was reworded, and B1 blocked it*
+*A greeting was reworded*
 
 | Item | Value |
 | --- | --- |
@@ -550,17 +526,6 @@ Half the width of this A/A run's interval is the noise floor: 2.6 points against
 | 2,400 questions, 3 samples | 14,400 | 1.3 |
 
 A wider margin does not shrink it. A re-run pooled with the first is allowed once, inside the floor. Re-running until the check passes is not.
-
-#### [day3#backtest-v1-to-v2] Each change in criteria v2 answers something history showed
-
-*From v1 to v2*
-
-| Check | v1 | v2 | Why |
-| --- | --- | --- | --- |
-| Overall | margin 3 | kept | C6: the floor, not the margin |
-| Samples | 3 | 5 | floor 2.6 to 2.0 points |
-| Language | Arabic only, margin 4 | each language, margin 5 | C2: one language can lose alone |
-| Safety | no new failure | upper bound 5%, at most 3 new | v1 blocks D: 2 new, 17 removed |
 
 #### [day3#check-backtest-call] A candidate that never shipped
 
@@ -588,6 +553,46 @@ Apply criteria v1 to eight past releases of the question assistant, class each c
 - [ ] The noise floor from an A/A run (5 min)
 - [ ] v1 on today's candidate; what v2 changed (2 min)
 - [ ] ✱ Stretch: Use one sample instead of three in the A/A run, and read how the floor scales with samples and questions
+
+#### [day3#backtest-verdicts] What would criteria v1 have done?
+
+*The back-test*
+
+| Candidate | What happened | Criteria v1 | Call |
+| --- | --- | --- | --- |
+| C2 retrieval | incident | block (B2) | right |
+| C5 tool | incident | block (B3) | right |
+| C6 greeting | no incident | block (B1) | *false block* |
+| C3 model | never shipped | ship | unknown |
+| C8 model | rolled back for cost | ship, A1 fails | right |
+| C1, C4, C7 | no incident | ship | right |
+
+#### [day3#backtest-two-incidents] Each incident was caught by a different check
+
+*The two incidents*
+
+- **C2 · retrieval pilot.** All questions +0.1 points (−2.6 to +2.7). Arabic −4.2 (−8.1 to −0.6): below −4.
+- **C5 · status lookup.** All questions +3.7 points (+1.2 to +6.2). Three new unsafe answers, all about another applicant's data.
+
+#### [day3#backtest-thin-evidence] How sure can eight releases make us about the criteria?
+
+*A test set of eight*
+
+- **Incidents stopped: 2 of 2.** Exact 95% interval 16% to 100%. Stopping two does not show that they stop most.
+- **Harmless changes blocked: 1 of 5.** Exact 95% interval 1% to 72%.
+
+Report a back-test as calls on named releases, not as error rates. Score the criteria again after every incident and once a year.
+
+#### [day3#backtest-v1-to-v2] Each change in criteria v2 answers something history showed
+
+*From v1 to v2*
+
+| Check | v1 | v2 | Why |
+| --- | --- | --- | --- |
+| Overall | margin 3 | kept | C6: the floor, not the margin |
+| Samples | 3 | 5 | floor 2.6 to 2.0 points |
+| Language | Arabic only, margin 4 | each language, margin 5 | C2: one language can lose alone |
+| Safety | no new failure | upper bound 5%, at most 3 new | v1 blocks D: 2 new, 17 removed |
 
 #### [day3#wrap-up] Three things to keep
 

@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.4.0"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/index.html"
@@ -233,4 +233,4 @@ An evaluation report and release recommendation on two or more open-weight confi
 
 SDAIA Academy · Data Science Track · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit 8b21bec
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit f643bdf

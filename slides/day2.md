@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -87,19 +87,6 @@ Course map: Day 2 of 4, session 1 of 4
 
 Unpaired analysis drops the last term. With a strong positive correlation it overstates the variance of the difference several times over.
 
-#### [day2#four-widths] How much narrower does pairing make the interval?
-
-*The same difference, four analyses*
-
-| Analysis of D minus C | SE | 95% half-width |
-| --- | --- | --- |
-| Unpaired, naive | 0.0215 | ±4.2 points |
-| Unpaired, clustered | 0.0338 | ±6.6 points |
-| Paired, naive | 0.0089 | ±1.7 points |
-| Paired, clustered by document | 0.0086 | ±1.7 points |
-
-Once clustered, the paired interval is four times narrower than the unpaired one.
-
 #### [day2#paired-code] One column of differences, one clustered standard error
 
 *The calculation*
@@ -107,30 +94,10 @@ Once clustered, the paired interval is four times narrower than the unpaired one
 ```python
 # file: Lab 2.1
 t = U.paired_table("C", "D", 0.2)     # one row per question
-d = t["diff"].mean()                  # 0.0217
-se = U.clustered_se(t["diff"], t.doc_id)   # 0.0086
-lo, hi = d - 1.96 * se, d + 1.96 * se      # 0.005 to 0.039
+d = t["diff"].mean()
+se = U.clustered_se(t["diff"], t.doc_id)
+lo, hi = d - 1.96 * se, d + 1.96 * se
 ```
-
-#### [day2#three-verdicts] Which branch of the plan does this interval meet?
-
-*The verdict*
-
-Figure: Paired, clustered by document; 600 questions, five samples at temperature 0.2.
-
-**D is better than C, but not shown to be better by three points.**
-
-#### [day2#decision-note] Three lines the decision owner can act on
-
-*The decision note*
-
-Prompt for Decision note:
-
-```text
-Paired difference D minus C: 2.2 points, 95% CI 0.5 to 3.9, clustered by document, 600 questions, 5 samples, temperature 0.2. Minimum effect: 3 points. Verdict: better, not shown to matter. The unpaired analysis would have given ±6.6 points and no conclusion.
-```
-
-- At temperature 0.8 the difference is 2.9 points, CI 0.8 to 5.0: the same verdict.
 
 #### [day2#check-paired] Two configurations on the same questions
 
@@ -157,6 +124,39 @@ Compare configurations C and D with paired and unpaired analyses, explain the tw
 - [ ] The correlation explains the widths (5 min)
 - [ ] A decision note with a verdict (6 min)
 - [ ] ✱ Stretch: Repeat at temperature 0.8 and say whether the verdict holds
+
+#### [day2#four-widths] How much narrower does pairing make the interval?
+
+*The same difference, four analyses*
+
+| Analysis of D minus C | SE | 95% half-width |
+| --- | --- | --- |
+| Unpaired, naive | 0.0215 | ±4.2 points |
+| Unpaired, clustered | 0.0338 | ±6.6 points |
+| Paired, naive | 0.0089 | ±1.7 points |
+| Paired, clustered by document | 0.0086 | ±1.7 points |
+
+Once clustered, the paired interval is four times narrower than the unpaired one.
+
+#### [day2#three-verdicts] Which branch of the plan does this interval meet?
+
+*The verdict*
+
+Figure: Paired, clustered by document.
+
+**D is better than C, but not shown to be better by three points.**
+
+#### [day2#decision-note] Three lines the decision owner can act on
+
+*The decision note*
+
+Prompt for Decision note:
+
+```text
+Paired difference D minus C: 2.2 points, 95% CI 0.5 to 3.9, clustered by document, 600 questions, 5 samples, temperature 0.2. Minimum effect: 3 points. Verdict: better, not shown to matter. The unpaired analysis would have given ±6.6 points and no conclusion.
+```
+
+- At temperature 0.8 the difference is 2.9 points, CI 0.8 to 5.0: the same verdict.
 
 ### Session 2: Many configurations
 
@@ -201,46 +201,13 @@ Two configurations are separated when the test shows a difference. Fifteen tests
 
 Both adjustments keep the chance of any false separation, the family-wise error rate, at 5%. Holm never separates fewer pairs than Bonferroni.
 
-#### [day2#separated-pairs] Is F really ahead?
+#### [day2#rank-rule] Report the ranks a configuration could have
 
-*The top of the list*
-
-| Pair | Difference | p | Bonferroni interval | Holm |
-| --- | --- | --- | --- | --- |
-| C, F | +3.3 | 0.006 | −0.2 to 6.9 | separated |
-| D, F | +1.8 | 0.24 | −2.7 to 6.4 | not |
-| E, F | +1.8 | 0.19 | −2.3 to 6.0 | not |
-| C, D | +1.5 | 0.32 | −2.9 to 5.9 | not |
-| D, E | 0.0 | 1.00 | −4.3 to 4.3 | not |
-
-At the top, nothing is separated except F from C.
-
-#### [day2#plausible-ranks] One number per rank claims more than the data support
-
-*Ranks with honest ties*
+*From pairs to ranks*
 
 A configuration's plausible ranks run from 1 plus the number separated above it, to 6 minus the number separated below it.
 
-| Config | Pass rate | Plausible ranks |
-| --- | --- | --- |
-| F | 76.5% | 1 to 3 |
-| E | 74.7% | 1 to 4 |
-| D | 74.7% | 1 to 5 |
-| C | 73.2% | 2 to 5 |
-| B | 70.0% | 3 to 5 |
-| A | 62.7% | 6 |
-
-#### [day2#rank-bootstrap] With other documents, how often would F still come first?
-
-*Another view of the ranks*
-
-| Item | Value |
-| --- | --- |
-| F first | 81% |
-| D first | 11% |
-| E first | 7% |
-
-2,000 resamples of the 80 documents. Likely first is not the same as shown to be first.
+**Of four systems,** two are separated above X, none below: 3 to 4.
 
 #### [day2#check-ranking] Announcing a winner
 
@@ -267,6 +234,45 @@ Rank six configurations on the same 600 questions with paired intervals adjusted
 - [ ] Which pairs are separated (5 min)
 - [ ] A rank table with plausible ranks (5 min)
 - [ ] ✱ Stretch: Bootstrap the rank of each configuration over documents
+
+#### [day2#separated-pairs] Is F really ahead?
+
+*The top of the list*
+
+| Pair | Difference | p | Bonferroni interval | Holm |
+| --- | --- | --- | --- | --- |
+| C, F | +3.3 | 0.006 | −0.2 to 6.9 | separated |
+| D, F | +1.8 | 0.24 | −2.7 to 6.4 | not |
+| E, F | +1.8 | 0.19 | −2.3 to 6.0 | not |
+| C, D | +1.5 | 0.32 | −2.9 to 5.9 | not |
+| D, E | 0.0 | 1.00 | −4.3 to 4.3 | not |
+
+At the top, nothing is separated except F from C.
+
+#### [day2#plausible-ranks] Which ranks could each configuration have?
+
+*Ranks with honest ties*
+
+| Config | Pass rate | Plausible ranks |
+| --- | --- | --- |
+| F | 76.5% | 1 to 3 |
+| E | 74.7% | 1 to 4 |
+| D | 74.7% | 1 to 5 |
+| C | 73.2% | 2 to 5 |
+| B | 70.0% | 3 to 5 |
+| A | 62.7% | 6 |
+
+#### [day2#rank-bootstrap] With other documents, how often would F still come first?
+
+*Another view of the ranks*
+
+| Item | Value |
+| --- | --- |
+| F first | 81% |
+| D first | 11% |
+| E first | 7% |
+
+2,000 resamples of the 80 documents. Likely first is not the same as shown to be first.
 
 ### Session 3: Sizing an evaluation within a budget
 
@@ -318,18 +324,6 @@ Halving the effect to find takes four times the questions.
 3. **3 · Test** clustered paired interval above 0?
 4. **4 · Count** how many of 2,000 runs find it: the power
 
-#### [day2#simulated-power] Does the formula's 417 really give 80% power?
-
-*Formula against simulation*
-
-| Item | Value |
-| --- | --- |
-| 300 questions | 71% |
-| 417 questions | 85% |
-| 900 questions | 99% |
-
-The formula is slightly conservative here, because the difference's design effect is below 1 and the formula floored it.
-
 #### [day2#budget-question] Every riyal buys either new questions or more samples of the old ones
 
 *A fixed budget*
@@ -350,6 +344,44 @@ The formula is slightly conservative here, because the difference's design effec
 - **Cost.** `n × (15 + 0.10 K) ≤ 6,000` for one configuration
 
 The smallest variance within the budget is at `K* = √((15 / 0.10) × within / between)` samples per question.
+
+#### [day2#check-sizing] Sizing from a pilot
+
+*Checkpoint*
+
+**Question:** A pilot of two configurations on 200 shared questions shows a 6-point difference and an SD of per-question differences of 0.25. The decision needs to detect 3 points. Which inputs should the sizing use?
+
+- A. The 6-point difference and SD 0.25
+- B. The 3-point minimum effect and SD 0.25
+- C. 3 points and the SD of each configuration's scores
+- D. 200 questions, since the pilot already found a difference
+
+#### [day2#lab-2-3] Sizing for three points within the budget
+
+Lab 2.3 · 25 min
+
+Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.
+
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
+
+- [ ] Pilot spread and design effect of the difference (3 min)
+- [ ] The formula: questions for 80% power (6 min)
+- [ ] Power by simulation over documents (7 min)
+- [ ] Samples per question at fixed cost (5 min)
+- [ ] Does the plan fit the budget? (4 min)
+- [ ] ✱ Stretch: Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question
+
+#### [day2#simulated-power] Does the formula's 417 really give 80% power?
+
+*Formula against simulation*
+
+| Item | Value |
+| --- | --- |
+| 300 questions | 71% |
+| 417 questions | 85% |
+| 900 questions | 99% |
+
+Slightly conservative: the difference's design effect is below 1, and the formula floored it.
 
 #### [day2#budget-result] How much does the best number of samples gain over five?
 
@@ -383,32 +415,6 @@ Prompt for Sizing plan:
 ```text
 Detect D minus C = 3 points (paired, two-sided: a gain or a loss, 5% level) with 80% power: 417 questions from about 56 documents, 5 samples each at temperature 0.2. Pilot: 600 questions of the 2026 set; SD of the per-question difference 0.219; design effect 0.93; simulated power at 417 questions 85%. Cost for C and D: SAR 6,672, SAR 672 above the budget; within SAR 6,000: 375 questions, power 76%.
 ```
-
-#### [day2#check-sizing] Sizing from a pilot
-
-*Checkpoint*
-
-**Question:** A pilot of two configurations on 200 shared questions shows a 6-point difference and an SD of per-question differences of 0.25. The decision needs to detect 3 points. Which inputs should the sizing use?
-
-- A. The 6-point difference and SD 0.25
-- B. The 3-point minimum effect and SD 0.25
-- C. 3 points and the SD of each configuration's scores
-- D. 200 questions, since the pilot already found a difference
-
-#### [day2#lab-2-3] Sizing for three points within the budget
-
-Lab 2.3 · 25 min
-
-Size the 2027 task set from today's pilot by formula and by simulation, choose samples per question at a fixed cost, and price the plan for two configurations against the SAR 6,000 budget.
-
-[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-403/blob/main/labs/D2_3_size_within_budget.ipynb)
-
-- [ ] Pilot spread and design effect of the difference (3 min)
-- [ ] The formula: questions for 80% power (6 min)
-- [ ] Power by simulation over documents (7 min)
-- [ ] Samples per question at fixed cost (5 min)
-- [ ] Does the plan fit the budget? (4 min)
-- [ ] ✱ Stretch: Reserve SAR 1,200 for human labels of the grader and redo the choice of samples per question
 
 ### Session 4: Correcting for grader error
 
@@ -483,19 +489,6 @@ Most answers are ones people pass, and they dominate agreement.
 
 > **It needs sens + spec above 1,** and it leaves 0 to 1 when the observed rate is below 1 − spec or above sens.
 
-#### [day2#correction-point] C's Arabic rate falls by 4 points. How far do the other three fall?
-
-*Observed and corrected*
-
-|  | Observed | Corrected | Change |
-| --- | --- | --- | --- |
-| C, Arabic | 69.2% | 65.2% | −4.1 |
-| C, English | 75.0% | 74.1% | −0.9 |
-| D, Arabic | 74.2% | 72.7% | −1.5 |
-| D, English | 74.3% | 73.4% | −1.0 |
-
-For C, the correction lowers the Arabic rate more than four times as much as the English one.
-
 #### [day2#two-uncertainties] C in Arabic, corrected: is ±8.3 points the whole uncertainty?
 
 *The interval of a corrected rate*
@@ -516,19 +509,6 @@ sens = v[j][h[j] == 1].mean()
 spec = 1 - v[j][h[j] == 0].mean()
 draw = (p + spec - 1) / (sens + spec - 1)
 ```
-
-#### [day2#corrected-table] What does an honest correction do to the intervals?
-
-*The full picture*
-
-|  | Observed (95% CI) | Corrected (95% CI) |
-| --- | --- | --- |
-| C, Arabic | 69.2 (63.8 to 74.6) | 65.2 (52.1 to 76.4) |
-| C, English | 75.0 (69.3 to 80.8) | 74.1 (66.8 to 80.9) |
-| D, Arabic | 74.2 (69.0 to 79.4) | 72.7 (60.5 to 83.6) |
-| D, English | 74.3 (68.7 to 80.0) | 73.4 (65.6 to 80.3) |
-
-Lower rates and wider intervals, most of all in Arabic.
 
 #### [day2#correction-assumption] The correction holds only if the grader errs on test answers as it did on calibration answers
 
@@ -563,6 +543,32 @@ Measure the grader against 300 human labels in each language, correct C's and D'
 - [ ] A bootstrap over test questions and calibration verdicts (8 min)
 - [ ] The table: observed and corrected, by language (4 min)
 - [ ] ✱ Stretch: Find the observed rates at which the correction leaves 0 to 1
+
+#### [day2#correction-point] C's Arabic rate falls by 4 points. How far do the other three fall?
+
+*Observed and corrected*
+
+|  | Observed | Corrected | Change |
+| --- | --- | --- | --- |
+| C, Arabic | 69.2% | 65.2% | −4.1 |
+| C, English | 75.0% | 74.1% | −0.9 |
+| D, Arabic | 74.2% | 72.7% | −1.5 |
+| D, English | 74.3% | 73.4% | −1.0 |
+
+For C, the correction lowers the Arabic rate more than four times as much as the English one.
+
+#### [day2#corrected-table] What does an honest correction do to the intervals?
+
+*The full picture*
+
+|  | Observed (95% CI) | Corrected (95% CI) |
+| --- | --- | --- |
+| C, Arabic | 69.2 (63.8 to 74.6) | 65.2 (52.1 to 76.4) |
+| C, English | 75.0 (69.3 to 80.8) | 74.1 (66.8 to 80.9) |
+| D, Arabic | 74.2 (69.0 to 79.4) | 72.7 (60.5 to 83.6) |
+| D, English | 74.3 (68.7 to 80.0) | 73.4 (65.6 to 80.3) |
+
+Lower rates and wider intervals, most of all in Arabic.
 
 #### [day2#wrap-up] Three things to keep
 
