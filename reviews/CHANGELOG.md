@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+No outcome, slide id, checkpoint key, practice question, lab result or figure changed.
+
+- Day 4: results of Labs 4.1 and 4.2 now come after the lab. `tier-twelve` and `tier-disagreement` follow Lab 4.1, and `change-six-gates` follows Lab 4.2. `evidence-matrix` shows the office's draft with its last two rows open; the completed rows are on the new slide `evidence-matrix-complete`, after Lab 4.2. `evidence-four-rules` no longer says which rules the risk team's draft breaks, because Lab 4.2 asks for it. The notes of these slides and of `change-provider` follow the new order.
+- `labs/prepare_release.py`: two equal numbers, "2" and "2.0", could change places in `data/reference/d4_4.json` from one build to the next. The order is now fixed and is the one already published, so no file changes.
+
 ## 2027.4.0 (2026-12-20)
 
 The course promises only what it has. No topic, lab, data, outcome or answer changes.
