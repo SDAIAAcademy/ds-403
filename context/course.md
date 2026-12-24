@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Treat every evaluation of an AI system as an experiment and carry it to a releas
 
 Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.
 
-- **Audience:** Specialists. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.
+- **Audience:** Practitioners. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.
 - **Prerequisites:** AE-303 Evaluation-Driven Development for Language Model Applications (AI Engineering path); Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation; Computes bootstrap intervals and paired tests in code; Reads item-level logs of a language model's answers: question, sample and grader verdict; Setup: a laptop CPU with uv, or Google Colab. The sixteen labs read supplied item-level logs and call no model. Run 00_setup_check before Day 1; see labs/README.md.
 - **Case study:** A regional building-permits authority: The case organisation is a fictional regional authority that issues building and construction permits. Its question assistant answers applicants in Arabic and English from 80 regulation documents. Configuration C is in service and configuration D, the same mid-size open-weight model with the retrieved regulation, is the candidate for release; A and B use a small model. Participants work on synthetic item-level logs: 600 bilingual questions from 80 documents, five samples per question at two temperatures for four configurations, six configurations for ranking, a 40-item safety set, 300 human-labelled grader verdicts, the configuration leaderboard written by the evaluation lead, the examples used to tune D, a fixed 200-prompt safety set with a rule-based scorer and its human audit, the release criteria, eight past releases of the question assistant with an A/A run, and the records of the authority's twelve AI systems. They compute clustered and small-sample intervals, compare configurations with paired designs, size the next evaluation within budget, correct pass rates for the grader's error by language, score safety, audit the leaderboard, set and back-test release criteria, tier the authority's systems and brief the release board. All data is synthetic and generated with a fixed seed; no model produced the logs.
 

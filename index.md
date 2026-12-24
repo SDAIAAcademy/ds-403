@@ -1,7 +1,7 @@
 ---
 course: "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes"
 code: "DS-403"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-403/index.html"
@@ -17,7 +17,7 @@ Treat every evaluation of an AI system as an experiment and carry it to a releas
 
 Participants treat every evaluation of an AI system as an experiment and carry it through to a release decision. On item-level results from small open-weight models on a fictional permits authority's synthetic bilingual task set, they compute clustered and small-sample intervals, compare systems with paired designs, size evaluations within a budget and correct pass rates for grader error. They then score safety automatically on a fixed prompt set, audit a leaderboard for contamination and unequal budgets, write release criteria and back-test them on past releases, build a risk-tiered evaluation programme, and brief a release board from a one-page scorecard. Graders, golden sets, regression gates and online A/B tests are built in AE-303, not here.
 
-**Who it is for:** Specialists. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.
+**Who it is for:** Practitioners. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
@@ -233,4 +233,4 @@ An evaluation report and release recommendation on two or more open-weight confi
 
 SDAIA Academy · Data Science Track · Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit f643bdf
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 0e62793
