@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-403",
   "code": "DS-403",
-  "version": "2027.5.0",
+  "version": "2027.5.1",
   "lang": "en",
   "title": {
     "en": "Evaluating AI Systems: Statistics, Release Criteria and Evaluation Programmes",
@@ -20,7 +20,7 @@
     },
     "level": "Expert"
   },
-  "audience": "Specialists. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.",
+  "audience": "Practitioners. AI engineers and data scientists who evaluate AI systems and advise release decisions, having completed AE-303 on the AI Engineering path, or DS-302 and DS-305 on the Data Science path, or able to show equivalent work.",
   "prerequisites": [
     "AE-303 Evaluation-Driven Development for Language Model Applications (AI Engineering path)",
     "Or, on the Data Science path: DS-302 Online Experiments and A/B Testing and DS-305 Uncertainty, Interpretability and Model Validation",
